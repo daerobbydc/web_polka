@@ -1,0 +1,146 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Lecturer;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class LecturerController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $query = Lecturer::query();
+
+        // Search functionality
+        if ($request->has('search') && !empty($request->search)) {
+            $query->search($request->search);
+        }
+
+        // Filter by status
+        if ($request->has('status') && $request->status !== '') {
+            $query->where('is_active', $request->status === 'active');
+        }
+
+        $lecturers = $query->orderBy('name')->paginate(15);
+
+        return view('admin.lecturers.index', compact('lecturers'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.lecturers.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nip' => 'required|string|max:20|unique:lecturers,nip',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:lecturers,email',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:500',
+            'birth_date' => 'nullable|date|before:today',
+            'gender' => 'nullable|in:L,P',
+            'position' => 'nullable|string|max:100',
+            'department' => 'nullable|string|max:100',
+            'education' => 'nullable|string|max:100',
+            'bio' => 'nullable|string|max:1000',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'is_active' => 'boolean',
+        ]);
+
+        $data = $request->all();
+
+        if ($request->hasFile('photo')) {
+            $data['photo'] = $request->file('photo')->store('lecturers', 'public');
+        }
+
+        Lecturer::create($data);
+
+        return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil ditambahkan');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $lecturer = Lecturer::findOrFail($id);
+        return view('admin.lecturers.show', compact('lecturer'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $lecturer = Lecturer::findOrFail($id);
+        return view('admin.lecturers.edit', compact('lecturer'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $lecturer = Lecturer::findOrFail($id);
+
+        $request->validate([
+            'nip' => 'required|string|max:20|unique:lecturers,nip,' . $id,
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:lecturers,email,' . $id,
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:500',
+            'birth_date' => 'nullable|date|before:today',
+            'gender' => 'nullable|in:L,P',
+            'position' => 'nullable|string|max:100',
+            'department' => 'nullable|string|max:100',
+            'education' => 'nullable|string|max:100',
+            'bio' => 'nullable|string|max:1000',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'is_active' => 'boolean',
+        ]);
+
+        $data = $request->all();
+
+        if ($request->hasFile('photo')) {
+            // Delete old photo if exists
+            if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
+                Storage::disk('public')->delete($lecturer->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('lecturers', 'public');
+        }
+
+        $lecturer->update($data);
+
+        return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil diperbarui');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $lecturer = Lecturer::findOrFail($id);
+
+        // Delete photo if exists
+        if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
+            Storage::disk('public')->delete($lecturer->photo);
+        }
+
+        $lecturer->delete();
+
+        return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil dihapus');
+    }
+}

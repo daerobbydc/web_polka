@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\ContactInfo;
+use Illuminate\Http\Request;
+
+class ContactInfoController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $contactInfos = ContactInfo::orderBy('sort_order')->orderBy('created_at', 'desc')->paginate(20);
+
+        return view('admin.contact-infos.index', compact('contactInfos'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.contact-infos.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'type' => 'required|string|max:50',
+            'label' => 'required|string|max:255',
+            'value' => 'required|string|max:1000',
+            'icon' => 'nullable|string|max:50',
+            'sort_order' => 'integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        ContactInfo::create($request->all());
+
+        return redirect()->route('admin.contact-infos.index')->with('success', 'Informasi kontak berhasil ditambahkan.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $contactInfo = ContactInfo::findOrFail($id);
+
+        return view('admin.contact-infos.show', compact('contactInfo'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $contactInfo = ContactInfo::findOrFail($id);
+
+        return view('admin.contact-infos.edit', compact('contactInfo'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $contactInfo = ContactInfo::findOrFail($id);
+
+        $request->validate([
+            'type' => 'required|string|max:50',
+            'label' => 'required|string|max:255',
+            'value' => 'required|string|max:1000',
+            'icon' => 'nullable|string|max:50',
+            'sort_order' => 'integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        $contactInfo->update($request->all());
+
+        return redirect()->route('admin.contact-infos.index')->with('success', 'Informasi kontak berhasil diperbarui.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $contactInfo = ContactInfo::findOrFail($id);
+        $contactInfo->delete();
+
+        return redirect()->route('admin.contact-infos.index')->with('success', 'Informasi kontak berhasil dihapus.');
+    }
+}

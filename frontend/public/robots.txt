@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+
+# Allow all major search engines to crawl the site
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Disallow admin and API routes from being crawled
+Disallow: /admin/
+Disallow: /api/
+
+# Allow sitemap
+Sitemap: https://polka.ac.id/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1

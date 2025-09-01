@@ -1,0 +1,122 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Facility;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class FacilityController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $facilities = Facility::orderBy('sort_order')
+            ->orderBy('created_at', 'desc')
+            ->paginate(15);
+
+        return view('admin.facilities.index', compact('facilities'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.facilities.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'icon' => 'nullable|string|max:10',
+            'features' => 'nullable|string',
+            'color' => 'required|string|max:50',
+            'bg_color' => 'required|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+
+        // Convert features string to array
+        if ($request->features) {
+            $data['features'] = array_map('trim', explode(',', $request->features));
+        } else {
+            $data['features'] = [];
+        }
+
+        Facility::create($data);
+
+        return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dibuat');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $facility = Facility::findOrFail($id);
+        return view('admin.facilities.edit', compact('facility'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'icon' => 'nullable|string|max:10',
+            'features' => 'nullable|string',
+            'color' => 'required|string|max:50',
+            'bg_color' => 'required|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        $facility = Facility::findOrFail($id);
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+
+        // Convert features string to array
+        if ($request->features) {
+            $data['features'] = array_map('trim', explode(',', $request->features));
+        } else {
+            $data['features'] = [];
+        }
+
+        $facility->update($data);
+
+        return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil diperbarui');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $facility = Facility::findOrFail($id);
+        $facility->delete();
+
+        return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dihapus');
+    }
+}

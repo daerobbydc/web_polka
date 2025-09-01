@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: polka-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: polka_portal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - polka-network
+
+  # Laravel Backend
+  laravel:
+    build:
+      context: .
+      dockerfile: Dockerfile.laravel
+    container_name: polka-laravel
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      APP_KEY: base64:your-app-key-here
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: polka_portal
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+      - /var/www/html/vendor
+      - /var/www/html/node_modules
+    depends_on:
+      - postgres
+    networks:
+      - polka-network
+
+  # Next.js Frontend
+  nextjs:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.nextjs
+    container_name: polka-nextjs
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://laravel:8000/api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - laravel
+    networks:
+      - polka-network
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: polka-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/ssl/certs:ro
+    depends_on:
+      - laravel
+      - nextjs
+    networks:
+      - polka-network
+
+volumes:
+  postgres_data:
+
+networks:
+  polka-network:
+    driver: bridge

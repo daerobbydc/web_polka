@@ -1,0 +1,42 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\AlumniTestimonial;
+use Illuminate\Database\Seeder;
+
+class AlumniTestimonialSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        AlumniTestimonial::create([
+            'name' => 'Ahmad Rahman',
+            'program' => 'Teknik Informatika',
+            'graduation_year' => 2020,
+            'message' => 'Kuliah di POLKA AC.ID memberikan saya fondasi yang kuat dalam dunia IT. Pengalaman praktis dan dosen yang kompeten membuat saya siap menghadapi dunia kerja.',
+            'photo' => null,
+            'is_active' => true,
+        ]);
+
+        AlumniTestimonial::create([
+            'name' => 'Siti Nurhaliza',
+            'program' => 'Manajemen Bisnis',
+            'graduation_year' => 2019,
+            'message' => 'Program studi di POLKA AC.ID sangat komprehensif. Saya belajar tidak hanya teori, tapi juga keterampilan soft skills yang sangat berguna dalam karir saya.',
+            'photo' => null,
+            'is_active' => true,
+        ]);
+
+        AlumniTestimonial::create([
+            'name' => 'Budi Santoso',
+            'program' => 'Akuntansi',
+            'graduation_year' => 2021,
+            'message' => 'Fasilitas dan kurikulum di POLKA AC.ID mendukung perkembangan mahasiswa dengan baik. Saya sangat merekomendasikan universitas ini.',
+            'photo' => null,
+            'is_active' => true,
+        ]);
+    }
+}

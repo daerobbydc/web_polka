@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Service;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class ServiceController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $services = Service::orderBy('sort_order')
+            ->orderBy('created_at', 'desc')
+            ->paginate(15);
+
+        return view('admin.services.index', compact('services'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.services.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'icon' => 'nullable|string|max:10',
+            'href' => 'nullable|string|max:255',
+            'color' => 'required|string|max:50',
+            'bg_color' => 'required|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+
+        Service::create($data);
+
+        return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dibuat');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        $service = Service::findOrFail($id);
+        return view('admin.services.edit', compact('service'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'icon' => 'nullable|string|max:10',
+            'href' => 'nullable|string|max:255',
+            'color' => 'required|string|max:50',
+            'bg_color' => 'required|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'is_active' => 'boolean',
+        ]);
+
+        $service = Service::findOrFail($id);
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+
+        $service->update($data);
+
+        return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil diperbarui');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $service = Service::findOrFail($id);
+        $service->delete();
+
+        return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dihapus');
+    }
+}
