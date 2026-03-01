@@ -29,14 +29,13 @@ export default function Home() {
   const [servicesLoading, setServicesLoading] = useState(true);
   const [facilitiesLoading, setFacilitiesLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [currentNewsSlide, setCurrentNewsSlide] = useState(0);
 
   useEffect(() => {
     const fetchNews = async () => {
       try {
         setLoading(true);
         const response = await newsApi.getAll(1);
-        setNews(response.data.slice(0, 3));
+        setNews(response.data.slice(0, 6));
       } catch (err) {
         console.error('Error fetching news:', err);
         setNews([
@@ -72,6 +71,39 @@ export default function Home() {
             published_at: "2024-12-20T00:00:00.000000Z",
             created_at: "2024-12-20T00:00:00.000000Z",
             updated_at: "2024-12-20T00:00:00.000000Z"
+          },
+          {
+            id: 4,
+            title: "Kerjasama Industri dengan Telkom Indonesia",
+            content: "MoU tentang program magang, rekruitmen bersama, dan pengembangan kurikulum.",
+            excerpt: "MoU tentang program magang, rekruitmen bersama, dan pengembangan kurikulum.",
+            slug: "kerjasama-telkom-indonesia",
+            is_published: true,
+            published_at: "2024-12-10T00:00:00.000000Z",
+            created_at: "2024-12-10T00:00:00.000000Z",
+            updated_at: "2024-12-10T00:00:00.000000Z"
+          },
+          {
+            id: 5,
+            title: "Prestasi Mahasiswa di Olimpiade Nasional",
+            content: "Tim Politeknik Krakatau meraih juara 2 dalam kompetisi pemrograman.",
+            excerpt: "Tim Politeknik Krakatau meraih juara 2 dalam kompetisi pemrograman.",
+            slug: "prestasi-olimpiade-nasional",
+            is_published: true,
+            published_at: "2024-12-08T00:00:00.000000Z",
+            created_at: "2024-12-08T00:00:00.000000Z",
+            updated_at: "2024-12-08T00:00:00.000000Z"
+          },
+          {
+            id: 6,
+            title: "Peluncuran Laboratorium Cyber Security",
+            content: "Fasilitas baru untuk praktik keamanan siber dengan peralatan standar industri.",
+            excerpt: "Fasilitas baru untuk praktik keamanan siber dengan peralatan standar industri.",
+            slug: "laboratorium-cyber-security",
+            is_published: true,
+            published_at: "2024-12-05T00:00:00.000000Z",
+            created_at: "2024-12-05T00:00:00.000000Z",
+            updated_at: "2024-12-05T00:00:00.000000Z"
           }
         ]);
       } finally {
@@ -175,33 +207,6 @@ export default function Home() {
     }
   }, [partners.length, nextSlide]);
 
-  // News Slider Functions
-  const itemsPerNewsSlide = 3;
-  const getTotalNewsSlides = useCallback(() => Math.ceil(news.length / itemsPerNewsSlide), [news.length]);
-
-  const nextNewsSlide = useCallback(() => {
-    setCurrentNewsSlide((prev) => {
-      const totalSlides = getTotalNewsSlides();
-      return totalSlides > 1 ? (prev + 1) % totalSlides : 0;
-    });
-  }, [getTotalNewsSlides]);
-
-  const prevNewsSlide = useCallback(() => {
-    setCurrentNewsSlide((prev) => {
-      const totalSlides = getTotalNewsSlides();
-      return totalSlides > 1 ? (prev - 1 + totalSlides) % totalSlides : 0;
-    });
-  }, [getTotalNewsSlides]);
-
-  // Auto-slide for news
-  useEffect(() => {
-    if (news.length > itemsPerNewsSlide) {
-      const interval = setInterval(() => {
-        nextNewsSlide();
-      }, 6000);
-      return () => clearInterval(interval);
-    }
-  }, [news.length, nextNewsSlide]);
 
   return (
     <div className="min-h-screen">
@@ -362,9 +367,9 @@ export default function Home() {
           </ScrollReveal3D>
 
           {loading ? (
-            <div className="flex justify-center gap-6">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white rounded-2xl h-96 w-96 animate-pulse shadow-md overflow-hidden">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="bg-white rounded-2xl h-96 animate-pulse shadow-md overflow-hidden">
                   <div className="h-48 bg-gray-200 animate-pulse" />
                   <div className="p-6 space-y-3">
                     <div className="h-4 bg-gray-200 rounded w-1/4" />
@@ -380,133 +385,85 @@ export default function Home() {
               <p className="text-gray-600">Berita akan segera ditambahkan.</p>
             </div>
           ) : (
-            <div className="relative max-w-6xl mx-auto">
-              <div className="overflow-hidden rounded-2xl">
-                <div
-                  className="flex transition-transform duration-500 ease-in-out"
-                  style={{ transform: `translateX(-${currentNewsSlide * 100}%)` }}
-                >
-                  {Array.from({ length: Math.ceil(news.length / itemsPerNewsSlide) }, (_, slideIndex) => {
-                    const startIndex = slideIndex * itemsPerNewsSlide;
-                    return news.slice(startIndex, startIndex + itemsPerNewsSlide);
-                  }).map((slide, slideIndex) => (
-                    <div key={slideIndex} className="flex-shrink-0 w-full flex justify-center gap-6 py-8">
-                      {slide.map((newsItem, index) => (
-                        <ThreeDCard key={newsItem.id} className="flex-shrink-0 w-96">
-                          <a href={`/news/${newsItem.slug}`} className="block group h-full">
-                            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group-hover:shadow-2xl group-hover:border-blue-200 transition-all duration-300 h-full flex flex-col">
-                              {/* Image Container */}
-                              <div className="relative h-48 overflow-hidden">
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500">
-                                  {newsItem.image ? (
-                                    <img
-                                      src={newsItem.image}
-                                      alt={newsItem.title}
-                                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                    />
-                                  ) : (
-                                    <div className="w-full h-full flex items-center justify-center">
-                                      <span className="text-6xl">📰</span>
-                                    </div>
-                                  )}
-                                </div>
-                                {/* Overlay Gradient */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                                
-                                {/* Category Badge */}
-                                <div className="absolute top-4 left-4">
-                                  <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-bold rounded-full shadow-md">
-                                    BERITA
-                                  </span>
-                                </div>
-                                
-                                {/* Date Badge */}
-                                <div className="absolute bottom-4 left-4">
-                                  <span className="px-3 py-1 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-medium rounded-full shadow-md flex items-center gap-1">
-                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    {new Date(newsItem.published_at).toLocaleDateString('id-ID', {
-                                      day: 'numeric',
-                                      month: 'short',
-                                      year: 'numeric'
-                                    })}
-                                  </span>
-                                </div>
-                              </div>
-                              
-                              {/* Content */}
-                              <div className="p-6 flex flex-col flex-grow">
-                                <h3 className="font-bold text-xl text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
-                                  {newsItem.title}
-                                </h3>
-                                <p className="text-gray-600 text-sm line-clamp-3 mb-4 flex-grow">
-                                  {newsItem.excerpt || (newsItem.content ? newsItem.content.substring(0, 120) + '...' : '')}
-                                </p>
-                                
-                                {/* Read More Link */}
-                                <div className="flex items-center text-blue-600 font-semibold text-sm group-hover:gap-2 transition-all">
-                                  <span>Baca Selengkapnya</span>
-                                  <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                  </svg>
-                                </div>
-                              </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {news.map((newsItem) => (
+                <ThreeDCard key={newsItem.id}>
+                  <a href={`/news/${newsItem.slug}`} className="block group h-full">
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group-hover:shadow-2xl group-hover:border-blue-200 transition-all duration-300 h-full flex flex-col">
+                      {/* Image Container */}
+                      <div className="relative h-48 overflow-hidden">
+                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500">
+                          {newsItem.image ? (
+                            <img
+                              src={newsItem.image}
+                              alt={newsItem.title}
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <span className="text-6xl">📰</span>
                             </div>
-                          </a>
-                        </ThreeDCard>
-                      ))}
+                          )}
+                        </div>
+                        {/* Overlay Gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                        
+                        {/* Category Badge */}
+                        <div className="absolute top-4 left-4">
+                          <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-bold rounded-full shadow-md">
+                            BERITA
+                          </span>
+                        </div>
+                        
+                        {/* Date Badge */}
+                        <div className="absolute bottom-4 left-4">
+                          <span className="px-3 py-1 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-medium rounded-full shadow-md flex items-center gap-1">
+                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            {new Date(newsItem.published_at).toLocaleDateString('id-ID', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric'
+                            })}
+                          </span>
+                        </div>
+                      </div>
+                      
+                      {/* Content */}
+                      <div className="p-6 flex flex-col flex-grow">
+                        <h3 className="font-bold text-xl text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                          {newsItem.title}
+                        </h3>
+                        <p className="text-gray-600 text-sm line-clamp-3 mb-4 flex-grow">
+                          {newsItem.excerpt || (newsItem.content ? newsItem.content.substring(0, 120) + '...' : '')}
+                        </p>
+                        
+                        {/* Read More Link */}
+                        <div className="flex items-center text-blue-600 font-semibold text-sm group-hover:gap-2 transition-all">
+                          <span>Baca Selengkapnya</span>
+                          <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </div>
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Navigation */}
-              {news.length > itemsPerNewsSlide && (
-                <>
-                  <button
-                    onClick={prevNewsSlide}
-                    className="absolute -left-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
-                  >
-                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                    </svg>
-                  </button>
-                  <button
-                    onClick={nextNewsSlide}
-                    className="absolute -right-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
-                  >
-                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </>
-              )}
-
-              {/* Indicators */}
-              {news.length > itemsPerNewsSlide && (
-                <div className="flex justify-center gap-2 mt-8">
-                  {Array.from({ length: Math.ceil(news.length / itemsPerNewsSlide) }, (_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentNewsSlide(index)}
-                      className={`w-3 h-3 rounded-full transition-all ${
-                        currentNewsSlide === index ? 'bg-blue-600 w-8' : 'bg-blue-300'
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
+                  </a>
+                </ThreeDCard>
+              ))}
             </div>
           )}
 
           <div className="text-center mt-12">
-            <NavyButton href="/news" className="group">
-              Lihat Semua Berita
-              <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a
+              href="/news"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 group whitespace-nowrap"
+            >
+              <span>Lihat Semua Berita</span>
+              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
-            </NavyButton>
+            </a>
           </div>
         </div>
       </section>
