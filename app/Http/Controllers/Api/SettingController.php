@@ -167,4 +167,46 @@ class SettingController extends Controller
             'data' => $data,
         ]);
     }
+
+    /**
+     * Get statistics for homepage
+     */
+    public function statistics(): JsonResponse
+    {
+        $settings = Setting::where('group', 'statistics')->get();
+
+        $data = [];
+        foreach ($settings as $setting) {
+            $data[$setting->key] = $setting->getCastedValue();
+        }
+
+        // Format data for frontend
+        $statistics = [
+            'mahasiswa' => [
+                'value' => (int) ($data['stat_mahasiswa'] ?? 2500),
+                'suffix' => $data['stat_mahasiswa_suffix'] ?? '+',
+                'label' => 'Mahasiswa Aktif',
+            ],
+            'dosen' => [
+                'value' => (int) ($data['stat_dosen'] ?? 150),
+                'suffix' => $data['stat_dosen_suffix'] ?? '+',
+                'label' => 'Dosen Berkualitas',
+            ],
+            'kepuasan' => [
+                'value' => (int) ($data['stat_kepuasan'] ?? 95),
+                'suffix' => $data['stat_kepuasan_suffix'] ?? '%',
+                'label' => 'Tingkat Kepuasan',
+            ],
+            'mitra' => [
+                'value' => (int) ($data['stat_mitra'] ?? 50),
+                'suffix' => $data['stat_mitra_suffix'] ?? '+',
+                'label' => 'Mitra Industri',
+            ],
+        ];
+
+        return response()->json([
+            'success' => true,
+            'data' => $statistics,
+        ]);
+    }
 }

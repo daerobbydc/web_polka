@@ -12,9 +12,7 @@ use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\ContactInfoController;
 use App\Http\Controllers\Api\AcademicCalendarController as ApiAcademicCalendarController;
 use App\Http\Controllers\Admin\AcademicCalendarController;
-use App\Http\Controllers\Api\CourseScheduleController as ApiCourseScheduleController;
 use App\Http\Controllers\Api\AlumniTestimonialController;
-use App\Http\Controllers\Admin\CourseScheduleController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\PageController;
@@ -77,12 +75,6 @@ Route::prefix('api')->group(function () {
     Route::get('academic-calendar/semester/{semester}', [ApiAcademicCalendarController::class, 'bySemester']);
     Route::get('academic-calendar/upcoming', [ApiAcademicCalendarController::class, 'upcoming']);
 
-    // Course schedule routes
-    Route::get('course-schedules', [ApiCourseScheduleController::class, 'index']);
-    Route::get('course-schedules/current', [ApiCourseScheduleController::class, 'currentSemester']);
-    Route::get('course-schedules/day/{day}', [ApiCourseScheduleController::class, 'byDay']);
-    Route::get('course-schedules/program/{programId}', [ApiCourseScheduleController::class, 'byProgram']);
-
     // Menu routes
     Route::apiResource('menus', MenuController::class)->only(['index', 'show']);
 
@@ -102,6 +94,7 @@ Route::prefix('api')->group(function () {
     Route::get('settings/logos', [ApiSettingController::class, 'logos']);
     Route::get('settings/contact', [ApiSettingController::class, 'contact']);
     Route::get('settings/social', [ApiSettingController::class, 'social']);
+    Route::get('settings/statistics', [ApiSettingController::class, 'statistics']);
     Route::get('settings/{key}', [ApiSettingController::class, 'show']);
 
     // Ticket routes (authenticated users)
@@ -238,17 +231,6 @@ Route::prefix('admin')->middleware(['auth', 'role:admin,editor'])->group(functio
         'edit' => 'admin.academic-calendars.edit',
         'update' => 'admin.academic-calendars.update',
         'destroy' => 'admin.academic-calendars.destroy',
-    ]);
-
-    // Course Schedules routes
-    Route::resource('course-schedules', \App\Http\Controllers\Admin\CourseScheduleController::class)->names([
-        'index' => 'admin.course-schedules.index',
-        'create' => 'admin.course-schedules.create',
-        'store' => 'admin.course-schedules.store',
-        'show' => 'admin.course-schedules.show',
-        'edit' => 'admin.course-schedules.edit',
-        'update' => 'admin.course-schedules.update',
-        'destroy' => 'admin.course-schedules.destroy',
     ]);
 
     // Lecturers routes

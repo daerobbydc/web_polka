@@ -33,7 +33,7 @@
         <div class="border-b border-gray-200">
             <nav class="flex space-x-8 px-6" aria-label="Tabs">
                 @php
-                    $groups = ['general' => 'Umum', 'appearance' => 'Tampilan', 'contact' => 'Kontak', 'social' => 'Media Sosial', 'seo' => 'SEO'];
+                    $groups = ['general' => 'Umum', 'appearance' => 'Tampilan', 'contact' => 'Kontak', 'social' => 'Media Sosial', 'seo' => 'SEO', 'statistics' => 'Statistik'];
                     $currentGroup = request('group', 'general');
                 @endphp
                 

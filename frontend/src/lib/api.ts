@@ -488,6 +488,19 @@ export interface SettingItem {
   updated_at: string;
 }
 
+export interface StatisticsItem {
+  value: number;
+  suffix: string;
+  label: string;
+}
+
+export interface StatisticsData {
+  mahasiswa: StatisticsItem;
+  dosen: StatisticsItem;
+  kepuasan: StatisticsItem;
+  mitra: StatisticsItem;
+}
+
 export const settingsApi = {
   getAll: async (): Promise<SettingItem[]> => {
     // Add timestamp to prevent caching
@@ -539,6 +552,13 @@ export const settingsApi = {
     }
     // If data is already an object (key-value pairs)
     return data as Record<string, string>;
+  },
+  // Get statistics for homepage
+  getStatistics: async (): Promise<StatisticsData> => {
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings/statistics?_t=${timestamp}`);
+    const result = await response.json();
+    return result.data || result;
   }
 };
 

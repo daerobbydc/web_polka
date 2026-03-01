@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { newsApi, partnersApi, servicesApi, facilitiesApi } from '../lib/api';
-import type { NewsItem, PartnerItem, ServiceItem, FacilityItem } from '../lib/api';
+import { newsApi, partnersApi, servicesApi, facilitiesApi, settingsApi } from '../lib/api';
+import type { NewsItem, PartnerItem, ServiceItem, FacilityItem, StatisticsData } from '../lib/api';
 import ScrollToTop from '../components/ScrollToTop';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -19,6 +19,12 @@ export default function Home() {
   const [partners, setPartners] = useState<PartnerItem[]>([]);
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [facilities, setFacilities] = useState<FacilityItem[]>([]);
+  const [statistics, setStatistics] = useState<StatisticsData>({
+    mahasiswa: { value: 2500, suffix: '+', label: 'Mahasiswa Aktif' },
+    dosen: { value: 150, suffix: '+', label: 'Dosen Berkualitas' },
+    kepuasan: { value: 95, suffix: '%', label: 'Tingkat Kepuasan' },
+    mitra: { value: 50, suffix: '+', label: 'Mitra Industri' },
+  });
   const [loading, setLoading] = useState(true);
   const [servicesLoading, setServicesLoading] = useState(true);
   const [facilitiesLoading, setFacilitiesLoading] = useState(true);
@@ -123,6 +129,23 @@ export default function Home() {
     };
 
     fetchFacilities();
+  }, []);
+
+  // Fetch statistics from backend
+  useEffect(() => {
+    const fetchStatistics = async () => {
+      try {
+        const data = await settingsApi.getStatistics();
+        if (data) {
+          setStatistics(data);
+        }
+      } catch (err) {
+        console.error('Error fetching statistics:', err);
+        // Keep default values on error
+      }
+    };
+
+    fetchStatistics();
   }, []);
 
   // Carousel functions
@@ -244,10 +267,10 @@ export default function Home() {
                     <span className="text-2xl">🎓</span>
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 text-transparent bg-gradient-to-r from-white to-blue-200 bg-clip-text">
-                    <Counter end={2500} suffix="+" />
+                    <Counter end={statistics.mahasiswa.value} suffix={statistics.mahasiswa.suffix} />
                   </div>
                   <div className="text-sm md:text-base text-blue-200">
-                    Mahasiswa Aktif
+                    {statistics.mahasiswa.label}
                   </div>
                 </div>
 
@@ -256,10 +279,10 @@ export default function Home() {
                     <span className="text-2xl">👨‍🏫</span>
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 text-transparent bg-gradient-to-r from-white to-blue-200 bg-clip-text">
-                    <Counter end={150} suffix="+" />
+                    <Counter end={statistics.dosen.value} suffix={statistics.dosen.suffix} />
                   </div>
                   <div className="text-sm md:text-base text-blue-200">
-                    Dosen Berkualitas
+                    {statistics.dosen.label}
                   </div>
                 </div>
 
@@ -268,10 +291,10 @@ export default function Home() {
                     <span className="text-2xl">⭐</span>
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 text-transparent bg-gradient-to-r from-white to-blue-200 bg-clip-text">
-                    <Counter end={95} suffix="%" />
+                    <Counter end={statistics.kepuasan.value} suffix={statistics.kepuasan.suffix} />
                   </div>
                   <div className="text-sm md:text-base text-blue-200">
-                    Tingkat Kepuasan
+                    {statistics.kepuasan.label}
                   </div>
                 </div>
 
@@ -280,10 +303,10 @@ export default function Home() {
                     <span className="text-2xl">🤝</span>
                   </div>
                   <div className="text-3xl md:text-4xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 text-transparent bg-gradient-to-r from-white to-blue-200 bg-clip-text">
-                    <Counter end={50} suffix="+" />
+                    <Counter end={statistics.mitra.value} suffix={statistics.mitra.suffix} />
                   </div>
                   <div className="text-sm md:text-base text-blue-200">
-                    Mitra Industri
+                    {statistics.mitra.label}
                   </div>
                 </div>
               </div>
