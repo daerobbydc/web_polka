@@ -200,7 +200,7 @@ export default function ProgramStudi() {
               Daftar sekarang dan jadilah bagian dari komunitas akademik Politeknik Krakatau
             </p>
             <a
-              href="#"
+              href="https://pmb.polka.ac.id/"
               className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 font-bold rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300"
             >
               Daftar Sekarang
