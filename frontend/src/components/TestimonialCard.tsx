@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import Card from './Card';
 
 interface TestimonialCardProps {
@@ -45,10 +46,12 @@ export default function TestimonialCard({
         <div className="flex items-center mb-6">
           <div className="flex-shrink-0 mr-4">
             {photo && !imageError ? (
-              <img
+              <Image
                 src={photo}
                 alt={name}
-                className="w-16 h-16 rounded-full object-cover border-4 border-gray-100 group-hover:border-blue-200 transition-colors duration-300"
+                width={64}
+                height={64}
+                className="rounded-full object-cover border-4 border-gray-100 group-hover:border-blue-200 transition-colors duration-300"
                 onError={() => setImageError(true)}
               />
             ) : (
@@ -71,7 +74,7 @@ export default function TestimonialCard({
 
         {/* Message */}
         <blockquote className="text-gray-700 leading-relaxed mb-4 italic">
-          "{message}"
+          &ldquo;{message}&rdquo;
         </blockquote>
 
         {/* Star Rating */}

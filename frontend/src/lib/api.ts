@@ -1,5 +1,23 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
+// Interface for contact form data
+export interface ContactFormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+}
+
+// Interface for ticket data
+export interface TicketData {
+  title: string;
+  description: string;
+  category: 'academic' | 'facility' | 'financial' | 'technical' | 'other';
+  priority?: 'low' | 'medium' | 'high' | 'urgent';
+}
+
 export const apiClient = {
   profile: {
     get: () => fetch(`${API_BASE_URL}/api/profile`),
@@ -23,7 +41,7 @@ export const apiClient = {
     getAll: () => fetch(`${API_BASE_URL}/api/facilities`),
   },
   contacts: {
-    submit: (data: any) => fetch(`${API_BASE_URL}/api/contacts`, {
+    submit: (data: ContactFormData) => fetch(`${API_BASE_URL}/api/contacts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -71,6 +89,46 @@ export const apiClient = {
     getAll: () => fetch(`${API_BASE_URL}/api/alumni-testimonials`),
     getById: (id: string) => fetch(`${API_BASE_URL}/api/alumni-testimonials/${id}`),
   },
+  tickets: {
+    getAll: (token: string, params?: { status?: string; category?: string; page?: number }) => {
+      const queryParams = new URLSearchParams();
+      if (params?.status) queryParams.append('status', params.status);
+      if (params?.category) queryParams.append('category', params.category);
+      if (params?.page) queryParams.append('page', params.page.toString());
+      return fetch(`${API_BASE_URL}/api/tickets?${queryParams}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+    },
+    create: (token: string, data: TicketData) => fetch(`${API_BASE_URL}/api/tickets`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(data),
+    }),
+    getById: (token: string, id: string) => fetch(`${API_BASE_URL}/api/tickets/${id}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    }),
+    update: (token: string, id: string, data: Partial<TicketData>) => fetch(`${API_BASE_URL}/api/tickets/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify(data),
+    }),
+    delete: (token: string, id: string) => fetch(`${API_BASE_URL}/api/tickets/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    }),
+  },
+  settings: {
+    getAll: () => fetch(`${API_BASE_URL}/api/settings/public`),
+    getGrouped: () => fetch(`${API_BASE_URL}/api/settings/grouped`),
+    getByKey: (key: string) => fetch(`${API_BASE_URL}/api/settings/${key}`),
+    getByGroup: (group: string) => fetch(`${API_BASE_URL}/api/settings/group/${group}`),
+  },
 };
 
 // Legacy API functions for backward compatibility
@@ -117,7 +175,7 @@ export const facilitiesApi = {
 };
 
 export const contactsApi = {
-  submit: async (data: any) => {
+  submit: async (data: ContactFormData) => {
     const response = await apiClient.contacts.submit(data);
     return response.json();
   }
@@ -174,11 +232,13 @@ export const courseSchedulesApi = {
 
 export const menusApi = {
   getAll: async () => {
-    const response = await apiClient.menus.getAll();
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/menus?_t=${timestamp}`);
     return response.json();
   },
   getById: async (id: string) => {
-    const response = await apiClient.menus.getById(id);
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/menus/${id}?_t=${timestamp}`);
     return response.json();
   }
 };
@@ -205,6 +265,29 @@ export const alumniTestimonialsApi = {
   },
   getById: async (id: string) => {
     const response = await apiClient.alumniTestimonials.getById(id);
+    return response.json();
+  }
+};
+
+export const ticketsApi = {
+  getAll: async (token: string, params?: { status?: string; category?: string; page?: number }) => {
+    const response = await apiClient.tickets.getAll(token, params);
+    return response.json();
+  },
+  create: async (token: string, data: TicketData) => {
+    const response = await apiClient.tickets.create(token, data);
+    return response.json();
+  },
+  getById: async (token: string, id: string) => {
+    const response = await apiClient.tickets.getById(token, id);
+    return response.json();
+  },
+  update: async (token: string, id: string, data: Partial<TicketData>) => {
+    const response = await apiClient.tickets.update(token, id, data);
+    return response.json();
+  },
+  delete: async (token: string, id: string) => {
+    const response = await apiClient.tickets.delete(token, id);
     return response.json();
   }
 };
@@ -368,5 +451,95 @@ export interface TestimonialItem {
   photo: string | null;
   created_at: string;
 }
+
+export interface TicketItem {
+  id: number;
+  title: string;
+  description: string;
+  status: 'open' | 'in_progress' | 'resolved' | 'closed';
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  category: 'academic' | 'facility' | 'financial' | 'technical' | 'other';
+  user_id: number;
+  assigned_to?: number | null;
+  created_at: string;
+  updated_at: string;
+  user: {
+    id: number;
+    name: string;
+    email: string;
+  };
+  assignedAdmin?: {
+    id: number;
+    name: string;
+    email: string;
+  } | null;
+}
+
+export interface SettingItem {
+  id: number;
+  key: string;
+  value: string;
+  type: 'text' | 'textarea' | 'number' | 'boolean' | 'image';
+  group: string;
+  label: string;
+  description?: string;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export const settingsApi = {
+  getAll: async (): Promise<SettingItem[]> => {
+    // Add timestamp to prevent caching
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings?_t=${timestamp}`);
+    const result = await response.json();
+    return result.data || result;
+  },
+  getGrouped: async (): Promise<Record<string, SettingItem[]>> => {
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings/grouped?_t=${timestamp}`);
+    const result = await response.json();
+    return result.data || result;
+  },
+  getByKey: async (key: string): Promise<SettingItem> => {
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings/${key}?_t=${timestamp}`);
+    const result = await response.json();
+    return result.data || result;
+  },
+  getByGroup: async (group: string): Promise<SettingItem[]> => {
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings/group/${group}?_t=${timestamp}`);
+    const result = await response.json();
+    return result.data || result;
+  },
+  // Helper to get value by key with default
+  getValue: async (key: string, defaultValue: string = ''): Promise<string> => {
+    try {
+      const setting = await settingsApi.getByKey(key);
+      return setting?.value || defaultValue;
+    } catch {
+      return defaultValue;
+    }
+  },
+  // Get all settings as key-value object
+  getAllAsObject: async (): Promise<Record<string, string>> => {
+    const timestamp = Date.now();
+    const response = await fetch(`${API_BASE_URL}/api/settings/public?_t=${timestamp}`);
+    const result = await response.json();
+    const data = result.data || result;
+    
+    // Handle both array of objects and object response
+    if (Array.isArray(data)) {
+      return data.reduce((acc, setting) => {
+        acc[setting.key] = setting.value;
+        return acc;
+      }, {} as Record<string, string>);
+    }
+    // If data is already an object (key-value pairs)
+    return data as Record<string, string>;
+  }
+};
 
 export default apiClient;

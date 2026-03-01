@@ -17,6 +17,18 @@ services:
     networks:
       - polka-network
 
+  # Redis Cache & Queue
+  redis:
+    image: redis:7-alpine
+    container_name: polka-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - polka-network
+
   # Laravel Backend
   laravel:
     build:
@@ -83,6 +95,7 @@ services:
 
 volumes:
   postgres_data:
+  redis_data:
 
 networks:
   polka-network:

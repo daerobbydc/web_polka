@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Halaman - Politeknik Krakatau</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+    <script src="{{ asset('assets/jodit.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
+
     <style>
         .sidebar-transition { transition: all 0.3s ease; }
         .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -192,65 +194,30 @@
             document.getElementById('slug').value = slug;
         });
 
-        // Initialize CKEditor 5
-        ClassicEditor
-            .create( document.querySelector( '#content' ), {
-                toolbar: [
-                    'sourceEditing',
-                    '|',
-                    'heading',
-                    '|',
-                    'bold',
-                    'italic',
-                    'underline',
-                    'strikethrough',
-                    '|',
-                    'bulletedList',
-                    'numberedList',
-                    '|',
-                    'alignment:left',
-                    'alignment:center',
-                    'alignment:right',
-                    'alignment:justify',
-                    '|',
-                    'link',
-                    'imageUpload',
-                    'blockQuote',
-                    'insertTable',
-                    'mediaEmbed',
-                    'horizontalLine',
-                    '|',
-                    'fontSize',
-                    'fontColor',
-                    'fontBackgroundColor',
-                    '|',
-                    'undo',
-                    'redo'
-                ],
-                language: 'id',
-                image: {
-                    toolbar: [
-                        'imageTextAlternative',
-                        'toggleImageCaption',
-                        'imageStyle:inline',
-                        'imageStyle:block',
-                        'imageStyle:side'
+        // Initialize Jodit Editor
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing Jodit...');
+            if (typeof Jodit !== 'undefined') {
+                console.log('Jodit is available');
+                const editor = new Jodit('#content', {
+                    height: 400,
+                    language: 'id',
+                    toolbar: true,
+                    buttons: [
+                        'source', '|',
+                        'bold', 'italic', 'underline', 'strikethrough', '|',
+                        'ul', 'ol', '|',
+                        'font', 'fontsize', 'brush', 'paragraph', '|',
+                        'image', 'table', 'link', '|',
+                        'align', 'undo', 'redo', '|',
+                        'hr', 'eraser', 'copyformat'
                     ]
-                },
-                table: {
-                    contentToolbar: [
-                        'tableColumn',
-                        'tableRow',
-                        'mergeTableCells'
-                    ]
-                }
-            } )
-            .then( editor => {
-                console.log( 'Editor was initialized', editor );
-            } )
-            .catch( error => {
-                console.error( error );
-            } );
+                });
+                console.log('Jodit initialized successfully');
+            } else {
+                console.error('Jodit is not loaded');
+            }
+        });
     </script>
 </body>
 </html>

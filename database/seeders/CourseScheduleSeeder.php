@@ -191,7 +191,14 @@ class CourseScheduleSeeder extends Seeder
         ];
 
         foreach ($schedules as $schedule) {
-            CourseSchedule::create($schedule);
+            CourseSchedule::updateOrCreate(
+                [
+                    'course_code' => $schedule['course_code'],
+                    'academic_year' => $schedule['academic_year'],
+                    'semester' => $schedule['semester'],
+                ],
+                $schedule
+            );
         }
     }
 }

@@ -45,7 +45,7 @@ Keuntungan:
 - Sertifikat penghargaan
 
 Pendaftaran dibuka setiap semester ganjil.',
-                'priority' => 10,
+                'priority' => 'urgent',
                 'is_published' => true,
                 'published_at' => now(),
                 'expires_at' => now()->addMonths(6),
@@ -69,7 +69,7 @@ Keuntungan:
 - Pengembangan karir di bidang dakwah
 
 Program ini terbatas untuk 5 penerima beasiswa per tahun akademik.',
-                'priority' => 9,
+                'priority' => 'high',
                 'is_published' => true,
                 'published_at' => now(),
                 'expires_at' => now()->addMonths(4),
@@ -94,7 +94,7 @@ Keuntungan:
 - Sertifikasi kompetensi IT
 
 Perusahaan mitra: PT. Teknologi Nusantara, PT. Digital Solutions Indonesia, PT. Inovasi Teknologi Maju.',
-                'priority' => 8,
+                'priority' => 'high',
                 'is_published' => true,
                 'published_at' => now(),
                 'expires_at' => now()->addMonths(3),
@@ -119,7 +119,7 @@ Keuntungan:
 - Pendampingan karir di bidang olahraga
 
 Cabang olahraga yang didukung: Basket, Futsal, Voli, Bulutangkis, Tenis Meja, Karate, Taekwondo.',
-                'priority' => 7,
+                'priority' => 'medium',
                 'is_published' => true,
                 'published_at' => now(),
                 'expires_at' => now()->addMonths(5),
@@ -143,7 +143,7 @@ Keuntungan:
 - Program bimbingan khusus
 
 Program ini dibuka untuk anak guru/dosen dari semua jenjang pendidikan.',
-                'priority' => 6,
+                'priority' => 'low',
                 'is_published' => true,
                 'published_at' => now(),
                 'expires_at' => now()->addMonths(12),
@@ -152,7 +152,10 @@ Program ini dibuka untuk anak guru/dosen dari semua jenjang pendidikan.',
         ];
 
         foreach ($scholarships as $scholarship) {
-            Announcement::create($scholarship);
+            Announcement::updateOrCreate(
+                ['slug' => $scholarship['slug']],
+                $scholarship
+            );
         }
     }
 }

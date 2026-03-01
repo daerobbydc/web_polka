@@ -30,6 +30,10 @@ use App\Http\Controllers\Admin\MenuController as AdminMenuController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\LecturerController as AdminLecturerController;
 use App\Http\Controllers\Admin\AlumniTestimonialsController;
+use App\Http\Controllers\Admin\TicketController as AdminTicketController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
+use App\Http\Controllers\Api\SettingController as ApiSettingController;
+use App\Http\Controllers\Api\TicketController as ApiTicketController;
 
 Route::get('/', function () {
     // Serve Next.js frontend
@@ -89,12 +93,30 @@ Route::prefix('api')->group(function () {
 
     // Alumni testimonials routes
     Route::apiResource('alumni-testimonials', AlumniTestimonialController::class)->only(['index', 'show']);
+
+    // Settings routes - specific routes must come before parameterized routes
+    Route::get('settings', [ApiSettingController::class, 'index']);
+    Route::get('settings/public', [ApiSettingController::class, 'public']);
+    Route::get('settings/grouped', [ApiSettingController::class, 'grouped']);
+    Route::get('settings/group/{group}', [ApiSettingController::class, 'byGroup']);
+    Route::get('settings/logos', [ApiSettingController::class, 'logos']);
+    Route::get('settings/contact', [ApiSettingController::class, 'contact']);
+    Route::get('settings/social', [ApiSettingController::class, 'social']);
+    Route::get('settings/{key}', [ApiSettingController::class, 'show']);
+
+    // Ticket routes (authenticated users)
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::apiResource('tickets', ApiTicketController::class);
+    });
 });
 
 // Authentication Routes
 Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
+
+// User Routes (redirect to Next.js frontend for user interface)
+// Note: User interface is handled by Next.js frontend, not Laravel views
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth', 'role:admin,editor'])->group(function () {
@@ -260,5 +282,24 @@ Route::prefix('admin')->middleware(['auth', 'role:admin,editor'])->group(functio
         'edit' => 'admin.alumni-testimonials.edit',
         'update' => 'admin.alumni-testimonials.update',
         'destroy' => 'admin.alumni-testimonials.destroy',
+    ]);
+
+    // Tickets routes
+    Route::resource('tickets', AdminTicketController::class)->names([
+        'index' => 'admin.tickets.index',
+        'show' => 'admin.tickets.show',
+        'update' => 'admin.tickets.update',
+        'destroy' => 'admin.tickets.destroy',
+    ])->only(['index', 'show', 'update', 'destroy']);
+
+    // Settings routes
+    Route::put('settings/update-all', [AdminSettingController::class, 'updateAll'])->name('admin.settings.update-all');
+    Route::resource('settings', AdminSettingController::class)->names([
+        'index' => 'admin.settings.index',
+        'create' => 'admin.settings.create',
+        'store' => 'admin.settings.store',
+        'edit' => 'admin.settings.edit',
+        'update' => 'admin.settings.update',
+        'destroy' => 'admin.settings.destroy',
     ]);
 });

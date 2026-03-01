@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
 import StructuredData from "@/components/StructuredData";
 import PageTransition from "@/components/PageTransition";
+import { SettingsProvider } from "@/lib/SettingsContext";
+import DynamicSEO from "@/components/DynamicSEO";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Portal Kampus Politeknik Krakatau",
+    default: "Politeknik Krakatau - Kampus Vokasi Terdepan",
     template: "%s | Politeknik Krakatau"
   },
-  description: "Portal resmi kampus Politeknik Krakatau - Informasi akademik, berita, dan layanan digital terintegrasi. Program studi Teknik Informatika, Sistem Informasi, dan Manajemen Informatika.",
-  keywords: ["kampus", "universitas", "teknik informatika", "sistem informasi", "manajemen informatika", "pendidikan tinggi", "PMB", "kuliah"],
+  description: "Politeknik Krakatau - Institusi pendidikan vokasi terkemuka di Cilegon, Banten. Program studi Teknik Informatika, Sistem Informasi, dan Manajemen Informatika dengan fasilitas modern dan kurikulum berbasis industri.",
+  keywords: ["politeknik krakatau", "kampus cilegon", "teknik informatika", "sistem informasi", "manajemen informatika", "pendidikan vokasi", "pmb online", "kuliah cilegon", "kampus banten"],
   authors: [{ name: "Politeknik Krakatau" }],
   creator: "Politeknik Krakatau",
   publisher: "Politeknik Krakatau",
@@ -36,8 +39,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: "Portal Kampus Politeknik Krakatau",
-    description: "Portal resmi kampus Politeknik Krakatau - Informasi akademik, berita, dan layanan digital terintegrasi",
+    title: "Politeknik Krakatau - Kampus Vokasi Terdepan",
+    description: "Institusi pendidikan vokasi terkemuka di Cilegon, Banten dengan program studi unggulan dan fasilitas modern.",
     url: "https://polka.ac.id",
     siteName: "Politeknik Krakatau",
     images: [
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Politeknik Krakatau - Kampus Teknologi Informasi Terdepan",
+        alt: "Politeknik Krakatau - Kampus Vokasi Terdepan",
       },
     ],
     locale: "id_ID",
@@ -53,8 +56,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portal Kampus Politeknik Krakatau",
-    description: "Portal resmi kampus Politeknik Krakatau - Informasi akademik, berita, dan layanan digital terintegrasi",
+    title: "Politeknik Krakatau - Kampus Vokasi Terdepan",
+    description: "Institusi pendidikan vokasi terkemuka di Cilegon, Banten dengan program studi unggulan.",
     images: ["/og-image.jpg"],
     creator: "@polka_ac_id",
   },
@@ -80,10 +83,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-navy-50 text-navy-900`}
       >
+        {/* Background Pattern */}
+        <div className="fixed inset-0 pointer-events-none z-0">
+          <div className="absolute inset-0 bg-pattern-grid opacity-30" />
+          <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-gradient-to-br from-navy-200/20 to-transparent rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-gradient-to-tl from-navy-300/20 to-transparent rounded-full blur-3xl" />
+        </div>
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
           strategy="afterInteractive"
@@ -96,11 +106,21 @@ export default function RootLayout({
             gtag('config', 'GA_MEASUREMENT_ID');
           `}
         </Script>
+        
         <StructuredData />
-        <PageTransition>
-          {children}
-        </PageTransition>
-        <Analytics />
+        
+        <SettingsProvider>
+          <DynamicSEO />
+          <PageTransition>
+            <div className="relative z-10">
+              {children}
+            </div>
+          </PageTransition>
+        </SettingsProvider>
+        
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
