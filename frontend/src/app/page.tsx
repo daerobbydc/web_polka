@@ -29,6 +29,7 @@ export default function Home() {
   const [servicesLoading, setServicesLoading] = useState(true);
   const [facilitiesLoading, setFacilitiesLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentNewsSlide, setCurrentNewsSlide] = useState(0);
 
   useEffect(() => {
     const fetchNews = async () => {
@@ -174,6 +175,34 @@ export default function Home() {
     }
   }, [partners.length, nextSlide]);
 
+  // News Slider Functions
+  const itemsPerNewsSlide = 3;
+  const getTotalNewsSlides = useCallback(() => Math.ceil(news.length / itemsPerNewsSlide), [news.length]);
+
+  const nextNewsSlide = useCallback(() => {
+    setCurrentNewsSlide((prev) => {
+      const totalSlides = getTotalNewsSlides();
+      return totalSlides > 1 ? (prev + 1) % totalSlides : 0;
+    });
+  }, [getTotalNewsSlides]);
+
+  const prevNewsSlide = useCallback(() => {
+    setCurrentNewsSlide((prev) => {
+      const totalSlides = getTotalNewsSlides();
+      return totalSlides > 1 ? (prev - 1 + totalSlides) % totalSlides : 0;
+    });
+  }, [getTotalNewsSlides]);
+
+  // Auto-slide for news
+  useEffect(() => {
+    if (news.length > itemsPerNewsSlide) {
+      const interval = setInterval(() => {
+        nextNewsSlide();
+      }, 6000);
+      return () => clearInterval(interval);
+    }
+  }, [news.length, nextNewsSlide]);
+
   return (
     <div className="min-h-screen">
       {/* Header */}
@@ -204,25 +233,14 @@ export default function Home() {
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <div className="text-center">
-            {/* Badge */}
-            <ScrollReveal3D direction="down" delay={100}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8 animate-pulse-glow">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span className="text-white/90 text-sm font-medium">Penerimaan Mahasiswa Baru 2024/2025</span>
-              </div>
-            </ScrollReveal3D>
-
             {/* Main Heading */}
             <ScrollReveal3D direction="up" delay={200}>
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
                 <span className="block text-white mb-2">
-                  Bergabunglah dengan
+                  Bergabunglah Bersama
                 </span>
                 <span className="block mb-2">
-                  <GradientText text="Komunitas Akademik" gradient="from-blue-300 via-white to-indigo-300" animate={true} />
-                </span>
-                <span className="block text-white/90">
-                  Politeknik Krakatau
+                  <GradientText text="Politeknik Krakatau" gradient="from-blue-300 via-white to-indigo-300" animate={true} />
                 </span>
               </h1>
             </ScrollReveal3D>
@@ -344,41 +362,152 @@ export default function Home() {
           </ScrollReveal3D>
 
           {loading ? (
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="flex justify-center gap-6">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-white rounded-2xl h-96 animate-pulse" />
+                <div key={i} className="bg-white rounded-2xl h-96 w-96 animate-pulse shadow-md overflow-hidden">
+                  <div className="h-48 bg-gray-200 animate-pulse" />
+                  <div className="p-6 space-y-3">
+                    <div className="h-4 bg-gray-200 rounded w-1/4" />
+                    <div className="h-6 bg-gray-200 rounded w-3/4" />
+                    <div className="h-4 bg-gray-200 rounded w-full" />
+                    <div className="h-4 bg-gray-200 rounded w-2/3" />
+                  </div>
+                </div>
               ))}
             </div>
+          ) : news.length === 0 ? (
+            <div className="text-center py-12">
+              <p className="text-gray-600">Berita akan segera ditambahkan.</p>
+            </div>
           ) : (
-            <>
-              <StaggerContainer staggerDelay={100} className="grid md:grid-cols-3 gap-8">
-                {news.map((newsItem) => (
-                  <NewsCard
-                    key={newsItem.id}
-                    title={newsItem.title}
-                    excerpt={newsItem.excerpt || newsItem.content.substring(0, 150) + '...'}
-                    date={new Date(newsItem.published_at).toLocaleDateString('id-ID', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
-                    category="Berita"
-                    image={newsItem.image}
-                    href={`/news/${newsItem.slug}`}
-                  />
-                ))}
-              </StaggerContainer>
-
-              <div className="text-center mt-12">
-                <NavyButton href="/news" className="group">
-                  Lihat Semua Berita
-                  <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </NavyButton>
+            <div className="relative max-w-6xl mx-auto">
+              <div className="overflow-hidden rounded-2xl">
+                <div
+                  className="flex transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(-${currentNewsSlide * 100}%)` }}
+                >
+                  {Array.from({ length: Math.ceil(news.length / itemsPerNewsSlide) }, (_, slideIndex) => {
+                    const startIndex = slideIndex * itemsPerNewsSlide;
+                    return news.slice(startIndex, startIndex + itemsPerNewsSlide);
+                  }).map((slide, slideIndex) => (
+                    <div key={slideIndex} className="flex-shrink-0 w-full flex justify-center gap-6 py-8">
+                      {slide.map((newsItem, index) => (
+                        <ThreeDCard key={newsItem.id} className="flex-shrink-0 w-96">
+                          <a href={`/news/${newsItem.slug}`} className="block group h-full">
+                            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden group-hover:shadow-2xl group-hover:border-blue-200 transition-all duration-300 h-full flex flex-col">
+                              {/* Image Container */}
+                              <div className="relative h-48 overflow-hidden">
+                                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500">
+                                  {newsItem.image ? (
+                                    <img
+                                      src={newsItem.image}
+                                      alt={newsItem.title}
+                                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    />
+                                  ) : (
+                                    <div className="w-full h-full flex items-center justify-center">
+                                      <span className="text-6xl">📰</span>
+                                    </div>
+                                  )}
+                                </div>
+                                {/* Overlay Gradient */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                                
+                                {/* Category Badge */}
+                                <div className="absolute top-4 left-4">
+                                  <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-bold rounded-full shadow-md">
+                                    BERITA
+                                  </span>
+                                </div>
+                                
+                                {/* Date Badge */}
+                                <div className="absolute bottom-4 left-4">
+                                  <span className="px-3 py-1 bg-blue-600/90 backdrop-blur-sm text-white text-xs font-medium rounded-full shadow-md flex items-center gap-1">
+                                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    {new Date(newsItem.published_at).toLocaleDateString('id-ID', {
+                                      day: 'numeric',
+                                      month: 'short',
+                                      year: 'numeric'
+                                    })}
+                                  </span>
+                                </div>
+                              </div>
+                              
+                              {/* Content */}
+                              <div className="p-6 flex flex-col flex-grow">
+                                <h3 className="font-bold text-xl text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                                  {newsItem.title}
+                                </h3>
+                                <p className="text-gray-600 text-sm line-clamp-3 mb-4 flex-grow">
+                                  {newsItem.excerpt || (newsItem.content ? newsItem.content.substring(0, 120) + '...' : '')}
+                                </p>
+                                
+                                {/* Read More Link */}
+                                <div className="flex items-center text-blue-600 font-semibold text-sm group-hover:gap-2 transition-all">
+                                  <span>Baca Selengkapnya</span>
+                                  <svg className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                  </svg>
+                                </div>
+                              </div>
+                            </div>
+                          </a>
+                        </ThreeDCard>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </>
+
+              {/* Navigation */}
+              {news.length > itemsPerNewsSlide && (
+                <>
+                  <button
+                    onClick={prevNewsSlide}
+                    className="absolute -left-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
+                  >
+                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button
+                    onClick={nextNewsSlide}
+                    className="absolute -right-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
+                  >
+                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </>
+              )}
+
+              {/* Indicators */}
+              {news.length > itemsPerNewsSlide && (
+                <div className="flex justify-center gap-2 mt-8">
+                  {Array.from({ length: Math.ceil(news.length / itemsPerNewsSlide) }, (_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentNewsSlide(index)}
+                      className={`w-3 h-3 rounded-full transition-all ${
+                        currentNewsSlide === index ? 'bg-blue-600 w-8' : 'bg-blue-300'
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           )}
+
+          <div className="text-center mt-12">
+            <NavyButton href="/news" className="group">
+              Lihat Semua Berita
+              <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </NavyButton>
+          </div>
         </div>
       </section>
 
@@ -569,7 +698,7 @@ export default function Home() {
                 <>
                   <button
                     onClick={prevSlide}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200"
+                    className="absolute -left-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
                   >
                     <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -577,7 +706,7 @@ export default function Home() {
                   </button>
                   <button
                     onClick={nextSlide}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200"
+                    className="absolute -right-16 top-1/2 -translate-y-1/2 w-12 h-12 bg-white shadow-lg rounded-full flex items-center justify-center hover:scale-110 transition-transform border border-gray-200 z-10"
                   >
                     <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

@@ -64,6 +64,11 @@ class SettingController extends Controller
             $data['value'] = $path;
         }
 
+        // Handle boolean type
+        if ($data['type'] === 'boolean') {
+            $data['value'] = $request->get('boolean_value', '0');
+        }
+
         Setting::create($data);
 
         // Clear cache agar perubahan langsung terlihat di frontend
@@ -90,6 +95,10 @@ class SettingController extends Controller
      */
     public function update(Request $request, Setting $setting)
     {
+        // Debug: Log semua input yang diterima
+        \Log::info('Update Setting - Request All:', $request->all());
+        \Log::info('Update Setting - Setting Key: ' . $setting->key . ', Type: ' . $setting->type);
+        
         $validator = Validator::make($request->all(), [
             'label' => 'required|string|max:255',
             'value' => 'nullable',
@@ -100,12 +109,14 @@ class SettingController extends Controller
         ]);
 
         if ($validator->fails()) {
+            \Log::error('Update Setting - Validation Failed:', $validator->errors()->toArray());
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput();
         }
 
         $data = $validator->validated();
+        \Log::info('Update Setting - Validated Data:', $data);
 
         // Handle image upload
         if ($request->hasFile('value') && $data['type'] === 'image') {
@@ -126,10 +137,14 @@ class SettingController extends Controller
 
         // Handle boolean type
         if ($data['type'] === 'boolean') {
-            $data['value'] = $request->has('value') ? '1' : '0';
+            $data['value'] = $request->get('boolean_value', '0');
         }
+        
+        \Log::info('Update Setting - Final Data to Save:', $data);
 
         $setting->update($data);
+        
+        \Log::info('Update Setting - Saved Value: ' . var_export($setting->fresh()->value, true));
 
         // Clear cache agar perubahan langsung terlihat di frontend
         Cache::forget('app_settings');
@@ -169,6 +184,9 @@ class SettingController extends Controller
     public function updateAll(Request $request)
     {
         $group = $request->get('group', 'general');
+        
+        // Debug: Log semua input yang diterima
+        \Log::info('UpdateAll Settings - Request Data:', $request->all());
 
         // Get all settings in this group
         $groupSettings = Setting::byGroup($group);
@@ -201,9 +219,11 @@ class SettingController extends Controller
             } else {
                 // Text, textarea, number: get value from request or skip if not present
                 if (!$request->has($key)) {
+                    \Log::info("Setting {$key} skipped - not in request");
                     continue;
                 }
                 $value = $request->get($key);
+                \Log::info("Setting {$key} (type: {$setting->type}) value: " . var_export($value, true));
             }
 
             $setting->update(['value' => $value]);

@@ -37,6 +37,30 @@ class AlumniTestimonialSeeder extends Seeder
                 'photo' => null,
                 'is_active' => true,
             ],
+            [
+                'name' => 'Dewi Kusuma',
+                'program' => 'Teknik Informatika',
+                'graduation_year' => 2020,
+                'message' => 'Berkat dukungan dosen dan program magang di POLKA AC.ID, saya bisa bekerja di perusahaan teknologi terkemuka. Terima kasih POLKA AC.ID!',
+                'photo' => null,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Rudi Hartono',
+                'program' => 'Manajemen Bisnis',
+                'graduation_year' => 2018,
+                'message' => 'Jaringan alumni POLKA AC.ID sangat kuat. Banyak kesempatan bisnis dan kerjasama yang saya dapatkan melalui komunitas alumni.',
+                'photo' => null,
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Maya Sari',
+                'program' => 'Akuntansi',
+                'graduation_year' => 2019,
+                'message' => 'Lulusan POLKA AC.ID sangat dibutuhkan di dunia kerja. Saya mendapatkan pekerjaan sebelum wisuda berkat job fair kampus.',
+                'photo' => null,
+                'is_active' => true,
+            ],
         ];
 
         foreach ($testimonials as $testimonial) {

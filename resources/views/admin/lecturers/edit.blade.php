@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Data Dosen - Politeknik Krakatau</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js" type="module"></script>
     <style>
         .sidebar-transition { transition: all 0.3s ease; }
         .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }

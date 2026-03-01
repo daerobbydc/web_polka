@@ -83,7 +83,7 @@ export default function TestimoniAlumni() {
               Cerita Sukses Alumni
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Para alumni POLKA AC.ID telah berkontribusi di berbagai bidang dan mencapai kesuksesan
+              Para alumni telah berkontribusi di berbagai bidang dan mencapai kesuksesan
             </p>
           </div>
 

@@ -343,8 +343,9 @@ export default function Header() {
                 
                 {/* Mobile CTA */}
                 <div className="pt-4 mt-4 border-t border-gray-200/20">
-                  <a
+                  <Link
                     href="/program-studi"
+                    onClick={() => setIsMenuOpen(false)}
                     className={`block w-full text-center px-4 py-3 rounded-xl font-semibold transition-all duration-300 ${
                       isScrolled
                         ? 'bg-gradient-to-r from-gray-900 via-blue-900 to-indigo-900 text-white'
@@ -352,7 +353,7 @@ export default function Header() {
                     }`}
                   >
                     PMB Online
-                  </a>
+                  </Link>
                 </div>
               </>
             )}

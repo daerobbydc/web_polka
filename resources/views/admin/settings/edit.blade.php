@@ -98,27 +98,29 @@
                 
                 {{-- Text Input --}}
                 <div id="text-input" class="value-type {{ $setting->type !== 'text' ? 'hidden' : '' }}">
-                    <input type="text" 
-                           id="value-text" 
-                           name="value" 
-                           value="{{ old('value', $setting->value) }}"
+                    <input type="text"
+                           id="value-text"
+                           name="value"
+                           value="{{ $setting->value }}"
+                           autocomplete="off"
+                           placeholder="Masukkan tagline..."
                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
                 </div>
 
                 {{-- Textarea --}}
                 <div id="textarea-input" class="value-type {{ $setting->type !== 'textarea' ? 'hidden' : '' }}">
-                    <textarea id="value-textarea" 
-                              name="value" 
+                    <textarea id="value-textarea"
+                              name="value"
                               rows="4"
-                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">{{ old('value', $setting->value) }}</textarea>
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">{{ $setting->value }}</textarea>
                 </div>
 
                 {{-- Number Input --}}
                 <div id="number-input" class="value-type {{ $setting->type !== 'number' ? 'hidden' : '' }}">
-                    <input type="number" 
-                           id="value-number" 
-                           name="value" 
-                           value="{{ old('value', $setting->value) }}"
+                    <input type="number"
+                           id="value-number"
+                           name="value"
+                           value="{{ $setting->value }}"
                            step="any"
                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
                 </div>
@@ -127,11 +129,12 @@
                 <div id="boolean-input" class="value-type {{ $setting->type !== 'boolean' ? 'hidden' : '' }}">
                     <label class="flex items-center cursor-pointer">
                         <div class="relative">
-                            <input type="checkbox" 
-                                   id="value-boolean" 
-                                   name="value" 
+                            <input type="hidden" name="boolean_value" value="0">
+                            <input type="checkbox"
+                                   id="value-boolean"
+                                   name="boolean_value"
                                    value="1"
-                                   {{ old('value', $setting->value) ? 'checked' : '' }}
+                                   {{ old('boolean_value', $setting->value) ? 'checked' : '' }}
                                    class="sr-only peer">
                             <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                         </div>
@@ -267,6 +270,18 @@
         if (activeContainer) {
             activeContainer.classList.remove('hidden');
         }
+    });
+    
+    // DEBUG: Log form values before submit
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const valueText = document.getElementById('value-text');
+        console.log('DEBUG - value-text element:', valueText);
+        console.log('DEBUG - value-text value:', valueText ? valueText.value : 'not found');
+        
+        const formData = new FormData(form);
+        console.log('DEBUG - FormData value:', formData.get('value'));
+        console.log('DEBUG - FormData boolean_value:', formData.get('boolean_value'));
     });
 
     // Handle group selection
