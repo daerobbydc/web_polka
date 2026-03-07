@@ -464,6 +464,7 @@
 
 {{-- Globe Styles --}}
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
 #stars-canvas, #globe-canvas {
     position: absolute;
     top: 0; left: 0;
