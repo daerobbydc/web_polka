@@ -1,44 +1,43 @@
-# Portal Kampus Politeknik Krakatau
+# Websiteq - Portal Kampus Politeknik Krakatau
 
 Portal resmi kampus Politeknik Krakatau yang menyediakan informasi akademik, berita, dan layanan digital terintegrasi.
 
 ## 🚀 Fitur Utama
 
-- **Informasi Publik**: Profil kampus, program studi, berita, pengumuman
-- **Layanan Akademik**: Kalender akademik, jadwal kuliah, beasiswa
-- **Layanan Digital**: E-Library, SPMI, SIAKAD
-- **CMS Admin**: Manajemen konten dengan role-based access
-- **Chatbot**: Asisten virtual untuk informasi kampus
+- **Informasi Publik**: Profil kampus, program studi, berita, pengumuman, testimoni alumni
+- **Layanan Akademik**: Kalender akademik, jadwal kuliah, informasi fasilitas
+- **Layanan Digital**: Sistem manajemen konten berbasis web
+- **CMS Admin**: Panel admin untuk manajemen konten dengan role-based access
 - **Responsive Design**: Kompatibel dengan semua perangkat
 
 ## 🛠️ Tech Stack
 
 ### Backend
-- **Laravel 11**: Framework PHP untuk backend API
-- **PostgreSQL**: Database relasional
+- **Laravel 11**: Framework PHP untuk backend dan frontend
+- **MySQL/MariaDB**: Database relasional
+- **Blade Templates**: Template engine Laravel
 - **Role-based Access Control**: Sistem otorisasi berbasis peran
 
 ### Frontend
-- **Next.js 14**: React framework dengan App Router
-- **TypeScript**: Type safety untuk JavaScript
-- **Tailwind CSS**: Utility-first CSS framework
-- **Google Analytics**: Tracking dan analytics
+- **Blade Templates**: Laravel Blade untuk rendering view
+- **Bootstrap 5**: CSS framework untuk responsif
+- **JavaScript (Vanilla)**: Interaktivitas frontend
 
 ## 📋 Prerequisites
 
-- PHP 8.2 atau lebih tinggi
+- PHP 8.1 atau lebih tinggi
 - Composer
-- Node.js 18 atau lebih tinggi
+- Node.js 18 atau lebih tinggi (untuk build assets)
 - npm atau yarn
-- PostgreSQL 12 atau lebih tinggi
+- MySQL 8.0 atau MariaDB
 
 ## 🚀 Instalasi dan Setup
 
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-username/polka-portal.git
-cd polka-portal
+git clone https://github.com/Daerobby96/WebQ.git
+cd WebQ
 ```
 
 ### 2. Setup Backend (Laravel)
@@ -48,18 +47,18 @@ cd polka-portal
 composer install
 
 # Copy environment file
-cp .env.example .env
+copy .env.example .env
 
 # Generate application key
 php artisan key:generate
 
 # Setup database di .env
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=polka_portal
-DB_USERNAME=postgres
-DB_PASSWORD=password
+DB_PORT=3306
+DB_DATABASE=websiteq
+DB_USERNAME=root
+DB_PASSWORD=
 
 # Jalankan migrasi
 php artisan migrate
@@ -71,42 +70,26 @@ php artisan db:seed
 php artisan storage:link
 ```
 
-### 3. Setup Frontend (Next.js)
+### 3. Build Assets
 
 ```bash
-# Pindah ke direktori frontend
-cd frontend
-
-# Install dependencies
+# Install npm dependencies
 npm install
 
-# Copy environment file
-cp .env.example .env.local
-
-# Build aplikasi
+# Build assets untuk production
 npm run build
+
+# Atau untuk development
+npm run dev
 ```
 
 ### 4. Jalankan Aplikasi
 
-#### Development Mode
-
 ```bash
-# Terminal 1: Laravel Backend
+# Development server
 php artisan serve
 
-# Terminal 2: Next.js Frontend
-cd frontend
-npm run dev
-```
-
-#### Production Build
-
-```bash
-# Build frontend untuk production
-cd frontend
-npm run build
-npm start
+# Akses di http://localhost:8000
 ```
 
 ## 🔧 Konfigurasi
@@ -115,15 +98,15 @@ npm start
 
 #### Backend (.env)
 ```env
-APP_NAME="Website Polka"
+APP_NAME="Websiteq"
 APP_ENV=production
 APP_KEY=base64:your-app-key
 APP_DEBUG=false
 
-DB_CONNECTION=pgsql
+DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=polka_portal
+DB_PORT=3306
+DB_DATABASE=websiteq
 DB_USERNAME=your-db-username
 DB_PASSWORD=your-db-password
 
@@ -134,13 +117,7 @@ MAIL_USERNAME=your-email
 MAIL_PASSWORD=your-email-password
 ```
 
-#### Frontend (.env.local)
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8000/api
-NEXT_PUBLIC_GA_ID=GA_MEASUREMENT_ID
-```
-
-## 📊 Database Schema
+## 📊 Struktur Database
 
 ### Tabel Utama
 
@@ -148,7 +125,15 @@ NEXT_PUBLIC_GA_ID=GA_MEASUREMENT_ID
 - **news**: Berita dan artikel kampus
 - **announcements**: Pengumuman dengan prioritas dan tanggal kadaluarsa
 - **programs**: Data program studi
-- **migrations**: Riwayat migrasi database
+- **pages**: Halaman statis
+- **partners**: Mitra kampus
+- **services**: Layanan kampus
+- **facilities**: Fasilitas kampus
+- **lecturers**: Data dosen
+- **contact_infos**: Informasi kontak
+- **menus**: Navigasi menu
+- **settings**: Pengaturan sistem
+- **tickets**: Sistem ticket dukungan
 
 ## 🔐 Role dan Permission
 
@@ -199,20 +184,18 @@ DELETE /admin/news/{id}    # Hapus berita
 
 ## 📱 Pages
 
-- **/**: Homepage dengan banner PMB dan berita terbaru
-- **/profil**: Profil kampus, visi misi, pimpinan
+- **/**: Homepage dengan berita terbaru dan informasi
+- **/profil**: Profil kampus, visi misi
 - **/program-studi**: Daftar program studi dengan detail
-- **/akademik**: Kalender akademik, jadwal, beasiswa
-- **/e-library**: Perpustakaan digital
-- **/spmi**: Sistem Penjaminan Mutu Internal
-- **/siakad**: Sistem Informasi Akademik
-- **/kontak**: Formulir kontak dan FAQ
-- **/chatbot**: Asisten virtual
+- **/akademik**: Kalender akademik dan informasi akademis
+- **/berita**: Daftar berita kampus
+- **/berita/{slug}**: Detail berita
+- **/testimoni-alumni**: Testimoni alumni
+- **/kontak**: Formulir kontak
 - **/admin/**: Panel admin untuk manajemen konten
 
 ## 🔍 SEO & Analytics
 
-- **Google Analytics**: Tracking pengunjung
 - **Meta Tags**: Open Graph, Twitter Cards
 - **Structured Data**: JSON-LD schema
 - **Sitemap**: XML sitemap untuk search engines
@@ -224,23 +207,18 @@ DELETE /admin/news/{id}    # Hapus berita
 
 - [ ] Environment variables configured
 - [ ] Database migrated and seeded
+- [ ] Assets built
 - [ ] SSL certificate installed
 - [ ] Domain configured
-- [ ] CDN setup (optional)
-- [ ] Monitoring tools configured
+- [ ] Web server configured (Apache/Nginx)
 
-### Deployment Commands
+### Konfigurasi Web Server
 
-```bash
-# Build untuk production
-npm run build
+#### Apache (.htaccess)
+File `.htaccess` sudah disediakan untuk konfigurasi Apache.
 
-# Start production server
-npm start
-
-# Atau menggunakan PM2
-pm2 start npm --name "polka-portal" -- start
-```
+#### Nginx
+Perlu mengkonfigurasi root directory ke `public/`.
 
 ## 🤝 Contributing
 
@@ -254,18 +232,16 @@ pm2 start npm --name "polka-portal" -- start
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📞 Support
+## 📞 Kontak
 
-- **Email**: support@polka.ac.id
-- **Website**: https://polka.ac.id
-- **Documentation**: [Link to docs]
+- **Email**: info@polkakarta.ac.id
+- **Website**: https://polkakarta.ac.id
 
 ## 🙏 Acknowledgments
 
 - Laravel Framework
-- Next.js Framework
-- Tailwind CSS
-- PostgreSQL Database
+- Bootstrap
+- MySQL/MariaDB Database
 - All contributors and supporters
 
 ---
