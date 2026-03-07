@@ -48,10 +48,10 @@
                 </div>
             </div>
 
-            {{-- Right Content - Hidden on mobile, shown on lg --}}
-            <div class="hidden lg:flex reveal reveal-delay-4 relative items-center justify-center order-2">
+            {{-- Right Content - Globe - Shown on all screens --}}
+            <div class="flex reveal reveal-delay-4 relative items-center justify-center order-2 mt-6 lg:mt-0">
                 {{-- Globe Container --}}
-                <div class="globe-container">
+                <div class="globe-container w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
                     <canvas id="stars-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
                     <canvas id="globe-canvas" class="absolute inset-0 w-full h-full cursor-grab"></canvas>
                     
@@ -403,9 +403,29 @@
 .globe-container {
     position: relative;
     width: 100%;
-    height: 400px;
+    height: 280px;
     border-radius: 1rem;
     overflow: hidden;
+}
+@media (min-width: 640px) {
+    .globe-container {
+        height: 320px;
+    }
+}
+@media (min-width: 768px) {
+    .globe-container {
+        height: 380px;
+    }
+}
+@media (min-width: 1024px) {
+    .globe-container {
+        height: 420px;
+    }
+}
+@media (min-width: 1280px) {
+    .globe-container {
+        height: 500px;
+    }
 }
 .font-orbitron {
     font-family: 'Orbitron', monospace;
@@ -444,18 +464,6 @@
 
 {{-- Globe Styles --}}
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-.globe-container {
-    position: relative;
-    width: 100%;
-    height: 420px;
-    border-radius: 1rem;
-    overflow: hidden;
-    background: transparent;
-}
-@media (min-width: 1280px) {
-    .globe-container { height: 500px; }
-}
 #stars-canvas, #globe-canvas {
     position: absolute;
     top: 0; left: 0;
