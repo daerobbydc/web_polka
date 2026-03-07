@@ -39,7 +39,6 @@
                     <tr>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Logo</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Nama Partner</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Warna</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Status</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Urutan</th>
                         <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Aksi</th>
@@ -49,7 +48,7 @@
                     @forelse($partners as $partner)
                         <tr class="table-row hover:bg-blue-50 transition-colors">
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center justify-center w-12 h-12 bg-gradient-to-r {{ $partner->color }} rounded-lg overflow-hidden">
+                                <div class="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-lg overflow-hidden">
                                     @if($partner->logo)
                                         <img src="{{ asset('storage/' . $partner->logo) }}" alt="{{ $partner->name }}" class="w-full h-full object-cover">
                                     @else
@@ -62,12 +61,6 @@
                                 @if($partner->website)
                                     <div class="text-sm text-gray-500">{{ $partner->website }}</div>
                                 @endif
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="w-4 h-4 bg-gradient-to-r {{ $partner->color }} rounded mr-2"></div>
-                                    <span class="text-sm text-gray-600">{{ $partner->color }}</span>
-                                </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $partner->is_active ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-red-100 text-red-800 border border-red-200' }}">

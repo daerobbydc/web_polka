@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Partner;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PartnerController extends Controller
 {
@@ -35,8 +36,7 @@ class PartnerController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Gambar logo
-            'color' => 'required|string|max:50',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'website' => 'nullable|url',
             'description' => 'nullable|string|max:500',
             'is_active' => 'boolean',
@@ -46,7 +46,7 @@ class PartnerController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+            $data['logo'] = $this->resizeAndOptimizeImage($request->file('logo'), 'partners');
         }
 
         Partner::create($data);
@@ -78,8 +78,7 @@ class PartnerController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Gambar logo
-            'color' => 'required|string|max:50',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'website' => 'nullable|url',
             'description' => 'nullable|string|max:500',
             'is_active' => 'boolean',
@@ -90,7 +89,11 @@ class PartnerController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+            // Hapus logo lama jika ada
+            if ($partner->logo && file_exists(public_path('storage/' . $partner->logo))) {
+                unlink(public_path('storage/' . $partner->logo));
+            }
+            $data['logo'] = $this->resizeAndOptimizeImage($request->file('logo'), 'partners');
         }
 
         $partner->update($data);
@@ -104,8 +107,78 @@ class PartnerController extends Controller
     public function destroy(string $id)
     {
         $partner = Partner::findOrFail($id);
+        
+        // Hapus logo file
+        if ($partner->logo && file_exists(public_path('storage/' . $partner->logo))) {
+            unlink(public_path('storage/' . $partner->logo));
+        }
+        
         $partner->delete();
 
         return redirect()->route('admin.partners.index')->with('success', 'Partner berhasil dihapus');
+    }
+
+    /**
+     * Resize and optimize image to consistent size
+     * Target size: 320x160 pixels (2:1 ratio)
+     */
+    private function resizeAndOptimizeImage($file, string $directory): string
+    {
+        $targetWidth = 320;
+        $targetHeight = 160;
+        
+        // Get image info
+        $image = imagecreatefromstring(file_get_contents($file->getRealPath()));
+        
+        if (!$image) {
+            throw new \Exception('Gagal memproses gambar');
+        }
+        
+        $originalWidth = imagesx($image);
+        $originalHeight = imagesy($image);
+        
+        // Create new image with target size
+        $resizedImage = imagecreatetruecolor($targetWidth, $targetHeight);
+        
+        // Fill with white background (for transparent images)
+        $white = imagecolorallocate($resizedImage, 255, 255, 255);
+        imagefill($resizedImage, 0, 0, $white);
+        
+        // Calculate scaling to fit within target while maintaining aspect ratio
+        $scale = min($targetWidth / $originalWidth, $targetHeight / $originalHeight);
+        $newWidth = (int)($originalWidth * $scale);
+        $newHeight = (int)($originalHeight * $scale);
+        
+        // Center the image
+        $x = (int)(($targetWidth - $newWidth) / 2);
+        $y = (int)(($targetHeight - $newHeight) / 2);
+        
+        // Resize with high quality
+        imagecopyresampled(
+            $resizedImage, 
+            $image, 
+            $x, $y, 
+            0, 0, 
+            $newWidth, $newHeight, 
+            $originalWidth, $originalHeight
+        );
+        
+        // Generate unique filename
+        $filename = Str::random(40) . '.png';
+        $path = public_path('storage/' . $directory);
+        
+        // Create directory if not exists
+        if (!file_exists($path)) {
+            mkdir($path, 0755, true);
+        }
+        
+        // Save as PNG for best quality
+        imagepng($resizedImage, $path . '/' . $filename, 6);
+        
+        // Free memory
+        imagedestroy($image);
+        imagedestroy($resizedImage);
+        
+        return $directory . '/' . $filename;
     }
 }

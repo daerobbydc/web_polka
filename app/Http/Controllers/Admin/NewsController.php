@@ -48,7 +48,7 @@ class NewsController extends Controller
         $data['user_id'] = auth()->id();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $this->resizeAndOptimizeImage($request->file('image'), 'news');
         }
 
         News::create($data);
@@ -92,7 +92,11 @@ class NewsController extends Controller
         $data['slug'] = Str::slug($request->title);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            // Delete old image if exists
+            if ($news->image && file_exists(storage_path('app/public/' . $news->image))) {
+                unlink(storage_path('app/public/' . $news->image));
+            }
+            $data['image'] = $this->resizeAndOptimizeImage($request->file('image'), 'news');
         }
 
         $news->update($data);
@@ -109,5 +113,68 @@ class NewsController extends Controller
         $news->delete();
 
         return redirect()->route('admin.news.index')->with('success', 'Berita berhasil dihapus');
+    }
+
+    /**
+     * Resize and optimize image to consistent size
+     * Target size: maxWidth 800px, height auto
+     */
+    private function resizeAndOptimizeImage($file, string $directory): string
+    {
+        $targetWidth = 800;
+        $targetHeight = null; // Auto
+
+        // Get image info
+        $image = imagecreatefromstring(file_get_contents($file->getRealPath()));
+
+        if (!$image) {
+            throw new \Exception('Gagal memproses gambar');
+        }
+
+        $originalWidth = imagesx($image);
+        $originalHeight = imagesy($image);
+
+        // Calculate new dimensions
+        if ($originalWidth > $targetWidth) {
+            $newWidth = $targetWidth;
+            $newHeight = round(($originalHeight / $originalWidth) * $targetWidth);
+        } else {
+            $newWidth = $originalWidth;
+            $newHeight = $originalHeight;
+        }
+
+        // Create new image with target size
+        $resizedImage = imagecreatetruecolor($newWidth, $newHeight);
+
+        // Fill with white background (for transparent images)
+        $white = imagecolorallocate($resizedImage, 255, 255, 255);
+        imagefill($resizedImage, 0, 0, $white);
+
+        // Resize with high quality
+        imagecopyresampled(
+            $resizedImage,
+            $image,
+            0, 0, 0, 0,
+            $newWidth, $newHeight,
+            $originalWidth, $originalHeight
+        );
+
+        // Generate filename
+        $filename = uniqid() . '.jpg';
+        $path = storage_path('app/public/' . $directory);
+
+        // Create directory if not exists
+        if (!file_exists($path)) {
+            mkdir($path, 0755, true);
+        }
+
+        // Save as JPEG with 85% quality
+        imagejpeg($resizedImage, $path . '/' . $filename, 85);
+
+        // Free memory
+        imagedestroy($image);
+        imagedestroy($resizedImage);
+
+        return $directory . '/' . $filename;
     }
 }

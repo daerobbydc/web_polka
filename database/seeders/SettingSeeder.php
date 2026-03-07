@@ -23,6 +23,16 @@ class SettingSeeder extends Seeder
                 'description' => 'Nama utama aplikasi/website',
                 'sort_order' => 1,
             ],
+            // Alias for backward compatibility with views
+            [
+                'key' => 'site_name',
+                'value' => 'Politeknik Krakatau',
+                'type' => 'text',
+                'group' => 'general',
+                'label' => 'Nama Site',
+                'description' => 'Nama site untuk frontend (alias dari app_name)',
+                'sort_order' => 1,
+            ],
             [
                 'key' => 'app_tagline',
                 'value' => 'Mencetak Tenaga Profesional Unggul',
@@ -39,6 +49,16 @@ class SettingSeeder extends Seeder
                 'group' => 'general',
                 'label' => 'Deskripsi Aplikasi',
                 'description' => 'Deskripsi singkat tentang aplikasi',
+                'sort_order' => 3,
+            ],
+            // Alias for backward compatibility
+            [
+                'key' => 'site_description',
+                'value' => 'Politeknik Krakatau adalah institusi pendidikan vokasi yang berkomitmen untuk menghasilkan lulusan berkualitas dan siap kerja.',
+                'type' => 'textarea',
+                'group' => 'general',
+                'label' => 'Deskripsi Site',
+                'description' => 'Deskripsi site untuk frontend (alias dari app_description)',
                 'sort_order' => 3,
             ],
 

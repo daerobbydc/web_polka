@@ -1,7 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Http\Request;
+use Illuminate\Cache\RateLimiting\Limit;
 use App\Http\Controllers\Api\NewsController;
+
+// Rate Limiting Configuration
+RateLimiter::for('api', function (Request $request) {
+    return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+});
+
+RateLimiter::for('contact', function (Request $request) {
+    return Limit::perMinute(5)->by($request->ip());
+});
+
+RateLimiter::for('login', function (Request $request) {
+    return Limit::perMinute(5)->by($request->ip());
+});
 use App\Http\Controllers\Api\AnnouncementController;
 use App\Http\Controllers\Api\ProgramController;
 use App\Http\Controllers\Api\ProfileController;
@@ -33,26 +49,19 @@ use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Api\SettingController as ApiSettingController;
 use App\Http\Controllers\Api\TicketController as ApiTicketController;
 
-Route::get('/', function () {
-    // Serve Next.js frontend
-    $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
-
-    // In production, you might want to serve the built files directly
-    // For development, redirect to Next.js dev server
-    if (app()->environment('local')) {
-        return redirect($frontendUrl);
-    }
-
-    // For production, you can serve the built Next.js files
-    // or use a reverse proxy configuration
-    return redirect($frontendUrl);
-});
-
-// Keep API and admin routes working
-// API routes are already defined above
+// Frontend Routes - Specific routes first (before catch-all)
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/news', [App\Http\Controllers\HomeController::class, 'news'])->name('news.index');
+Route::get('/news/{slug}', [App\Http\Controllers\HomeController::class, 'newsShow'])->name('news.show');
+Route::get('/program-studi', [App\Http\Controllers\HomeController::class, 'programs'])->name('programs.index');
+Route::get('/program-studi/{slug}', [App\Http\Controllers\HomeController::class, 'programShow'])->name('programs.show');
+Route::get('/kontak', [App\Http\Controllers\HomeController::class, 'contact'])->name('contact');
+Route::get('/akademik', [App\Http\Controllers\HomeController::class, 'academic'])->name('academic');
+Route::get('/testimoni-alumni', [App\Http\Controllers\HomeController::class, 'testimonials'])->name('testimonials');
+Route::get('/profil', [App\Http\Controllers\HomeController::class, 'page'])->defaults('slug', 'profil');
 
 // API Routes
-Route::prefix('api')->group(function () {
+Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function () {
     Route::apiResource('news', NewsController::class)->only(['index', 'show']);
     Route::get('news/slug/{slug}', [NewsController::class, 'showBySlug']);
     Route::apiResource('announcements', AnnouncementController::class)->only(['index', 'show']);
@@ -62,8 +71,8 @@ Route::prefix('api')->group(function () {
     Route::apiResource('services', ServiceController::class)->only(['index', 'show']);
     Route::apiResource('facilities', FacilityController::class)->only(['index', 'show']);
 
-    // Public contact form submission
-    Route::post('contacts', [ContactController::class, 'store']);
+    // Public contact form submission - stricter rate limit
+    Route::post('contacts', [ContactController::class, 'store'])->middleware('throttle:contact');
 
     // Public contact information
     Route::get('contact-infos', [ContactInfoController::class, 'index']);
@@ -103,16 +112,18 @@ Route::prefix('api')->group(function () {
     });
 });
 
-// Authentication Routes
+// Authentication Routes - with rate limiting for login
 Route::get('/login', [App\Http\Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])->name('login.post');
+Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'])
+    ->middleware('throttle:login')
+    ->name('login.post');
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
 
 // User Routes (redirect to Next.js frontend for user interface)
 // Note: User interface is handled by Next.js frontend, not Laravel views
 
-// Admin Routes
-Route::prefix('admin')->middleware(['auth', 'role:admin,editor'])->group(function () {
+// Admin Routes - with audit logging and input sanitization
+Route::prefix('admin')->middleware(['auth', 'role:admin,editor', 'audit', 'sanitize'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
 
     // News routes
@@ -285,3 +296,6 @@ Route::prefix('admin')->middleware(['auth', 'role:admin,editor'])->group(functio
         'destroy' => 'admin.settings.destroy',
     ]);
 });
+
+// Dynamic pages - MUST BE LAST - this catch-all route should be after all specific routes
+Route::get('/{slug}', [App\Http\Controllers\HomeController::class, 'page'])->name('page.show');

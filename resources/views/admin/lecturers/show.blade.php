@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Dosen - Politeknik Krakatau</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    
     <style>
         .sidebar-transition { transition: all 0.3s ease; }
         .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }

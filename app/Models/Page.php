@@ -25,6 +25,14 @@ class Page extends Model
     ];
 
     /**
+     * Check if page is published.
+     */
+    public function getIsPublishedAttribute(): bool
+    {
+        return $this->status === 'published';
+    }
+
+    /**
      * Boot the model.
      */
     protected static function boot()

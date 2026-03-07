@@ -4,6 +4,16 @@
 
 @section('page-title', 'Tambah Program Beasiswa')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
+<style>
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
+    .dark .form-label { color: #e2e8f0; }
+    .jodit-wysiwyg img { max-width: 100%; height: auto; }
+</style>
+@endpush
+
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
@@ -36,7 +46,7 @@
             <!-- Content -->
             <div>
                 <label for="content" class="block text-sm font-medium text-gray-700 mb-2">Deskripsi Program</label>
-                <textarea name="content" id="content" rows="8" required
+                <textarea name="content" id="content" required
                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-colors"
                           placeholder="Jelaskan detail program beasiswa, persyaratan, dan informasi penting lainnya">{{ old('content') }}</textarea>
                 @error('content')
@@ -113,6 +123,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('assets/jodit.js') }}"></script>
 <script>
     // Auto-generate slug from title
     document.getElementById('title').addEventListener('input', function() {
@@ -124,6 +135,30 @@
             .replace(/-+/g, '-')
             .trim('-');
         // Note: Slug is generated automatically in the controller
+    });
+    
+    // Initialize Jodit Editor
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof Jodit !== 'undefined') {
+            const editor = new Jodit('#content', {
+                height: 400,
+                language: 'id',
+                toolbar: true,
+                image: {
+                    maxWidth: 800,
+                    resize: true
+                },
+                buttons: [
+                    'source', '|',
+                    'bold', 'italic', 'underline', 'strikethrough', '|',
+                    'ul', 'ol', '|',
+                    'font', 'fontsize', 'brush', 'paragraph', '|',
+                    'image', 'table', 'link', '|',
+                    'align', 'undo', 'redo', '|',
+                    'hr', 'eraser', 'copyformat'
+                ]
+            });
+        }
     });
 </script>
 @endpush

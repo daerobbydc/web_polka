@@ -4,10 +4,16 @@
 @section('page-title', 'Tambah Berita Baru')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
 <style>
     .form-group { margin-bottom: 1.5rem; }
     .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
     .dark .form-label { color: #e2e8f0; }
+    /* Responsive images in editor */
+    .jodit-wysiwyg img {
+        max-width: 100%;
+        height: auto;
+    }
 </style>
 @endpush
 
@@ -109,7 +115,7 @@
                             </svg>
                             Konten Berita
                         </label>
-                        <textarea name="content" id="content" rows="8"
+                        <textarea name="content" id="content"
                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
                                   placeholder="Isi lengkap berita dengan detail yang informatif" required>{{ old('content') }}</textarea>
                         @error('content')
@@ -192,7 +198,37 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('assets/jodit.js') }}"></script>
 <script>
+    // Initialize Jodit Editor
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Initializing Jodit...');
+        if (typeof Jodit !== 'undefined') {
+            console.log('Jodit is available');
+            const editor = new Jodit('#content', {
+                height: 400,
+                language: 'id',
+                toolbar: true,
+                image: {
+                    maxWidth: 800,
+                    resize: true
+                },
+                buttons: [
+                    'source', '|',
+                    'bold', 'italic', 'underline', 'strikethrough', '|',
+                    'ul', 'ol', '|',
+                    'font', 'fontsize', 'brush', 'paragraph', '|',
+                    'image', 'table', 'link', '|',
+                    'align', 'undo', 'redo', '|',
+                    'hr', 'eraser', 'copyformat'
+                ]
+            });
+            console.log('Jodit initialized successfully');
+        } else {
+            console.error('Jodit is not loaded');
+        }
+    });
+
     // Form enhancements
     document.addEventListener('DOMContentLoaded', () => {
         // Character counter for excerpt

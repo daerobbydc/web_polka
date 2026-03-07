@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Globe — Politeknik Krakatau</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --cyan:   #00e8ff;
+  --blue:   #0055ff;
+  --orange: #ff6600;
+  --dark:   #020d1a;
+  --panel:  rgba(0,20,50,0.85);
+}
+
+body {
+  background: var(--dark);
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+  font-family: 'Rajdhani', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Starfield bg */
+#stars-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+
+/* Main canvas */
+#globe-canvas {
+  position: relative; z-index: 5;
+  cursor: grab;
+}
+#globe-canvas:active { cursor: grabbing; }
+
+/* UI Overlay */
+.ui {
+  position: fixed; z-index: 10;
+  pointer-events: none;
+  inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  opacity: 0; animation: fadeIn .8s .5s forwards;
+}
+.title-block {}
+.title-main {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.4rem; font-weight: 900;
+  color: #fff; letter-spacing: 3px;
+}
+.title-main span { color: var(--cyan); }
+.title-sub {
+  font-size: .7rem; letter-spacing: 4px;
+  color: rgba(0,232,255,.5); text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Stats cards top-right */
+.stats { display: flex; gap: 12px; }
+.stat-card {
+  background: var(--panel);
+  border: 1px solid rgba(0,232,255,.25);
+  padding: 8px 14px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  text-align: right;
+}
+.stat-label {
+  font-family: 'Orbitron', monospace;
+  font-size: .5rem; letter-spacing: 2px;
+  color: rgba(0,232,255,.5); text-transform: uppercase;
+}
+.stat-value {
+  font-family: 'Orbitron', monospace;
+  font-size: .95rem; font-weight: 700;
+  color: var(--cyan);
+}
+
+/* Bottom bar */
+.bottom-bar {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  opacity: 0; animation: fadeIn .8s 1s forwards;
+}
+.hint-text {
+  font-family: 'Orbitron', monospace;
+  font-size: .55rem; letter-spacing: 3px;
+  color: rgba(255,255,255,.3); text-transform: uppercase;
+}
+.coord-display {
+  font-family: 'Orbitron', monospace;
+  font-size: .65rem; letter-spacing: 2px;
+  color: rgba(0,232,255,.6);
+  text-align: right;
+}
+
+/* Corner decorations */
+.corner {
+  position: fixed; width: 50px; height: 50px;
+  border-color: rgba(0,232,255,.4); border-style: solid;
+  z-index: 10; pointer-events: none;
+  opacity: 0; animation: fadeIn .5s .3s forwards;
+}
+.c-tl { top:16px; left:16px; border-width: 2px 0 0 2px; }
+.c-tr { top:16px; right:16px; border-width: 2px 2px 0 0; }
+.c-bl { bottom:16px; left:16px; border-width: 0 0 2px 2px; }
+.c-br { bottom:16px; right:16px; border-width: 0 2px 2px 0; }
+
+/* Tooltip */
+#tooltip {
+  position: fixed; z-index: 20;
+  background: var(--panel);
+  border: 1px solid var(--cyan);
+  padding: 8px 14px;
+  font-size: .75rem;
+  color: #fff;
+  pointer-events: none;
+  display: none;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+#tooltip .city-name {
+  font-family: 'Orbitron', monospace;
+  font-size: .7rem; color: var(--cyan);
+  font-weight: 700;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.06) 3px, rgba(0,0,0,.06) 4px);
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<canvas id="globe-canvas"></canvas>
+
+<!-- Corners -->
+<div class="corner c-tl"></div>
+<div class="corner c-tr"></div>
+<div class="corner c-bl"></div>
+<div class="corner c-br"></div>
+
+<!-- UI Overlay -->
+<div class="ui">
+  <div class="top-bar">
+    <div class="title-block">
+      <div class="title-main">GLOBE <span>3D</span></div>
+      <div class="title-sub">Interactive World Map · Politeknik Krakatau</div>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Nodes</div>
+        <div class="stat-value" id="stat-nodes">24</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Connections</div>
+        <div class="stat-value" id="stat-conn">18</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rotation</div>
+        <div class="stat-value" id="stat-rot">AUTO</div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-bar">
+    <div class="hint-text">drag to rotate · scroll to zoom · click nodes</div>
+    <div class="coord-display" id="coord-display">LAT: 0.00° · LON: 0.00°</div>
+  </div>
+</div>
+
+<div id="tooltip"><div class="city-name" id="tip-city"></div><div id="tip-info"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ═══════════════════════════════════
+//  STARFIELD
+// ═══════════════════════════════════
+const starCanvas = document.getElementById('stars-canvas');
+const sCtx = starCanvas.getContext('2d');
+starCanvas.width = window.innerWidth;
+starCanvas.height = window.innerHeight;
+
+const stars = Array.from({length: 220}, () => ({
+  x: Math.random() * starCanvas.width,
+  y: Math.random() * starCanvas.height,
+  r: Math.random() * 1.5 + .3,
+  a: Math.random(),
+  speed: Math.random() * .003 + .001
+}));
+
+function drawStars() {
+  sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = (Math.sin(s.a) + 1) / 2 * .8 + .1;
+    sCtx.beginPath();
+    sCtx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    sCtx.fillStyle = `rgba(180,220,255,${alpha})`;
+    sCtx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ═══════════════════════════════════
+//  THREE.JS SETUP
+// ═══════════════════════════════════
+const canvas = document.getElementById('globe-canvas');
+const W = window.innerWidth, H = window.innerHeight;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 1000);
+camera.position.set(0, 0, 2.8);
+
+// ── Lights ──
+const ambientLight = new THREE.AmbientLight(0x334466, 1.2);
+scene.add(ambientLight);
+const dirLight = new THREE.DirectionalLight(0x6699ff, 1.5);
+dirLight.position.set(3, 2, 3);
+scene.add(dirLight);
+const rimLight = new THREE.DirectionalLight(0x00eeff, 0.6);
+rimLight.position.set(-3, -1, -2);
+scene.add(rimLight);
+
+// ── Globe group ──
+const globeGroup = new THREE.Group();
+scene.add(globeGroup);
+
+// ── Globe sphere ──
+const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
+
+// Create canvas texture for globe surface
+const texSize = 2048;
+const texCanvas = document.createElement('canvas');
+texCanvas.width = texSize; texCanvas.height = texSize / 2;
+const tc = texCanvas.getContext('2d');
+
+// Ocean background
+const oceanGrad = tc.createLinearGradient(0, 0, 0, texSize/2);
+oceanGrad.addColorStop(0, '#010e22');
+oceanGrad.addColorStop(0.5, '#020f28');
+oceanGrad.addColorStop(1, '#011020');
+tc.fillStyle = oceanGrad;
+tc.fillRect(0, 0, texSize, texSize/2);
+
+// Draw simplified world continents as filled paths
+tc.fillStyle = '#0d2d5c';
+tc.strokeStyle = '#1a5599';
+tc.lineWidth = 1.5;
+
+// Helper: lat/lon to canvas x/y
+function ll2xy(lat, lon) {
+  return {
+    x: (lon + 180) / 360 * texSize,
+    y: (90 - lat) / 180 * (texSize/2)
+  };
+}
+
+function drawContinent(points, fillColor, strokeColor) {
+  if (points.length < 2) return;
+  tc.beginPath();
+  const p0 = ll2xy(points[0][0], points[0][1]);
+  tc.moveTo(p0.x, p0.y);
+  for (let i = 1; i < points.length; i++) {
+    const p = ll2xy(points[i][0], points[i][1]);
+    tc.lineTo(p.x, p.y);
+  }
+  tc.closePath();
+  tc.fillStyle = fillColor || '#0d2d5c';
+  tc.fill();
+  tc.strokeStyle = strokeColor || '#1a6aaa';
+  tc.lineWidth = 2;
+  tc.stroke();
+}
+
+// North America
+drawContinent([
+  [70,-140],[72,-100],[70,-80],[60,-65],[45,-53],[35,-75],[25,-80],[20,-87],[15,-85],
+  [10,-83],[8,-77],[10,-75],[5,-77],[0,-78],[-5,-80],
+  [0,-78],[10,-75],[20,-105],[22,-110],[28,-115],[32,-117],[38,-123],[48,-124],
+  [58,-137],[60,-145],[65,-168],[68,-166],[72,-157],[70,-140]
+], '#0e3060', '#1a6ab0');
+
+// South America
+drawContinent([
+  [10,-75],[5,-77],[0,-78],[-5,-80],[-10,-75],[-20,-70],[-35,-58],[-55,-65],[-55,-70],
+  [-50,-73],[-45,-73],[-40,-72],[-30,-71],[-20,-70],[-10,-75],[0,-50],[5,-52],[10,-60],[10,-75]
+], '#0d2a58', '#1560a0');
+
+// Europe
+drawContinent([
+  [72,25],[68,30],[60,28],[55,24],[50,30],[45,28],[44,15],[43,8],[44,3],[48,-2],
+  [52,-4],[58,-3],[60,5],[60,10],[55,10],[55,14],[58,18],[62,18],[65,14],[70,20],[72,25]
+], '#102e62', '#1a70b8');
+
+// Africa
+drawContinent([
+  [37,10],[35,12],[30,32],[20,38],[10,42],[0,42],[-10,40],[-20,35],[-30,30],
+  [-35,20],[-34,18],[-25,15],[-15,12],[-5,10],[0,8],[5,2],[0,-5],[5,-10],[10,-15],
+  [15,-17],[20,-17],[25,-15],[30,-10],[37,10]
+], '#0c2850', '#14609a');
+
+// Asia
+drawContinent([
+  [72,25],[72,60],[70,80],[65,100],[60,120],[50,140],[35,140],[25,122],[20,110],
+  [10,105],[0,104],[5,100],[10,98],[20,92],[25,85],[30,78],[35,72],[40,60],
+  [45,50],[40,40],[35,37],[38,30],[42,28],[44,28],[45,38],[50,30],[55,24],[60,28],[68,30],[72,25]
+], '#0e3268', '#1a72bb');
+
+// Australia
+drawContinent([
+  [-15,130],[-12,136],[-14,142],[-18,148],[-28,154],[-38,148],[-38,140],
+  [-34,136],[-32,128],[-22,114],[-18,122],[-15,130]
+], '#0c2a55', '#1560a2');
+
+// Indonesia (near Krakatau!)
+drawContinent([
+  [-6,106],[-7,110],[-8,114],[-8,116],[-9,118],[-8,115],[-8,112],[-7,108],[-6,106]
+], '#1a4488', '#00e8ff');
+
+// Draw lat/lon grid lines
+tc.strokeStyle = 'rgba(0,120,220,0.12)';
+tc.lineWidth = 1;
+// Latitude lines
+for (let lat = -80; lat <= 80; lat += 20) {
+  const y = (90 - lat) / 180 * (texSize/2);
+  tc.beginPath();
+  tc.moveTo(0, y); tc.lineTo(texSize, y);
+  tc.stroke();
+}
+// Longitude lines
+for (let lon = -180; lon <= 180; lon += 20) {
+  const x = (lon + 180) / 360 * texSize;
+  tc.beginPath();
+  tc.moveTo(x, 0); tc.lineTo(x, texSize/2);
+  tc.stroke();
+}
+
+// Equator highlight
+const eqY = (90) / 180 * (texSize/2);
+tc.strokeStyle = 'rgba(0,200,255,0.2)';
+tc.lineWidth = 2;
+tc.beginPath(); tc.moveTo(0, eqY); tc.lineTo(texSize, eqY); tc.stroke();
+
+const globeTexture = new THREE.CanvasTexture(texCanvas);
+
+const sphereMat = new THREE.MeshPhongMaterial({
+  map: globeTexture,
+  shininess: 60,
+  specular: new THREE.Color(0x224488),
+  transparent: false,
+  opacity: 1
+});
+const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+globeGroup.add(sphere);
+
+// ── Atmosphere glow ──
+const atmGeo = new THREE.SphereGeometry(1.08, 64, 64);
+const atmMat = new THREE.MeshPhongMaterial({
+  color: 0x0044aa,
+  transparent: true,
+  opacity: 0.12,
+  side: THREE.FrontSide,
+  depthWrite: false
+});
+const atmosphere = new THREE.Mesh(atmGeo, atmMat);
+globeGroup.add(atmosphere);
+
+// Outer glow ring
+const outerGeo = new THREE.SphereGeometry(1.15, 64, 64);
+const outerMat = new THREE.MeshPhongMaterial({
+  color: 0x0088ff,
+  transparent: true,
+  opacity: 0.04,
+  side: THREE.BackSide,
+  depthWrite: false
+});
+globeGroup.add(new THREE.Mesh(outerGeo, outerMat));
+
+// ── Wireframe overlay ──
+const wireGeo = new THREE.SphereGeometry(1.005, 32, 16);
+const wireMat = new THREE.MeshBasicMaterial({
+  color: 0x0055bb,
+  wireframe: true,
+  transparent: true,
+  opacity: 0.07
+});
+globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
+
+// ═══════════════════════════════════
+//  CITY NODES
+// ═══════════════════════════════════
+function latLonTo3D(lat, lon, r = 1.02) {
+  const phi   = (90 - lat)  * Math.PI / 180;
+  const theta = (lon + 180) * Math.PI / 180;
+  return new THREE.Vector3(
+    -r * Math.sin(phi) * Math.cos(theta),
+     r * Math.cos(phi),
+     r * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+const cities = [
+  { name: 'Cilegon', lat: -6.0, lon: 106.0, info: 'Politeknik Krakatau', color: 0x00ffff, size: 0.025 },
+  { name: 'Jakarta',   lat: -6.2, lon: 106.8, info: 'Ibukota Indonesia',   color: 0x00e8ff, size: 0.018 },
+  { name: 'Surabaya',  lat: -7.2, lon: 112.7, info: 'Jawa Timur',          color: 0x0088ff, size: 0.015 },
+  { name: 'Singapore', lat: 1.3,  lon: 103.8, info: 'Singapore',           color: 0x00ddff, size: 0.016 },
+  { name: 'Tokyo',     lat: 35.7, lon: 139.7, info: 'Japan',               color: 0x0088ff, size: 0.016 },
+  { name: 'Beijing',   lat: 39.9, lon: 116.4, info: 'China',               color: 0x0066ff, size: 0.015 },
+  { name: 'Mumbai',    lat: 19.1, lon: 72.9,  info: 'India',               color: 0x0077ff, size: 0.014 },
+  { name: 'Dubai',     lat: 25.2, lon: 55.3,  info: 'UAE',                 color: 0xff8800, size: 0.014 },
+  { name: 'London',    lat: 51.5, lon: -0.1,  info: 'United Kingdom',      color: 0x0066ff, size: 0.015 },
+  { name: 'Paris',     lat: 48.9, lon: 2.3,   info: 'France',              color: 0x0055ff, size: 0.014 },
+  { name: 'Berlin',    lat: 52.5, lon: 13.4,  info: 'Germany',             color: 0x0055ff, size: 0.013 },
+  { name: 'Moscow',    lat: 55.8, lon: 37.6,  info: 'Russia',              color: 0x0044ff, size: 0.014 },
+  { name: 'New York',  lat: 40.7, lon: -74.0, info: 'USA',                 color: 0x0077ff, size: 0.016 },
+  { name: 'Los Angeles',lat:34.0, lon:-118.2, info: 'USA West Coast',      color: 0x0066ff, size: 0.014 },
+  { name: 'São Paulo', lat: -23.5,lon: -46.6, info: 'Brazil',              color: 0x0055ff, size: 0.014 },
+  { name: 'Cairo',     lat: 30.0, lon: 31.2,  info: 'Egypt',               color: 0xff7700, size: 0.013 },
+  { name: 'Sydney',    lat: -33.9,lon: 151.2, info: 'Australia',           color: 0x0077ff, size: 0.014 },
+  { name: 'Seoul',     lat: 37.6, lon: 127.0, info: 'South Korea',         color: 0x0088ff, size: 0.014 },
+  { name: 'Bangkok',   lat: 13.8, lon: 100.5, info: 'Thailand',            color: 0x00aaff, size: 0.013 },
+  { name: 'Kuala Lumpur', lat:3.1,lon: 101.7, info: 'Malaysia',            color: 0x00bbff, size: 0.013 },
+];
+
+const nodeMeshes = [];
+const nodeGroup = new THREE.Group();
+globeGroup.add(nodeGroup);
+
+cities.forEach((city, i) => {
+  const pos = latLonTo3D(city.lat, city.lon);
+  // Outer ring
+  const ringGeo = new THREE.RingGeometry(city.size * 1.6, city.size * 2.2, 16);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: city.color, transparent: true, opacity: 0.7, side: THREE.DoubleSide
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.position.copy(pos);
+  ring.lookAt(new THREE.Vector3(0,0,0));
+  nodeGroup.add(ring);
+
+  // Inner dot
+  const dotGeo = new THREE.CircleGeometry(city.size, 16);
+  const dotMat = new THREE.MeshBasicMaterial({
+    color: city.color, transparent: true, opacity: 0.95, side: THREE.DoubleSide
+  });
+  const dot = new THREE.Mesh(dotGeo, dotMat);
+  dot.position.copy(pos);
+  dot.lookAt(new THREE.Vector3(0,0,0));
+  nodeGroup.add(dot);
+
+  // Spike
+  const spikePts = [new THREE.Vector3(0,0,0), pos.clone().normalize().multiplyScalar(0.05)];
+  const spikeGeo = new THREE.BufferGeometry().setFromPoints(spikePts);
+  const spikeMat = new THREE.LineBasicMaterial({ color: city.color, transparent: true, opacity: .5 });
+  const spike = new THREE.Line(spikeGeo, spikeMat);
+  spike.position.copy(pos).multiplyScalar(0.97);
+  nodeGroup.add(spike);
+
+  nodeMeshes.push({ mesh: dot, ring, city, pos });
+});
+
+// ═══════════════════════════════════
+//  CONNECTION ARCS
+// ═══════════════════════════════════
+const connections = [
+  [0,1],[0,3],[0,8],[0,12],[1,3],[3,4],[3,5],[3,6],
+  [4,5],[4,17],[5,7],[7,8],[8,9],[8,10],[8,11],[11,5],[12,13],[12,14],[6,7],[16,4],[18,19]
+];
+
+function createArc(p1, p2, color, opacity) {
+  const points = [];
+  const mid = p1.clone().add(p2).multiplyScalar(0.5);
+  const dist = p1.distanceTo(p2);
+  const height = 1 + dist * 0.5;
+  mid.normalize().multiplyScalar(height);
+
+  for (let t = 0; t <= 1; t += 0.02) {
+    const a = p1.clone().multiplyScalar((1-t)*(1-t));
+    const b = mid.clone().multiplyScalar(2*t*(1-t));
+    const c = p2.clone().multiplyScalar(t*t);
+    points.push(a.add(b).add(c));
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(points);
+  const mat = new THREE.LineBasicMaterial({
+    color, transparent: true, opacity, linewidth: 1
+  });
+  return new THREE.Line(geo, mat);
+}
+
+const arcGroup = new THREE.Group();
+globeGroup.add(arcGroup);
+
+connections.forEach(([i,j]) => {
+  if (i < cities.length && j < cities.length) {
+    const p1 = latLonTo3D(cities[i].lat, cities[i].lon, 1.01);
+    const p2 = latLonTo3D(cities[j].lat, cities[j].lon, 1.01);
+    const isCilegon = i === 0 || j === 0;
+    const arc = createArc(p1, p2, isCilegon ? 0x00ffcc : 0x0055aa, isCilegon ? 0.55 : 0.28);
+    arcGroup.add(arc);
+  }
+});
+
+// ═══════════════════════════════════
+//  ANIMATED PULSE PARTICLES ON ARCS
+// ═══════════════════════════════════
+const pulseGroup = new THREE.Group();
+globeGroup.add(pulseGroup);
+
+const pulseGeo = new THREE.SphereGeometry(0.012, 8, 8);
+const pulseMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: .9 });
+
+const pulseParticles = [];
+[0,1,2,5,8,12].forEach(ci => {
+  const p = new THREE.Mesh(pulseGeo, pulseMat.clone());
+  pulseGroup.add(p);
+  const j = (ci + 3) % cities.length;
+  pulseParticles.push({
+    mesh: p,
+    from: latLonTo3D(cities[ci].lat, cities[ci].lon, 1.01),
+    to:   latLonTo3D(cities[j].lat,  cities[j].lon,  1.01),
+    t: Math.random(),
+    speed: 0.003 + Math.random() * 0.003
+  });
+});
+
+// ═══════════════════════════════════
+//  EQUATOR & MERIDIAN RINGS
+// ═══════════════════════════════════
+function makeCircle(radius, segments, color, opacity, tiltX = 0, tiltZ = 0) {
+  const pts = [];
+  for (let i = 0; i <= segments; i++) {
+    const a = (i / segments) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity });
+  const line = new THREE.Line(geo, mat);
+  line.rotation.x = tiltX;
+  line.rotation.z = tiltZ;
+  return line;
+}
+
+globeGroup.add(makeCircle(1.03, 128, 0x0088ff, 0.35));                          // equator
+globeGroup.add(makeCircle(1.03, 128, 0x005599, 0.18, Math.PI/2));               // prime meridian
+globeGroup.add(makeCircle(1.03, 128, 0x004488, 0.12, Math.PI/4, Math.PI/6));    // diagonal ring 1
+globeGroup.add(makeCircle(1.03, 128, 0x003366, 0.10, -Math.PI/4, -Math.PI/6)); // diagonal ring 2
+
+// ═══════════════════════════════════
+//  OUTER ORBIT RING
+// ═══════════════════════════════════
+const orbitRing = makeCircle(1.6, 128, 0x002255, 0.25);
+orbitRing.rotation.x = Math.PI / 3;
+scene.add(orbitRing);
+
+// Orbit dot
+const orbitDotGeo = new THREE.SphereGeometry(0.018, 8, 8);
+const orbitDotMat = new THREE.MeshBasicMaterial({ color: 0x00aaff, transparent: true, opacity: .8 });
+const orbitDot = new THREE.Mesh(orbitDotGeo, orbitDotMat);
+scene.add(orbitDot);
+let orbitAngle = 0;
+
+// ═══════════════════════════════════
+//  MOUSE INTERACTION
+// ═══════════════════════════════════
+let isDragging = false;
+let prevMouse = { x: 0, y: 0 };
+let rotVel = { x: 0, y: 0 };
+let autoRotate = true;
+let zoomLevel = 2.8;
+let lastTime = 0;
+
+canvas.addEventListener('mousedown', e => {
+  isDragging = true;
+  autoRotate = false;
+  prevMouse = { x: e.clientX, y: e.clientY };
+  document.getElementById('stat-rot').textContent = 'MANUAL';
+  rotVel = { x: 0, y: 0 };
+});
+
+window.addEventListener('mousemove', e => {
+  if (!isDragging) {
+    // Tooltip raycasting
+    checkHover(e);
+    return;
+  }
+  const dx = e.clientX - prevMouse.x;
+  const dy = e.clientY - prevMouse.y;
+  globeGroup.rotation.y += dx * 0.005;
+  globeGroup.rotation.x += dy * 0.005;
+  globeGroup.rotation.x = Math.max(-Math.PI/2, Math.min(Math.PI/2, globeGroup.rotation.x));
+  rotVel.x = dy * 0.005;
+  rotVel.y = dx * 0.005;
+  prevMouse = { x: e.clientX, y: e.clientY };
+
+  // Update coords display
+  const lon = ((globeGroup.rotation.y * 180 / Math.PI) % 360).toFixed(1);
+  const lat = (-(globeGroup.rotation.x * 180 / Math.PI)).toFixed(1);
+  document.getElementById('coord-display').textContent = `LAT: ${lat}° · LON: ${lon}°`;
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+  // Resume auto after 3s
+  setTimeout(() => {
+    autoRotate = true;
+    document.getElementById('stat-rot').textContent = 'AUTO';
+  }, 3000);
+});
+
+canvas.addEventListener('wheel', e => {
+  zoomLevel = Math.max(1.5, Math.min(5, zoomLevel + e.deltaY * 0.003));
+  camera.position.z = zoomLevel;
+});
+
+// Touch support
+canvas.addEventListener('touchstart', e => {
+  isDragging = true; autoRotate = false;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+});
+canvas.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  const dx = e.touches[0].clientX - prevMouse.x;
+  const dy = e.touches[0].clientY - prevMouse.y;
+  globeGroup.rotation.y += dx * 0.005;
+  globeGroup.rotation.x += dy * 0.005;
+  prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+});
+canvas.addEventListener('touchend', () => {
+  isDragging = false;
+  setTimeout(() => { autoRotate = true; }, 3000);
+});
+
+// ── Raycaster for hover ──
+const raycaster = new THREE.Raycaster();
+const mouse2D = new THREE.Vector2();
+const tooltip = document.getElementById('tooltip');
+
+function checkHover(e) {
+  mouse2D.x = (e.clientX / W) * 2 - 1;
+  mouse2D.y = -(e.clientY / H) * 2 + 1;
+  raycaster.setFromCamera(mouse2D, camera);
+  const meshes = nodeMeshes.map(n => n.mesh);
+  const hits = raycaster.intersectObjects(meshes);
+  if (hits.length > 0) {
+    const idx = meshes.indexOf(hits[0].object);
+    const city = nodeMeshes[idx].city;
+    document.getElementById('tip-city').textContent = city.name;
+    document.getElementById('tip-info').textContent = city.info;
+    tooltip.style.display = 'block';
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top  = (e.clientY - 10) + 'px';
+    canvas.style.cursor = 'pointer';
+  } else {
+    tooltip.style.display = 'none';
+    canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
+  }
+}
+
+// ── Click node ──
+canvas.addEventListener('click', e => {
+  mouse2D.x = (e.clientX / W) * 2 - 1;
+  mouse2D.y = -(e.clientY / H) * 2 + 1;
+  raycaster.setFromCamera(mouse2D, camera);
+  const meshes = nodeMeshes.map(n => n.mesh);
+  const hits = raycaster.intersectObjects(meshes);
+  if (hits.length > 0) {
+    const idx = meshes.indexOf(hits[0].object);
+    const node = nodeMeshes[idx];
+    // Pulse ring
+    const pulseRing = node.ring;
+    let scale = 1;
+    const pingAnim = setInterval(() => {
+      scale += 0.08;
+      pulseRing.scale.set(scale, scale, scale);
+      pulseRing.material.opacity = Math.max(0, 0.7 - (scale-1));
+      if (scale > 3) {
+        clearInterval(pingAnim);
+        pulseRing.scale.set(1,1,1);
+        pulseRing.material.opacity = 0.7;
+      }
+    }, 16);
+  }
+});
+
+// ═══════════════════════════════════
+//  RENDER LOOP
+// ═══════════════════════════════════
+let frame = 0;
+function animate(time) {
+  requestAnimationFrame(animate);
+  frame++;
+  const dt = (time - lastTime) / 1000;
+  lastTime = time;
+
+  // Auto rotation
+  if (autoRotate) {
+    globeGroup.rotation.y += 0.0025;
+  } else {
+    // Inertia
+    globeGroup.rotation.y += rotVel.y * 0.92;
+    globeGroup.rotation.x += rotVel.x * 0.92;
+    rotVel.x *= 0.92;
+    rotVel.y *= 0.92;
+  }
+
+  // Orbit ring rotation
+  orbitRing.rotation.z += 0.003;
+  orbitAngle += 0.008;
+  const orbitR = 1.6;
+  orbitDot.position.set(
+    Math.cos(orbitAngle) * orbitR,
+    Math.sin(orbitAngle) * 0.6,
+    Math.sin(orbitAngle) * orbitR * 0.8
+  );
+
+  // Pulse node rings
+  nodeMeshes.forEach((n, i) => {
+    const pulse = Math.sin(time * 0.002 + i * 0.8) * 0.5 + 0.5;
+    n.ring.material.opacity = 0.3 + pulse * 0.4;
+    n.ring.scale.set(1 + pulse * 0.15, 1 + pulse * 0.15, 1);
+  });
+
+  // Pulse particles along arcs
+  pulseParticles.forEach(p => {
+    p.t += p.speed;
+    if (p.t > 1) p.t = 0;
+    const t = p.t;
+    const mid = p.from.clone().add(p.to).multiplyScalar(0.5);
+    const dist = p.from.distanceTo(p.to);
+    mid.normalize().multiplyScalar(1 + dist * 0.5);
+    const a = p.from.clone().multiplyScalar((1-t)*(1-t));
+    const b = mid.clone().multiplyScalar(2*t*(1-t));
+    const c = p.to.clone().multiplyScalar(t*t);
+    const pos = a.add(b).add(c);
+    // Transform to globe world space
+    const worldPos = pos.clone().applyQuaternion(globeGroup.quaternion).add(globeGroup.position);
+    p.mesh.position.copy(worldPos);
+    p.mesh.material.opacity = Math.sin(p.t * Math.PI) * 0.9;
+  });
+
+  // Atmosphere pulse
+  const atmPulse = Math.sin(time * 0.0008) * 0.03;
+  atmosphere.material.opacity = 0.10 + atmPulse;
+
+  renderer.render(scene, camera);
+}
+animate(0);
+
+// ── Globe entrance animation ──
+globeGroup.scale.set(0.01, 0.01, 0.01);
+let scaleUp = setInterval(() => {
+  const s = globeGroup.scale.x;
+  if (s >= 1) { globeGroup.scale.set(1,1,1); clearInterval(scaleUp); return; }
+  globeGroup.scale.set(s + 0.035, s + 0.035, s + 0.035);
+}, 16);
+
+// ── Resize ──
+window.addEventListener('resize', () => {
+  const W = window.innerWidth, H = window.innerHeight;
+  camera.aspect = W/H; camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
+  starCanvas.width = W; starCanvas.height = H;
+});
+</script>
+</body>
+</html>

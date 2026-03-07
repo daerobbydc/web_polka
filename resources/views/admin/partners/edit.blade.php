@@ -10,7 +10,7 @@
                             <h3 class="text-xl font-semibold text-gray-900">Form Edit Partner</h3>
                         </div>
 
-                        <form method="POST" action="{{ route('admin.partners.update', $partner) }}" class="p-6 space-y-6">
+                        <form method="POST" action="{{ route('admin.partners.update', $partner) }}" enctype="multipart/form-data" class="p-6 space-y-6">
                             @csrf
                             @method('PUT')
 
@@ -40,26 +40,6 @@
                                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                 @enderror
                                 <p class="mt-1 text-sm text-gray-500">Upload gambar logo baru (JPEG, PNG, JPG, GIF, SVG - Max 2MB). Kosongkan jika tidak ingin mengubah.</p>
-                            </div>
-
-                            <!-- Color -->
-                            <div>
-                                <label for="color" class="block text-sm font-medium text-gray-700 mb-2">Warna Gradient</label>
-                                <select name="color" id="color" required
-                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors">
-                                    <option value="">Pilih warna gradient</option>
-                                    <option value="from-blue-500 to-blue-600" {{ old('color', $partner->color) == 'from-blue-500 to-blue-600' ? 'selected' : '' }}>Biru</option>
-                                    <option value="from-green-500 to-green-600" {{ old('color', $partner->color) == 'from-green-500 to-green-600' ? 'selected' : '' }}>Hijau</option>
-                                    <option value="from-red-500 to-red-600" {{ old('color', $partner->color) == 'from-red-500 to-red-600' ? 'selected' : '' }}>Merah</option>
-                                    <option value="from-yellow-500 to-orange-500" {{ old('color', $partner->color) == 'from-yellow-500 to-orange-500' ? 'selected' : '' }}>Kuning-Orange</option>
-                                    <option value="from-purple-500 to-purple-600" {{ old('color', $partner->color) == 'from-purple-500 to-purple-600' ? 'selected' : '' }}>Ungu</option>
-                                    <option value="from-pink-500 to-pink-600" {{ old('color', $partner->color) == 'from-pink-500 to-pink-600' ? 'selected' : '' }}>Pink</option>
-                                    <option value="from-indigo-500 to-indigo-600" {{ old('color', $partner->color) == 'from-indigo-500 to-indigo-600' ? 'selected' : '' }}>Indigo</option>
-                                    <option value="from-cyan-500 to-cyan-600" {{ old('color', $partner->color) == 'from-cyan-500 to-cyan-600' ? 'selected' : '' }}>Cyan</option>
-                                </select>
-                                @error('color')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
 
                             <!-- Website -->

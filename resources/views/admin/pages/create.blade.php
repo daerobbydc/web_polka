@@ -1,221 +1,193 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Halaman - Politeknik Krakatau</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="{{ asset('assets/jodit.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
-    <style>
-        .sidebar-transition { transition: all 0.3s ease; }
-        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    </style>
-</head>
-<body class="bg-gray-100">
-    <div class="min-h-screen flex">
-        @include('admin.sidebar')
+@extends('admin.layout')
 
-        <!-- Main Content -->
-        <div class="flex-1">
-            <!-- Header -->
-            <header class="bg-white shadow-lg px-6 py-4 border-b border-gray-200">
-                <div class="flex justify-between items-center">
-                    <h1 class="text-2xl font-bold text-gray-800">Tambah Halaman Baru</h1>
-                    <div class="flex items-center space-x-4">
-                        <a href="{{ route('admin.pages.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">
-                            ← Kembali
-                        </a>
-                    </div>
+@section('title', 'Tambah Halaman - Politeknik Krakatau')
+@section('page-title', 'Tambah Halaman Baru')
+
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
+<style>
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
+    .dark .form-label { color: #e2e8f0; }
+    .jodit-wysiwyg img { max-width: 100%; height: auto; }
+</style>
+@endpush
+
+@section('content')
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg card-hover overflow-hidden">
+        <div class="px-8 py-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
                 </div>
-            </header>
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-900">Form Halaman Baru</h3>
+                    <p class="text-sm text-gray-600">Isi detail halaman dengan lengkap</p>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ route('admin.pages.store') }}" class="p-8">
+            @csrf
+
+            <!-- Title -->
+            <div class="form-group">
+                <label for="title" class="form-label">
+                    Judul Halaman <span class="text-red-500">*</span>
+                </label>
+                <input type="text" name="title" id="title" value="{{ old('title') }}"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                       placeholder="Masukkan judul halaman" required>
+                @error('title')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Slug -->
+            <div class="form-group">
+                <label for="slug" class="form-label">
+                    Slug <span class="text-gray-500">(opsional)</span>
+                </label>
+                <input type="text" name="slug" id="slug" value="{{ old('slug') }}"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                       placeholder="auto-generate dari judul">
+                <p class="mt-1 text-xs text-gray-500">URL: /{{ old('slug') ?: 'slug-otomatis' }}</p>
+                @error('slug')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Excerpt -->
+            <div class="form-group">
+                <label for="excerpt" class="form-label">
+                    Ringkasan <span class="text-gray-500">(opsional)</span>
+                </label>
+                <textarea name="excerpt" id="excerpt" rows="2"
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                          placeholder="Ringkasan singkat halaman">{{ old('excerpt') }}</textarea>
+                @error('excerpt')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
             <!-- Content -->
-            <main class="p-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
-                        <div class="px-6 py-5 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-gray-100">
-                            <h3 class="text-xl font-semibold text-gray-900">Informasi Halaman</h3>
-                        </div>
+            <div class="form-group">
+                <label for="content" class="form-label">
+                    Konten <span class="text-red-500">*</span>
+                </label>
+                <textarea name="content" id="content"
+                          class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                          placeholder="Isi konten halaman">{{ old('content') }}</textarea>
+                @error('content')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                        <form method="POST" action="{{ route('admin.pages.store') }}" class="p-6 space-y-6">
-                            @csrf
+            <!-- Featured Image -->
+            <div class="form-group">
+                <label for="featured_image" class="form-label">
+                    Gambar Utama <span class="text-gray-500">(opsional)</span>
+                </label>
+                <input type="text" name="featured_image" id="featured_image" value="{{ old('featured_image') }}"
+                       class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                       placeholder="URL gambar">
+                @error('featured_image')
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-                            <!-- Title -->
-                            <div>
-                                <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
-                                    Judul Halaman <span class="text-red-500">*</span>
-                                </label>
-                                <input type="text" name="title" id="title" value="{{ old('title') }}"
-                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('title') border-red-500 @enderror"
-                                       placeholder="Masukkan judul halaman" required>
-                                @error('title')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Slug -->
-                            <div>
-                                <label for="slug" class="block text-sm font-medium text-gray-700 mb-2">
-                                    Slug <span class="text-gray-500">(URL halaman)</span>
-                                </label>
-                                <input type="text" name="slug" id="slug" value="{{ old('slug') }}"
-                                       class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('slug') border-red-500 @enderror"
-                                       placeholder="halaman-baru">
-                                @error('slug')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
-                                <p class="mt-1 text-sm text-gray-500">Slug akan otomatis dibuat dari judul jika dikosongkan</p>
-                            </div>
-
-                            <!-- Content -->
-                            <div>
-                                <label for="content" class="block text-sm font-medium text-gray-700 mb-2">
-                                    Konten Halaman <span class="text-red-500">*</span>
-                                </label>
-                                <textarea name="content" id="content" rows="10"
-                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('content') border-red-500 @enderror"
-                                          placeholder="Tulis konten halaman di sini...">{{ old('content') }}</textarea>
-                                @error('content')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <!-- Excerpt -->
-                            <div>
-                                <label for="excerpt" class="block text-sm font-medium text-gray-700 mb-2">
-                                    Ringkasan <span class="text-gray-500">(opsional)</span>
-                                </label>
-                                <textarea name="excerpt" id="excerpt" rows="3" maxlength="500"
-                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('excerpt') border-red-500 @enderror"
-                                          placeholder="Ringkasan singkat tentang halaman ini...">{{ old('excerpt') }}</textarea>
-                                @error('excerpt')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
-                                <p class="mt-1 text-sm text-gray-500">Maksimal 500 karakter</p>
-                            </div>
-
-                            <!-- Meta Title & Description -->
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label for="meta_title" class="block text-sm font-medium text-gray-700 mb-2">
-                                        Meta Title <span class="text-gray-500">(SEO)</span>
-                                    </label>
-                                    <input type="text" name="meta_title" id="meta_title" value="{{ old('meta_title') }}" maxlength="60"
-                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('meta_title') border-red-500 @enderror"
-                                           placeholder="Judul untuk SEO">
-                                    @error('meta_title')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <div>
-                                    <label for="meta_description" class="block text-sm font-medium text-gray-700 mb-2">
-                                        Meta Description <span class="text-gray-500">(SEO)</span>
-                                    </label>
-                                    <textarea name="meta_description" id="meta_description" rows="3" maxlength="160"
-                                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('meta_description') border-red-500 @enderror"
-                                              placeholder="Deskripsi untuk SEO...">{{ old('meta_description') }}</textarea>
-                                    @error('meta_description')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <!-- Settings -->
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div>
-                                    <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
-                                        Status <span class="text-red-500">*</span>
-                                    </label>
-                                    <select name="status" id="status"
-                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('status') border-red-500 @enderror">
-                                        <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-                                        <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published</option>
-                                    </select>
-                                    @error('status')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <div>
-                                    <label for="sort_order" class="block text-sm font-medium text-gray-700 mb-2">
-                                        Urutan
-                                    </label>
-                                    <input type="number" name="sort_order" id="sort_order" value="{{ old('sort_order', 0) }}" min="0"
-                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors @error('sort_order') border-red-500 @enderror">
-                                    @error('sort_order')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                <div class="flex items-center">
-                                    <input type="checkbox" name="is_homepage" id="is_homepage" value="1" {{ old('is_homepage') ? 'checked' : '' }}
-                                           class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded @error('is_homepage') border-red-500 @enderror">
-                                    <label for="is_homepage" class="ml-2 block text-sm text-gray-900">
-                                        Jadikan Homepage
-                                    </label>
-                                    @error('is_homepage')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <!-- Submit Buttons -->
-                            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
-                                <a href="{{ route('admin.pages.index') }}"
-                                   class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
-                                    Batal
-                                </a>
-                                <button type="submit"
-                                        class="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                                    Simpan Halaman
-                                </button>
-                            </div>
-                        </form>
-                    </div>
+            <!-- Meta Fields -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                    <label for="meta_title" class="form-label">
+                        Meta Title <span class="text-gray-500">(opsional)</span>
+                    </label>
+                    <input type="text" name="meta_title" id="meta_title" value="{{ old('meta_title') }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                           placeholder="Judul untuk SEO">
                 </div>
-            </main>
-        </div>
+
+                <div class="form-group">
+                    <label for="meta_description" class="form-label">
+                        Meta Description <span class="text-gray-500">(opsional)</span>
+                    </label>
+                    <input type="text" name="meta_description" id="meta_description" value="{{ old('meta_description') }}"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                           placeholder="Deskripsi untuk SEO">
+                </div>
+            </div>
+
+            <!-- Status & Options -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="form-group">
+                    <label for="status" class="form-label">Status</label>
+                    <select name="status" id="status" class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+                        <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                        <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sort_order" class="form-label">Urutan</label>
+                    <input type="number" name="sort_order" id="sort_order" value="{{ old('sort_order', 0) }}" min="0"
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                           placeholder="0">
+                </div>
+
+                <div class="form-group flex items-center mt-6">
+                    <input type="checkbox" name="is_homepage" id="is_homepage" value="1" {{ old('is_homepage') ? 'checked' : '' }}
+                           class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <label for="is_homepage" class="ml-2 text-sm text-gray-700">Jadikan Halaman Utama</label>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end space-x-4">
+                <a href="{{ route('admin.pages.index') }}" class="flex items-center px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    Batal
+                </a>
+                <button type="submit" class="flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Simpan Halaman
+                </button>
+            </div>
+        </form>
     </div>
+</div>
+@endsection
 
-    <script>
-        // Auto-generate slug from title
-        document.getElementById('title').addEventListener('input', function() {
-            const title = this.value;
-            const slug = title.toLowerCase()
-                .replace(/[^a-z0-9\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-')
-                .trim('-');
-            document.getElementById('slug').value = slug;
-        });
-
-        // Initialize Jodit Editor
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('Initializing Jodit...');
-            if (typeof Jodit !== 'undefined') {
-                console.log('Jodit is available');
-                const editor = new Jodit('#content', {
-                    height: 400,
-                    language: 'id',
-                    toolbar: true,
-                    buttons: [
-                        'source', '|',
-                        'bold', 'italic', 'underline', 'strikethrough', '|',
-                        'ul', 'ol', '|',
-                        'font', 'fontsize', 'brush', 'paragraph', '|',
-                        'image', 'table', 'link', '|',
-                        'align', 'undo', 'redo', '|',
-                        'hr', 'eraser', 'copyformat'
-                    ]
-                });
-                console.log('Jodit initialized successfully');
-            } else {
-                console.error('Jodit is not loaded');
-            }
-        });
-    </script>
-</body>
-</html>
+@push('scripts')
+<script src="{{ asset('assets/jodit.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof Jodit !== 'undefined') {
+            const editor = new Jodit('#content', {
+                height: 400,
+                language: 'id',
+                toolbar: true,
+                image: {
+                    maxWidth: 800,
+                    resize: true
+                },
+                buttons: [
+                    'source', '|',
+                    'bold', 'italic', 'underline', 'strikethrough', '|',
+                    'ul', 'ol', '|',
+                    'font', 'fontsize', 'brush', 'paragraph', '|',
+                    'image', 'table', 'link', '|',
+                    'align', 'undo', 'redo', '|',
+                    'hr', 'eraser', 'copyformat'
+                ]
+            });
+        }
+    });
+</script>
+@endpush

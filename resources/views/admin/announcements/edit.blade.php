@@ -4,10 +4,12 @@
 @section('page-title', 'Edit Pengumuman')
 
 @push('styles')
+<link rel="stylesheet" href="{{ asset('assets/jodit.css') }}">
 <style>
     .form-group { margin-bottom: 1.5rem; }
     .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
     .dark .form-label { color: #e2e8f0; }
+    .jodit-wysiwyg img { max-width: 100%; height: auto; }
 </style>
 @endpush
 
@@ -104,7 +106,7 @@
                             </svg>
                             Konten Pengumuman
                         </label>
-                        <textarea name="content" id="content" rows="12"
+                        <textarea name="content" id="content"
                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
                                   placeholder="Isi lengkap pengumuman dengan detail yang informatif" required>{{ old('content', $announcement->content) }}</textarea>
                         @error('content')
@@ -140,6 +142,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('assets/jodit.js') }}"></script>
 <script>
     // Form enhancements
     document.addEventListener('DOMContentLoaded', () => {
@@ -172,6 +175,28 @@
             group.style.animationDelay = `${index * 0.1}s`;
             group.classList.add('animate-fade-in');
         });
+        
+        // Initialize Jodit Editor
+        if (typeof Jodit !== 'undefined') {
+            const editor = new Jodit('#content', {
+                height: 400,
+                language: 'id',
+                toolbar: true,
+                image: {
+                    maxWidth: 800,
+                    resize: true
+                },
+                buttons: [
+                    'source', '|',
+                    'bold', 'italic', 'underline', 'strikethrough', '|',
+                    'ul', 'ol', '|',
+                    'font', 'fontsize', 'brush', 'paragraph', '|',
+                    'image', 'table', 'link', '|',
+                    'align', 'undo', 'redo', '|',
+                    'hr', 'eraser', 'copyformat'
+                ]
+            });
+        }
     });
 </script>
 @endpush

@@ -13,12 +13,18 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'security' => \App\Http\Middleware\SecurityHeadersMiddleware::class,
+            'audit' => \App\Http\Middleware\AuditLogMiddleware::class,
+            'sanitize' => \App\Http\Middleware\SanitizeInputMiddleware::class,
         ]);
 
         // CORS middleware for API routes
         $middleware->group('api', [
             \Illuminate\Http\Middleware\HandleCors::class,
         ]);
+
+        // Global middleware - apply to all routes
+        $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

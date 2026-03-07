@@ -39,6 +39,14 @@ class Setting extends Model
     }
 
     /**
+     * Get a setting value by key (alias for get)
+     */
+    public static function getValue(string $key, ?string $default = null): ?string
+    {
+        return static::get($key, $default);
+    }
+
+    /**
      * Set a setting value by key
      */
     public static function set(string $key, ?string $value): void

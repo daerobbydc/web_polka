@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+    <defs>
+        <!-- Gradients for Navy Blue Core -->
+        <linearGradient id="armor-base" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e3a8a"/> <!-- Navy 800 -->
+            <stop offset="100%" stop-color="#0f172a"/> <!-- Slate 900 -->
+        </linearGradient>
+        <linearGradient id="armor-light" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2563eb"/> <!-- Blue 600 -->
+            <stop offset="100%" stop-color="#1e3a8a"/> <!-- Navy 800 -->
+        </linearGradient>
+        <linearGradient id="armor-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+        </linearGradient>
+        
+        <!-- Technology Yellow Accents -->
+        <linearGradient id="tech-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/> <!-- Yellow 200 -->
+            <stop offset="50%" stop-color="#eab308"/> <!-- Yellow 500 -->
+            <stop offset="100%" stop-color="#ca8a04"/> <!-- Yellow 600 -->
+        </linearGradient>
+        <linearGradient id="visor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#020617"/>
+            <stop offset="100%" stop-color="#1e40af"/>
+        </linearGradient>
+
+        <!-- Dynamic Glows -->
+        <radialGradient id="glow-yellow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#eab308" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glow-blue" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+        </radialGradient>
+        
+        <!-- Filters -->
+        <filter id="neon-glow-yellow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="12" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+        <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="12" stdDeviation="10" flood-opacity="0.4"/>
+        </filter>
+        <filter id="inner-glow-yellow">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+            <feFlood flood-color="#eab308" flood-opacity="0.6"/>
+            <feComposite in2="blur" operator="in"/>
+            <feComposite in="SourceGraphic" operator="over"/>
+        </filter>
+    </defs>
+
+    <!-- Base Shadow -->
+    <ellipse cx="400" cy="740" rx="180" ry="25" fill="url(#glow-blue)" opacity="0.5"/>
+    <ellipse cx="400" cy="740" rx="70" ry="12" fill="url(#glow-yellow)" opacity="0.6"/>
+    
+    <!-- === LEGS (Dynamic Hover Thrusters) === -->
+    <!-- Left Leg (Slightly bent/forward) -->
+    <g transform="translate(-10, -20) rotate(5, 340, 600)">
+        <path d="M 320 600 C 310 660 300 720 340 740 C 380 750 370 660 370 600 Z" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+        <ellipse cx="335" cy="735" rx="25" ry="10" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <polygon points="320,735 335,770 350,735" fill="#fef08a" opacity="0.9"/>
+    </g>
+    
+    <!-- Right Leg (Trailing slightly) -->
+    <g transform="translate(15, -5) rotate(-5, 460, 600)">
+        <path d="M 450 600 C 450 660 480 720 430 740 C 390 750 400 660 400 600 Z" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+        <ellipse cx="440" cy="735" rx="25" ry="10" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <polygon points="425,735 440,765 455,735" fill="#fef08a" opacity="0.8"/>
+    </g>
+
+    <!-- === TORSO (Curved & Dynamic Posture) === -->
+    <g transform="rotate(3, 400, 500)">
+        <!-- Main Body -->
+        <path d="M 310 380 L 490 380 L 520 510 C 520 570 470 610 400 610 C 330 610 280 570 280 510 Z" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+        <!-- Chest Plate -->
+        <path d="M 320 390 L 480 390 L 495 500 C 495 540 450 580 400 580 C 350 580 305 540 305 500 Z" fill="url(#armor-light)"/>
+        <!-- Yellow Accents -->
+        <path d="M 335 390 L 465 390 L 440 420 L 360 420 Z" fill="url(#tech-yellow)"/>
+        <path d="M 315 500 C 315 530 350 550 400 550 C 450 550 485 530 485 500 L 475 515 C 475 540 440 565 400 565 C 360 565 325 540 325 515 Z" fill="#eab308"/>
+
+        <g id="mascot-chest-reactor">
+        <circle cx="400" cy="480" r="50" fill="url(#armor-base)"/>
+        <circle cx="400" cy="480" r="38" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <circle cx="400" cy="480" r="25" fill="#fef08a"/>
+        <circle cx="400" cy="480" r="10" fill="#ffffff" filter="url(#neon-glow-yellow)"/>
+        </g>
+        <circle cx="400" cy="480" r="50" fill="url(#armor-base)"/>
+        <circle cx="400" cy="480" r="38" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <circle cx="400" cy="480" r="25" fill="#fef08a"/>
+        <circle cx="400" cy="480" r="10" fill="#ffffff" filter="url(#neon-glow-yellow)"/>
+        
+        <!-- Connecting Energy Lines -->
+        <path d="M 350 480 Q 320 480 310 460" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 450 480 Q 480 480 490 460" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+        
+        <!-- PK Badge Panel -->
+        <rect x="340" y="425" width="40" height="24" rx="6" fill="#0f172a" stroke="#eab308" stroke-width="2"/>
+        <text x="360" y="443" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="16" fill="#fef08a" text-anchor="middle">PK</text>
+    </g>
+
+    <!-- === LEFT ARM (Waving "Hello!") === -->
+    <!-- Shoulder -->
+    <circle cx="270" cy="380" r="50" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+    <circle cx="270" cy="380" r="35" fill="url(#armor-light)"/>
+    <circle cx="270" cy="380" r="22" fill="none" stroke="url(#tech-yellow)" stroke-width="6" filter="url(#neon-glow-yellow)"/>
+    
+    <!-- Waving Arm Segment -->
+    <g id="mascot-left-arm" transform="translate(-10, 10)">
+        <path d="M 270 380 Q 200 350 200 280 L 240 250 Q 280 330 270 380" fill="url(#armor-light)" filter="url(#soft-shadow)"/>
+        <!-- Glowing Hand Waving -->
+        <circle cx="225" cy="245" r="30" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <circle cx="225" cy="245" r="15" fill="#ffffff"/>
+        <!-- Motion lines for waving -->
+        <path d="M 180 230 Q 160 250 180 270" fill="none" stroke="url(#tech-yellow)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        <path d="M 160 220 Q 140 250 160 280" fill="none" stroke="url(#tech-yellow)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- === RIGHT ARM (Resting / Casual) === -->
+    <g id="mascot-right-arm" transform="rotate(-10, 530, 380)">
+        <circle cx="530" cy="380" r="50" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+        <circle cx="530" cy="380" r="35" fill="url(#armor-light)"/>
+        <circle cx="530" cy="380" r="22" fill="none" stroke="url(#tech-yellow)" stroke-width="6" filter="url(#neon-glow-yellow)"/>
+        
+        <path d="M 530 400 Q 560 520 540 580 L 510 570 Q 510 470 510 400" fill="url(#armor-light)" filter="url(#soft-shadow)"/>
+        <!-- Glowing Hand Pointing slightly out -->
+        <circle cx="525" cy="590" r="25" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <circle cx="525" cy="590" r="12" fill="#ffffff"/>
+    </g>
+
+    <!-- === NECK === -->
+    <path d="M 350 380 L 450 380 L 440 330 L 360 330 Z" fill="url(#armor-base)"/>
+    <line x1="380" y1="330" x2="380" y2="380" stroke="url(#tech-yellow)" stroke-width="4"/>
+    <line x1="420" y1="330" x2="420" y2="380" stroke="url(#tech-yellow)" stroke-width="4"/>
+
+    <!-- === HEAD (Friendly & Expressive) === -->
+    <g transform="rotate(4, 400, 330)">
+        <!-- Casing -->
+        <rect x="280" y="160" width="240" height="200" rx="75" fill="url(#armor-highlight)" filter="url(#soft-shadow)"/>
+        
+        <!-- Cheek Plates/Details -->
+        <path d="M 280 270 L 295 270 L 295 310 L 280 310 Z" fill="#eab308"/>
+        <path d="M 520 270 L 505 270 L 505 310 L 520 310 Z" fill="#eab308"/>
+        
+        <!-- Visor Background (Curved like a big smile) -->
+        <path d="M 290 200 L 510 200 C 530 200 530 230 530 260 C 530 330 460 340 400 340 C 340 340 270 330 270 260 C 270 230 270 200 290 200 Z" fill="url(#visor-grad)" filter="url(#inner-glow-yellow)"/>
+        
+        <!-- Playful Digital Eyes (^ _ ^ style) -->
+        <g id="mascot-left-eye">
+        <path d="M 320 250 Q 350 220 370 250 Q 350 240 320 250" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <path id="mascot-left-eye-line" d="M 325 250 Q 350 230 365 250" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <path d="M 320 250 Q 350 220 370 250 Q 350 240 320 250" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <path d="M 325 250 Q 350 230 365 250" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+        
+        <g id="mascot-right-eye">
+        <path d="M 430 250 Q 450 220 480 250 Q 450 240 430 250" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <path id="mascot-right-eye-line" d="M 435 250 Q 450 230 475 250" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <path d="M 430 250 Q 450 220 480 250 Q 450 240 430 250" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+        <path d="M 435 250 Q 450 230 475 250" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+
+        <path id="mascot-smile" d="M 360 300 Q 400 320 440 300" fill="none" stroke="url(#tech-yellow)" stroke-width="8" stroke-linecap="round" filter="url(#neon-glow-yellow)"/>
+        <path d="M 360 300 Q 400 320 440 300" fill="none" stroke="url(#tech-yellow)" stroke-width="8" stroke-linecap="round" filter="url(#neon-glow-yellow)"/>
+        <path d="M 365 300 Q 400 315 435 300" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        
+        <!-- Blushing Nodes on Cheeks -->
+        <ellipse cx="320" cy="285" rx="15" ry="8" fill="url(#tech-yellow)" opacity="0.6"/>
+        <ellipse cx="480" cy="285" rx="15" ry="8" fill="url(#tech-yellow)" opacity="0.6"/>
+
+        <!-- === FUN CYBER-TOGA (Academic Cap) === -->
+        <g transform="translate(0, -20) rotate(5, 400, 110)">
+            <polygon points="400,50 540,100 400,150 260,100" fill="url(#armor-base)" filter="url(#soft-shadow)"/>
+            <polygon points="400,65 520,103 400,140 280,103" fill="none" stroke="url(#tech-yellow)" stroke-width="4" opacity="0.9"/>
+            <!-- Center Node -->
+            <circle cx="400" cy="100" r="16" fill="url(#tech-yellow)" filter="url(#neon-glow-yellow)"/>
+            <g id="mascot-tassel">
+            <path id="mascot-tassel-rope" d="M 400 100 Q 480 160 540 180" fill="none" stroke="url(#tech-yellow)" stroke-width="5" stroke-dasharray="10 6" filter="url(#neon-glow-yellow)"/>
+            <circle id="mascot-tassel-ball" cx="540" cy="180" r="12" fill="#fef08a" filter="url(#neon-glow-yellow)"/>
+        </g>
+            <path d="M 400 100 Q 480 160 540 180" fill="none" stroke="url(#tech-yellow)" stroke-width="5" stroke-dasharray="10 6" filter="url(#neon-glow-yellow)"/>
+            <circle cx="540" cy="180" r="12" fill="#fef08a" filter="url(#neon-glow-yellow)"/>
+        </g>
+    </g>
+
+    <!-- === INTERACTIVE UI / FLOATING BITS === -->
+    <!-- Waving Sound waves / Sparkles -->
+    <path d="M 120 180 Q 150 160 170 190" fill="none" stroke="url(#tech-yellow)" stroke-width="4" stroke-linecap="round" filter="url(#neon-glow-yellow)"/>
+    <circle cx="110" cy="150" r="6" fill="#eab308"/>
+    <path d="M 140 130 Q 170 110 190 140" fill="none" stroke="url(#tech-yellow)" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Floating Tech Hexagons on the Right -->
+    <polygon points="630,350 650,335 670,350 670,375 650,390 630,375" fill="none" stroke="#3b82f6" stroke-width="3"/>
+    <polygon points="650,345 660,355 660,370 650,380 640,370 640,355" fill="#eab308" filter="url(#neon-glow-yellow)"/>
+    
+    <polygon points="680,280 690,270 700,280 700,295 690,305 680,295" fill="none" stroke="url(#tech-yellow)" stroke-width="2"/>
+    
+    <!-- Upload/Data arrows -->
+    <path d="M 640 500 L 640 450 L 620 470 M 640 450 L 660 470" fill="none" stroke="url(#tech-yellow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="640" cy="520" r="5" fill="#3b82f6"/>
+</svg>
