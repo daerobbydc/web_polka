@@ -58,6 +58,7 @@ Route::get('/program-studi/{slug}', [App\Http\Controllers\HomeController::class,
 Route::get('/kontak', [App\Http\Controllers\HomeController::class, 'contact'])->name('contact');
 Route::get('/akademik', [App\Http\Controllers\HomeController::class, 'academic'])->name('academic');
 Route::get('/testimoni-alumni', [App\Http\Controllers\HomeController::class, 'testimonials'])->name('testimonials');
+Route::get('/download-center', [App\Http\Controllers\HomeController::class, 'downloads'])->name('downloads.index');
 Route::get('/profil', [App\Http\Controllers\HomeController::class, 'page'])->defaults('slug', 'profil');
 
 // API Routes
@@ -110,6 +111,9 @@ Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function (
     Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('tickets', ApiTicketController::class);
     });
+
+    // Chatbot route
+    Route::post('chatbot/chat', [\App\Http\Controllers\Api\ChatbotController::class, 'chat']);
 });
 
 // Authentication Routes - with rate limiting for login
@@ -125,6 +129,11 @@ Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logou
 // Admin Routes - with audit logging and input sanitization
 Route::prefix('admin')->middleware(['auth', 'role:admin,editor', 'audit', 'sanitize'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Profile routes
+    Route::get('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile.edit');
+    Route::put('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('admin.profile.update');
+    Route::put('/profile/password', [App\Http\Controllers\Admin\ProfileController::class, 'updatePassword'])->name('admin.profile.password.update');
 
     // News routes
     Route::resource('news', AdminNewsController::class)->names([
@@ -158,6 +167,10 @@ Route::prefix('admin')->middleware(['auth', 'role:admin,editor', 'audit', 'sanit
         'update' => 'admin.programs.update',
         'destroy' => 'admin.programs.destroy',
     ]);
+
+    // Program Gallery routes
+    Route::post('programs/{program}/gallery', [\App\Http\Controllers\Admin\ProgramGalleryController::class, 'store'])->name('admin.programs.gallery.store');
+    Route::delete('programs/gallery/{gallery}', [\App\Http\Controllers\Admin\ProgramGalleryController::class, 'destroy'])->name('admin.programs.gallery.destroy');
 
     // Services routes
     Route::resource('services', AdminServiceController::class)->names([
@@ -275,6 +288,17 @@ Route::prefix('admin')->middleware(['auth', 'role:admin,editor', 'audit', 'sanit
         'edit' => 'admin.alumni-testimonials.edit',
         'update' => 'admin.alumni-testimonials.update',
         'destroy' => 'admin.alumni-testimonials.destroy',
+    ]);
+
+    // Download routes
+    Route::resource('downloads', \App\Http\Controllers\Admin\DownloadController::class)->names([
+        'index' => 'admin.downloads.index',
+        'create' => 'admin.downloads.create',
+        'store' => 'admin.downloads.store',
+        'show' => 'admin.downloads.show',
+        'edit' => 'admin.downloads.edit',
+        'update' => 'admin.downloads.update',
+        'destroy' => 'admin.downloads.destroy',
     ]);
 
     // Tickets routes

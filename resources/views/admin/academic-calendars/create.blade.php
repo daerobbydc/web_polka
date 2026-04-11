@@ -1,299 +1,161 @@
 @extends('admin.layout')
 
 @section('title', 'Tambah Event Kalender Akademik - Politeknik Krakatau')
-
-@section('page-title', 'Tambah Event Kalender Akademik')
+@section('page-title', 'Tambah Event Baru')
 
 @push('styles')
-<style>
-    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    .form-input { transition: all 0.2s ease; }
-    .form-input:focus { transform: scale(1.01); }
-
-    /* Animations */
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-        animation: fadeIn 0.6s ease-out forwards;
-        opacity: 0;
-    }
-
-    /* Form enhancements */
-    .form-group { margin-bottom: 1.5rem; }
-    .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
-</style>
 @endpush
 
 @section('content')
-<div class="max-w-4xl mx-auto">
-    <div class="bg-white rounded-xl shadow-lg card-hover overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-900">Form Event Kalender Akademik Baru</h3>
-                    <p class="text-sm text-gray-600">Isi detail event kalender akademik dengan lengkap</p>
-                </div>
+<div class="max-w-6xl mx-auto pb-20">
+    {{-- Breadcrumb & Back --}}
+    {{-- Sticky Top Header --}}
+    <div class="sticky-header flex items-center justify-between" id="topHeader">
+        <div>
+            <div class="flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">
+                <span class="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-900/40 rounded">Kalender</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-400">Tambah Event</span>
             </div>
+            <h2 class="text-2xl font-black text-slate-800 dark:text-white tracking-tight leadining-tight">Tambah Event Kalender</h2>
         </div>
+        
+        <div class="flex items-center gap-4">
+            <a href="{{ route('admin.academic-calendars.index') }}"
+                class="px-5 py-2.5 text-sm font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                Batalkan
+            </a>
+            
+            <button type="submit" form="calendarForm"
+                class="relative px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl transition-all shadow-xl shadow-indigo-500/20 active:scale-95 group overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                <span class="relative flex items-center gap-2 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    Simpan Event
+                </span>
+            </button>
+        </div>
+    </div>
 
-        <form method="POST" action="{{ route('admin.academic-calendars.store') }}" class="p-8">
-            @csrf
+    <form id="calendarForm" method="POST" action="{{ route('admin.academic-calendars.store') }}" class="space-y-8 animate-fade-in">
+        @csrf
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Left Column -->
-                <div class="space-y-6">
-                    <!-- Title -->
-                    <div class="form-group">
-                        <label for="title" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                            </svg>
-                            Judul Event
-                        </label>
-                        <input type="text" name="title" id="title" value="{{ old('title') }}"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="Masukkan judul event" required>
-                        @error('title')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {{-- Main Info Column --}}
+            <div class="lg:col-span-8 space-y-6">
+                {{-- Basic Details Card --}}
+                <div class="card-premium">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="title" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Kegiatan / Event</label>
+                            <input type="text" name="title" id="title" value="{{ old('title') }}" 
+                                   class="input-premium" 
+                                   placeholder="Contoh: Pengisian KRS Mahasiswa Lama" required>
+                            @error('title') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
 
-                    <!-- Event Type -->
-                    <div class="form-group">
-                        <label for="event_type" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                            </svg>
-                            Tipe Event
-                        </label>
-                        <select name="event_type" id="event_type"
-                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" required>
-                            <option value="">-- Pilih Tipe Event --</option>
-                            <option value="registration" {{ old('event_type') == 'registration' ? 'selected' : '' }}>Pendaftaran</option>
-                            <option value="lecture" {{ old('event_type') == 'lecture' ? 'selected' : '' }}>Perkuliahan</option>
-                            <option value="mid_exam" {{ old('event_type') == 'mid_exam' ? 'selected' : '' }}>Ujian Tengah Semester</option>
-                            <option value="final_exam" {{ old('event_type') == 'final_exam' ? 'selected' : '' }}>Ujian Akhir Semester</option>
-                            <option value="holiday" {{ old('event_type') == 'holiday' ? 'selected' : '' }}>Libur/Holiday</option>
-                            <option value="graduation" {{ old('event_type') == 'graduation' ? 'selected' : '' }}>Wisuda</option>
-                            <option value="other" {{ old('event_type') == 'other' ? 'selected' : '' }}>Lainnya</option>
-                        </select>
-                        @error('event_type')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="start_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2 text-blue-500">Tanggal Mulai</label>
+                                <input type="date" name="start_date" id="start_date" value="{{ old('start_date') }}" 
+                                       class="input-premium" required>
+                                @error('start_date') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label for="end_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2 text-rose-500">Tanggal Selesai</label>
+                                <input type="date" name="end_date" id="end_date" value="{{ old('end_date') }}" 
+                                       class="input-premium" required>
+                                @error('end_date') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
 
-                    <!-- Description -->
-                    <div class="form-group">
-                        <label for="description" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                            </svg>
-                            Deskripsi (Opsional)
-                        </label>
-                        <textarea name="description" id="description" rows="4"
-                                  class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
-                                  placeholder="Deskripsi detail event">{{ old('description') }}</textarea>
-                        @error('description')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="space-y-6">
-                    <!-- Start Date -->
-                    <div class="form-group">
-                        <label for="start_date" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                            Tanggal Mulai
-                        </label>
-                        <input type="date" name="start_date" id="start_date" value="{{ old('start_date') }}"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" required>
-                        @error('start_date')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- End Date -->
-                    <div class="form-group">
-                        <label for="end_date" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                            Tanggal Selesai
-                        </label>
-                        <input type="date" name="end_date" id="end_date" value="{{ old('end_date') }}"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" required>
-                        @error('end_date')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Academic Year -->
-                    <div class="form-group">
-                        <label for="academic_year" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                            </svg>
-                            Tahun Akademik
-                        </label>
-                        <input type="text" name="academic_year" id="academic_year" value="{{ old('academic_year', date('Y') . '/' . (date('Y') + 1)) }}"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="2024/2025" required>
-                        @error('academic_year')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Semester -->
-                    <div class="form-group">
-                        <label for="semester" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
-                            Semester
-                        </label>
-                        <select name="semester" id="semester"
-                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" required>
-                            <option value="">-- Pilih Semester --</option>
-                            <option value="ganjil" {{ old('semester') == 'ganjil' ? 'selected' : '' }}>Ganjil</option>
-                            <option value="genap" {{ old('semester') == 'genap' ? 'selected' : '' }}>Genap</option>
-                        </select>
-                        @error('semester')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Priority -->
-                    <div class="form-group">
-                        <label for="priority" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                            </svg>
-                            Prioritas Urutan
-                        </label>
-                        <input type="number" name="priority" id="priority" value="{{ old('priority', 0) }}" min="0"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="0" required>
-                        <p class="mt-1 text-xs text-gray-500">Angka lebih kecil = prioritas lebih tinggi</p>
-                        @error('priority')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Is Active -->
-                    <div class="form-group">
-                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
-                            <input type="checkbox" name="is_active" id="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}
-                                   class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded transition-colors">
-                            <label for="is_active" class="ml-3 text-sm font-medium text-gray-900 flex items-center">
-                                <svg class="w-5 h-5 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                Event aktif dan ditampilkan
-                            </label>
+                        <div>
+                            <label for="description" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Deskripsi Detail (Opsional)</label>
+                            <textarea name="description" id="description" rows="4" 
+                                      class="input-premium resize-none" 
+                                      placeholder="Berikan informasi tambahan mengenai kegiatan ini...">{{ old('description') }}</textarea>
+                            @error('description') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end">
-                <button type="submit" class="flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    Simpan Event
-                </button>
+            {{-- Sidebar Column --}}
+            <div class="lg:col-span-4 space-y-6">
+                {{-- Classification Card --}}
+                <div class="card-premium">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-6 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        Klasifikasi Event
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="event_type" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tipe Kegiatan</label>
+                            <select name="event_type" id="event_type" class="input-premium py-2 text-sm" required>
+                                <option value="">-- Pilih Tipe --</option>
+                                <option value="registration" {{ old('event_type') == 'registration' ? 'selected' : '' }}>Pendaftaran</option>
+                                <option value="lecture" {{ old('event_type') == 'lecture' ? 'selected' : '' }}>Perkuliahan</option>
+                                <option value="mid_exam" {{ old('event_type') == 'mid_exam' ? 'selected' : '' }}>UTS</option>
+                                <option value="final_exam" {{ old('event_type') == 'final_exam' ? 'selected' : '' }}>UAS</option>
+                                <option value="holiday" {{ old('event_type') == 'holiday' ? 'selected' : '' }}>Libur</option>
+                                <option value="graduation" {{ old('event_type') == 'graduation' ? 'selected' : '' }}>Wisuda</option>
+                                <option value="other" {{ old('event_type') == 'other' ? 'selected' : '' }}>Lainnya</option>
+                            </select>
+                            @error('event_type') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="academic_year" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tahun Akademik</label>
+                            <input type="text" name="academic_year" id="academic_year" value="{{ old('academic_year', date('Y') . '/' . (date('Y') + 1)) }}" 
+                                   class="input-premium py-2 text-sm" 
+                                   placeholder="2024/2025" required>
+                            @error('academic_year') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="semester" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Semester</label>
+                            <select name="semester" id="semester" class="input-premium py-2 text-sm" required>
+                                <option value="ganjil" {{ old('semester') == 'ganjil' ? 'selected' : '' }}>Ganjil</option>
+                                <option value="genap" {{ old('semester') == 'genap' ? 'selected' : '' }}>Genap</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Settings Card --}}
+                <div class="card-premium">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-6 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Pengaturan
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="priority" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Prioritas Tampilan</label>
+                            <input type="number" name="priority" id="priority" value="{{ old('priority', 0) }}" min="0" 
+                                   class="input-premium py-2 text-sm" required>
+                            <p class="text-[10px] text-slate-400 mt-1 italic">*Angka kecil tampil lebih dulu</p>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                            <div>
+                                <span class="block font-semibold text-slate-700 dark:text-slate-200 text-sm">Aktif</span>
+                                <span class="text-xs text-slate-500 italic">Tampilkan di kalender publik</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_active" value="1" class="sr-only peer" {{ old('is_active', true) ? 'checked' : '' }}>
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-emerald-600"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </form>
-    </div>
+        </div>
+
+
+    </form>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-    // Form enhancements
-    document.addEventListener('DOMContentLoaded', () => {
-        // Form validation enhancement
-        const form = document.querySelector('form');
-        form.addEventListener('submit', function(e) {
-            const submitBtn = form.querySelector('button[type="submit"]');
-            const originalText = submitBtn.innerHTML;
-
-            // Add loading state
-            submitBtn.innerHTML = `
-                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Menyimpan...
-            `;
-            submitBtn.disabled = true;
-
-            // Re-enable after 3 seconds (in case of error)
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            }, 3000);
-        });
-
-        // Animate form elements on load
-        const formGroups = document.querySelectorAll('.form-group');
-        formGroups.forEach((group, index) => {
-            group.style.animationDelay = `${index * 0.1}s`;
-            group.classList.add('animate-fade-in');
-        });
-    });
-</script>
-@endpush

@@ -190,8 +190,12 @@
         <div class="hidden lg:flex flex-col items-center justify-center text-white p-8 fade-in-up">
             <div class="relative">
                 <!-- Logo Container with Glow -->
-                <div class="w-32 h-32 bg-white/10 backdrop-blur-lg rounded-3xl flex items-center justify-center mb-8 animate-float border border-white/20 shadow-2xl">
-                    <span class="text-6xl">🎓</span>
+                <div class="w-32 h-32 bg-white/10 backdrop-blur-lg rounded-3xl flex items-center justify-center mb-8 animate-float border border-white/20 shadow-2xl overflow-hidden p-4">
+                    @if(isset($settings['app_logo']) && $settings['app_logo'])
+                        <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo" class="w-full h-full object-contain">
+                    @else
+                        <span class="text-6xl">🎓</span>
+                    @endif
                 </div>
                 <!-- Glow Effect -->
                 <div class="absolute inset-0 w-32 h-32 bg-blue-500/30 rounded-3xl blur-xl -z-10 animate-pulse"></div>
@@ -238,8 +242,12 @@
             <div class="glass-card rounded-3xl shadow-2xl p-8 md:p-10">
                 <!-- Mobile Logo -->
                 <div class="lg:hidden flex flex-col items-center mb-8">
-                    <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
-                        <span class="text-4xl">🎓</span>
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg overflow-hidden p-3">
+                        @if(isset($settings['app_logo']) && $settings['app_logo'])
+                            <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo" class="w-full h-full object-contain">
+                        @else
+                            <span class="text-4xl">🎓</span>
+                        @endif
                     </div>
                     <h2 class="text-2xl font-bold text-gray-900">Politeknik Krakatau</h2>
                     <p class="text-gray-500 text-sm">Sistem Informasi Manajemen</p>

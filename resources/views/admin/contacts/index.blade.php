@@ -1,166 +1,123 @@
 @extends('admin.layout')
 
 @section('title', 'Manajemen Pesan Kontak - Politeknik Krakatau')
-
-@section('page-title', 'Manajemen Pesan Kontak')
-
-@push('styles')
-<style>
-    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    .table-row { transition: all 0.2s ease; }
-    .table-row:hover { background-color: #f8fafc; }
-
-    /* Animations */
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-        animation: fadeIn 0.6s ease-out forwards;
-        opacity: 0;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; }
-    ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
-</style>
-@endpush
+@section('page-title', 'Inquiry & Feedback')
 
 @section('content')
-<div class="max-w-7xl mx-auto">
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-blue-500">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-600">Total Pesan</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $contacts->total() }}</p>
-                </div>
-            </div>
+<div class="space-y-8 animate-fade-in">
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-800 dark:text-white tracking-tight">Kotak Masuk Pesan</h2>
+            <p class="text-slate-500 dark:text-slate-400 mt-1">Kelola aspirasi, keluhan, dan informasi dari pengunjung publik</p>
         </div>
-
-        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-yellow-500">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-600">Belum Dibaca</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $contacts->where('is_read', false)->count() }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-lg p-6 card-hover border-l-4 border-green-500">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                </div>
-                <div>
-                    <p class="text-sm text-gray-600">Sudah Dibaca</p>
-                    <p class="text-2xl font-bold text-gray-900">{{ $contacts->where('is_read', true)->count() }}</p>
-                </div>
+        <div class="flex items-center gap-3">
+            <div class="px-4 py-2 bg-slate-800 text-white dark:bg-white dark:text-slate-900 rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-slate-900/10">
+                Live Feed
             </div>
         </div>
     </div>
 
-    <!-- Main Content Card -->
-    <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
-        <div class="px-8 py-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-gray-900">Daftar Pesan Kontak</h3>
-                        <p class="text-sm text-gray-600">Kelola pesan yang masuk dari pengunjung website</p>
-                    </div>
-                </div>
+    {{-- Stats Grid --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card-premium p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-indigo-50 dark:bg-indigo-900/40 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Pesan Masuk</p>
+                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ $contacts->total() }}</h4>
             </div>
         </div>
+        <div class="card-premium p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-rose-50 dark:bg-rose-900/40 rounded-xl flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-inner">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Belum Dibaca</p>
+                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ $contacts->where('is_read', false)->count() }}</h4>
+            </div>
+        </div>
+        <div class="card-premium p-6 flex items-center gap-5">
+            <div class="w-14 h-14 bg-emerald-50 dark:bg-emerald-900/40 rounded-xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Pesan Selesai</p>
+                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ $contacts->where('is_read', true)->count() }}</h4>
+            </div>
+        </div>
+    </div>
 
+    {{-- Main Table Card --}}
+    <div class="card-premium overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gradient-to-r from-blue-50 to-indigo-50">
-                    <tr>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Pengirim</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Subjek</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Tanggal</th>
-                        <th class="px-6 py-4 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider">Aksi</th>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800">
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Sumber Informasi</th>
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Subjek Inquiry</th>
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Waktu Masuk</th>
+                        <th class="px-6 py-5 text-right text-xs font-bold text-slate-400 uppercase tracking-wider">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse($contacts as $contact)
-                        <tr class="table-row hover:bg-blue-50 transition-colors {{ !$contact->is_read ? 'bg-yellow-50' : '' }}">
+                        <tr class="group hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-all duration-200 {{ !$contact->is_read ? 'bg-indigo-50/10 dark:bg-indigo-900/5' : '' }}">
                             <td class="px-6 py-4">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mr-3">
-                                        <span class="text-sm font-medium text-white">{{ substr($contact->first_name, 0, 1) }}{{ substr($contact->last_name, 0, 1) }}</span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center font-black text-slate-400 border border-slate-200 dark:border-slate-600 uppercase text-xs">
+                                        {{ substr($contact->first_name, 0, 1) }}{{ substr($contact->last_name, 0, 1) }}
                                     </div>
-                                    <div>
-                                        <div class="text-sm font-semibold text-gray-900">{{ $contact->first_name }} {{ $contact->last_name }}</div>
-                                        <div class="text-sm text-gray-500">{{ $contact->email }}</div>
-                                        @if($contact->phone)
-                                            <div class="text-sm text-gray-500">{{ $contact->phone }}</div>
-                                        @endif
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-slate-800 dark:text-white leading-tight capitalize">
+                                            {{ strtolower($contact->first_name) }} {{ strtolower($contact->last_name) }}
+                                            @if(!$contact->is_read)
+                                                <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full inline-block mb-1 ml-0.5 animate-pulse"></span>
+                                            @endif
+                                        </span>
+                                        <span class="text-[10px] text-slate-400 font-medium mt-0.5 tracking-tighter">{{ strtolower($contact->email) }}</span>
                                     </div>
                                 </div>
                             </td>
                             <td class="px-6 py-4">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
-                                    @if($contact->subject === 'admission') bg-blue-100 text-blue-800
-                                    @elseif($contact->subject === 'academic') bg-green-100 text-green-800
-                                    @elseif($contact->subject === 'technical') bg-purple-100 text-purple-800
-                                    @elseif($contact->subject === 'complaint') bg-red-100 text-red-800
-                                    @else bg-gray-100 text-gray-800
+                                <span class="inline-flex items-center px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border
+                                    @if($contact->subject === 'admission') bg-blue-50 text-blue-600 border-blue-100 dark:bg-blue-900/20 dark:border-blue-800
+                                    @elseif($contact->subject === 'academic') bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-900/20 dark:border-emerald-800
+                                    @elseif($contact->subject === 'technical') bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-900/20 dark:border-indigo-800
+                                    @elseif($contact->subject === 'complaint') bg-rose-50 text-rose-600 border-rose-100 dark:bg-rose-900/20 dark:border-rose-800
+                                    @else bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-700 dark:border-slate-600
                                     @endif">
-                                    {{ ucfirst($contact->subject) }}
+                                    {{ $contact->subject }}
                                 </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                @if($contact->is_read)
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400 uppercase tracking-tighter ring-1 ring-slate-200 dark:ring-slate-600">
+                                        Selesai
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 uppercase tracking-tighter ring-1 ring-indigo-200 dark:ring-indigo-800">
+                                        Pesan Baru
+                                    </span>
+                                @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $contact->is_read ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-yellow-100 text-yellow-800 border border-yellow-200' }}">
-                                    <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 8 8">
-                                        <circle cx="4" cy="4" r="3"/>
-                                    </svg>
-                                    {{ $contact->is_read ? 'Sudah Dibaca' : 'Belum Dibaca' }}
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-tight block">
+                                    {{ $contact->created_at->diffForHumans() }}
                                 </span>
+                                <span class="text-[9px] text-slate-400 uppercase font-black tracking-widest">{{ $contact->created_at->format('d M, H:i') }}</span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ $contact->created_at->format('d/m/Y H:i') }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex space-x-2">
-                                    <a href="{{ route('admin.contacts.show', $contact) }}" class="inline-flex items-center px-3 py-1.5 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all shadow-sm">
-                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                        </svg>
-                                        Lihat
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <a href="{{ route('admin.contacts.show', $contact) }}" class="p-2 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-xl transition-colors" title="Baca Pesan">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
-                                    <form method="POST" action="{{ route('admin.contacts.destroy', $contact) }}" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan dari {{ $contact->first_name }} {{ $contact->last_name }}?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center px-3 py-1.5 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-lg hover:from-red-600 hover:to-red-700 transition-all shadow-sm">
-                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                            </svg>
-                                            Hapus
+                                    <form action="{{ route('admin.contacts.destroy', $contact) }}" method="POST" class="inline-block" onsubmit="return confirm('Hapus pesan ini secara permanen?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-xl transition-colors" title="Hapus">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                         </button>
                                     </form>
                                 </div>
@@ -168,15 +125,13 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-12 text-center">
+                            <td colspan="5" class="px-6 py-20 text-center">
                                 <div class="flex flex-col items-center">
-                                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                        </svg>
+                                    <div class="w-20 h-20 bg-slate-50 dark:bg-slate-900 rounded-full flex items-center justify-center mb-4 ring-8 ring-slate-100 dark:ring-slate-800">
+                                        <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                     </div>
-                                    <h3 class="text-lg font-medium text-gray-900 mb-2">Belum ada pesan kontak</h3>
-                                    <p class="text-gray-500 mb-4">Pesan kontak dari pengguna akan muncul di sini</p>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">Kotak Masuk Kosong</h3>
+                                    <p class="text-slate-500 max-w-xs mx-auto mt-2 italic font-medium">Belum ada pesan baru dari pengunjung website saat ini.</p>
                                 </div>
                             </td>
                         </tr>
@@ -185,25 +140,12 @@
             </table>
         </div>
 
-        <!-- Pagination -->
+        {{-- Pagination --}}
         @if($contacts->hasPages())
-            <div class="px-6 py-4 border-t border-gray-200">
+            <div class="px-8 py-6 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800">
                 {{ $contacts->links() }}
             </div>
         @endif
     </div>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-    // Add loading animation for table rows
-    document.addEventListener('DOMContentLoaded', () => {
-        const rows = document.querySelectorAll('.table-row');
-        rows.forEach((row, index) => {
-            row.style.animationDelay = `${index * 0.05}s`;
-            row.classList.add('animate-fade-in');
-        });
-    });
-</script>
-@endpush

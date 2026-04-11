@@ -1,0 +1,47 @@
+{
+    "profil_kampus": {
+        "nama": "Politeknik Krakatau",
+        "singkatan": "Polka",
+        "status": "Perguruan Tinggi Swasta di bawah Yayasan Krakatau Steel Cilegon",
+        "akreditasi": "BAN-PT dan LAM-TEKNIK",
+        "visi": "Menjadi Politeknik Terbaik di Banten 2030",
+        "lokasi": "Komplek Bonakarta Blok C No.1, Jl. S.A. Tirtayasa No.49, Cilegon (Samping RS Hermina)"
+    },
+    "penerimaan_mahasiswa_baru": {
+        "jadwal_gelombang": {
+            "G1": "Oktober - April",
+            "G2": "Mei - Agustus",
+            "G3": "Agustus - September"
+        },
+        "biaya_pendaftaran": "Rp 300.000",
+        "syarat_dokumen": ["Ijazah/SKL", "KTP", "Kartu Keluarga", "Foto 3x4", "Akte Kelahiran"]
+    },
+    "faq_lengkap": [
+        { "q": "Apa itu Politeknik Krakatau?", "a": "Perguruan tinggi vokasi di Cilegon yang menyelenggarakan pendidikan berbasis industri." },
+        { "q": "Apakah lulusan bisa lanjut studi S2?", "a": "Bisa. Lulusan D4/S1 Terapan setara dengan S1 akademik." },
+        { "q": "Bagaimana cara daftar online?", "a": "Melalui website www.pmb.polka.ac.id." },
+        { "q": "Bagaimana cara daftar offline?", "a": "Datang langsung ke Kampus Bonakarta Blok C No.1 Kota Cilegon." },
+        { "q": "Program studi apa saja yang tersedia?", "a": "D3 Teknik Mesin, D3 Teknik Listrik, S1 Terapan Teknologi Rekayasa Elektrikal Mekanik, S1 Terapan Teknologi Rekayasa Perangkat Lunak, S1 Terapan Bisnis Digital, S1 Terapan Relasi Industri." },
+        { "q": "Berapa lama masa studi?", "a": "D3 selama 3 tahun (6 semester), D4 selama 4 tahun (8 semester)." },
+        { "q": "Apa keunggulan kuliah di sini?", "a": "Kurikulum berbasis industri dengan porsi praktik tinggi dan kerja sama resmi dengan Krakatau Steel Group." },
+        { "q": "Apa saja jalur beasiswa?", "a": "KIP-Kuliah, Beasiswa Cilegon Juare, Beasiswa Baznas, Jalur Prestasi, dan Beasiswa Yayasan." },
+        { "q": "Apakah ada ujian seleksi?", "a": "Ada untuk jalur beasiswa (TPA dan Wawancara). Untuk jalur reguler cukup seleksi administrasi." },
+        { "q": "Berapa biaya kuliah per semester?", "a": "Kisaran Rp 5.000.000 - Rp 6.000.000 (tersedia skema cicilan)." },
+        { "q": "Bagaimana sistem perkuliahan?", "a": "Sistem 60% praktik dan 40% teori dengan dosen dari kalangan akademisi dan industri." },
+        { "q": "Apakah mahasiswa bisa kuliah sambil kerja?", "a": "Bisa, tersedia kelas malam untuk karyawan." },
+        { "q": "Apa saja fasilitas yang tersedia?", "a": "Laboratorium Komputer, Lab PLC, Bengkel Teknik, Studio Multimedia, Perpustakaan, Wi-Fi gratis, dan Mushola." },
+        { "q": "Dimana mahasiswa akan magang?", "a": "Wajib mengikuti PKL/Magang di semester akhir di industri mitra." },
+        { "q": "Bagaimana prospek kerja lulusan?", "a": "Banyak terserap di industri seperti Krakatau Steel, Chandra Asri, PLN, Telkom, dsb." },
+        { "q": "Apakah ada bursa kerja kampus?", "a": "Ya, tersedia layanan Career Center dan Open Recruitment setiap tahun." },
+        { "q": "Apakah ada kegiatan organisasi mahasiswa?", "a": "Ada BEM, HIMA, dan berbagai UKM seperti seni, olahraga, dan kewirausahaan." },
+        { "q": "Siapa yang bisa dihubungi jika ada kendala daftar online?", "a": "Hubungi tim PMB via WhatsApp 0819 5280 8081." },
+        { "q": "Kontak resmi lainnya?", "a": "WA PMB: 0819 5280 8081, Email: politeknikrakatau@gmail.com, Web: www.pmb.polka.ac.id" }
+    ],
+    "mitra_industri": [
+        "Krakatau Steel Group",
+        "Chandra Asri",
+        "PLN",
+        "Telkom",
+        "Industri Nasional & Multinasional lainnya"
+    ]
+}

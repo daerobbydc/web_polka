@@ -16,12 +16,30 @@ class SettingController extends Controller
      */
     public function index(Request $request)
     {
-        $group = $request->get('group', 'general');
-        $groups = Setting::select('group')->distinct()->pluck('group');
+        $currentGroup = $request->get('group', 'general');
         
-        $settings = Setting::byGroup($group);
+        // Pemetaan label untuk grup agar tampilan lebih bersahabat
+        $groupLabels = [
+            'general' => 'Umum',
+            'contact' => 'Kontak',
+            'social' => 'Media Sosial',
+            'footer' => 'Footer',
+            'seo' => 'SEO & Meta',
+            'appearance' => 'Tampilan'
+        ];
 
-        return view('admin.settings.index', compact('settings', 'group', 'groups'));
+        // Ambil semua grup yang ada di database
+        $dbGroups = Setting::select('group')->distinct()->pluck('group')->toArray();
+        
+        // Gabungkan dengan label (jika tidak ada label, gunakan nama grup dikapitalisasi)
+        $groups = [];
+        foreach ($dbGroups as $g) {
+            $groups[$g] = $groupLabels[$g] ?? ucfirst($g);
+        }
+
+        $settings = Setting::byGroup($currentGroup);
+
+        return view('admin.settings.index', compact('settings', 'currentGroup', 'groups'));
     }
 
     /**

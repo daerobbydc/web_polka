@@ -37,6 +37,7 @@ class PartnerController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cropped_image' => 'nullable|string',
             'website' => 'nullable|url',
             'description' => 'nullable|string|max:500',
             'is_active' => 'boolean',
@@ -45,7 +46,9 @@ class PartnerController extends Controller
 
         $data = $request->all();
 
-        if ($request->hasFile('logo')) {
+        if ($request->filled('cropped_image')) {
+            $data['logo'] = $this->handleCroppedImage($request->input('cropped_image'), 'partners');
+        } elseif ($request->hasFile('logo')) {
             $data['logo'] = $this->resizeAndOptimizeImage($request->file('logo'), 'partners');
         }
 
@@ -79,6 +82,7 @@ class PartnerController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cropped_image' => 'nullable|string',
             'website' => 'nullable|url',
             'description' => 'nullable|string|max:500',
             'is_active' => 'boolean',
@@ -88,12 +92,17 @@ class PartnerController extends Controller
         $partner = Partner::findOrFail($id);
         $data = $request->all();
 
-        if ($request->hasFile('logo')) {
+        if ($request->filled('cropped_image') || $request->hasFile('logo')) {
             // Hapus logo lama jika ada
             if ($partner->logo && file_exists(public_path('storage/' . $partner->logo))) {
                 unlink(public_path('storage/' . $partner->logo));
             }
-            $data['logo'] = $this->resizeAndOptimizeImage($request->file('logo'), 'partners');
+
+            if ($request->filled('cropped_image')) {
+                $data['logo'] = $this->handleCroppedImage($request->input('cropped_image'), 'partners');
+            } else {
+                $data['logo'] = $this->resizeAndOptimizeImage($request->file('logo'), 'partners');
+            }
         }
 
         $partner->update($data);
@@ -179,6 +188,27 @@ class PartnerController extends Controller
         imagedestroy($image);
         imagedestroy($resizedImage);
         
+        return $directory . '/' . $filename;
+    }
+        /**
+     * Handle base64 cropped image
+     */
+    private function handleCroppedImage(string $base64, string $directory): string
+    {
+        $image_parts = explode(";base64,", $base64);
+        $image_type_aux = explode("image/", $image_parts[0]);
+        $image_type = $image_type_aux[1];
+        $image_base64 = base64_decode($image_parts[1]);
+
+        $filename = \Illuminate\Support\Str::random(40) . '.' . $image_type;
+        $path = public_path('storage/' . $directory);
+
+        if (!file_exists($path)) {
+            mkdir($path, 0755, true);
+        }
+
+        file_put_contents($path . '/' . $filename, $image_base64);
+
         return $directory . '/' . $filename;
     }
 }

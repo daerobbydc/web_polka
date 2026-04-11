@@ -4,9 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel - Politeknik Krakatau')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     
-    {{-- Vite CSS --}}
-    @vite(['resources/css/app.css'])
+    {{-- Vite Assets --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
+
+
+    {{-- Preconnect for performance --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {{-- Google Fonts --}}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
         .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -54,13 +64,67 @@
 
         @media (min-width: 1024px) {
             .main-content {
-                margin-left: 16rem; /* w-64 = 16rem */
+                margin-left: 18rem; /* w-72 = 18rem */
             }
+        }
+
+        /* PREMIUM FORM STYLES (Global) */
+        .sticky-header {
+            position: sticky;
+            top: -1.5rem; /* Adjusting for parent padding */
+            z-index: 40;
+            background: transparent;
+            margin: -1.5rem -1.5rem 2rem -1.5rem;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .sticky-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1.25rem 1.5rem;
+                gap: 0;
+            }
+        }
+
+        .dark .sticky-header {
+            background: transparent;
+            border-bottom: none;
+        }
+
+        .sticky-header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem 1.5rem;
+        }
+
+        .dark .sticky-header.scrolled {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .input-premium {
+            @apply w-full px-4 py-3 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all duration-200 outline-none;
+        }
+
+        .card-premium {
+            @apply bg-white dark:bg-slate-800 rounded-xl p-5 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-700 relative;
         }
     </style>
     @stack('styles')
 </head>
-<body class="bg-gray-100 dark:bg-gray-900">
+    <body class="bg-gray-100 dark:bg-gray-900" style="font-family: 'Inter', system-ui, -apple-system, sans-serif;">
     <div class="flex min-h-screen">
         <!-- Sidebar -->
         @include('admin.sidebar')
@@ -72,16 +136,34 @@
                 <div class="flex justify-between items-center">
                     <div class="flex items-center space-x-4">
                         <!-- Mobile Menu Button -->
-                        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <button id="mobile-menu-btn" class="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 shadow-sm active:scale-90 transition-all mr-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
+                        
+                        <!-- Mobile Logo -->
+                        <div class="lg:hidden flex-shrink-0 mr-3">
+                            <div class="w-9 h-9 bg-slate-50 dark:bg-slate-900 rounded-xl flex items-center justify-center p-1.5 border border-slate-100 dark:border-slate-800 shadow-sm">
+                                @php $logo = \App\Models\Setting::get('app_logo'); @endphp
+                                @if($logo)
+                                    <img src="{{ asset('storage/' . $logo) }}" alt="Logo" class="w-full h-full object-contain">
+                                @else
+                                    <span class="text-sm">🎓</span>
+                                @endif
+                            </div>
+                        </div>
+                        
                         <h1 class="text-xl sm:text-2xl font-bold text-gray-800 truncate">@yield('page-title', 'Dashboard')</h1>
                     </div>
                     <div class="flex items-center space-x-2 sm:space-x-4">
                         <div class="flex items-center space-x-2">
-                            <span class="text-sm text-gray-600 hidden sm:inline">Welcome, {{ auth()->user()->name }}</span>
+                            <a href="{{ route('admin.profile.edit') }}" class="text-sm font-bold text-gray-800 hover:text-blue-600 transition-colors flex items-center group">
+                                <span class="hidden sm:inline mr-2">Halo, {{ auth()->user()->name }}</span>
+                                <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-all shadow-inner">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                </div>
+                            </a>
                             <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
                                 <svg id="sun-icon" class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -165,6 +247,18 @@
             return confirm(`Apakah Anda yakin ingin menghapus "${name}"?`);
         }
 
+        // Global Sticky Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const topHeader = document.querySelector('.sticky-header');
+            if (topHeader) {
+                if (window.scrollY > 20) {
+                    topHeader.classList.add('scrolled');
+                } else {
+                    topHeader.classList.remove('scrolled');
+                }
+            }
+        });
+
         // Add confirmation to delete buttons
         document.querySelectorAll('form[onsubmit]').forEach(form => {
             form.addEventListener('submit', function(e) {
@@ -176,5 +270,7 @@
         });
     </script>
     @stack('scripts')
+    @livewireScripts
 </body>
+
 </html>

@@ -15,6 +15,11 @@ class SecurityHeadersMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        // Bypass strict security headers in local development for better DX (Vite HMR, Livewire, etc.)
+        if (app()->environment('local')) {
+            return $next($request);
+        }
+
         $response = $next($request);
 
         // Prevent clickjacking attacks
@@ -39,11 +44,26 @@ class SecurityHeadersMiddleware
 
         // Content Security Policy
         $csp = "default-src 'self'; ";
-        $csp .= "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net; ";
-        $csp .= "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; ";
+        
+        $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net";
+        $styleSrc = "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net";
+        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net";
+        
+        $imgSrc = "'self' data: https: blob:";
+        
+        // Allow Vite dev server in local environment
+        if (app()->environment('local')) {
+            $scriptSrc .= " http://localhost:5173 http://127.0.0.1:5173 http://[::1]:5173";
+            $styleSrc .= " http://localhost:5173 http://127.0.0.1:5173 http://[::1]:5173";
+            $connectSrc .= " ws://localhost:5173 ws://127.0.0.1:5173 ws://[::1]:5173 http://localhost:5173 http://127.0.0.1:5173 http://[::1]:5173";
+            $imgSrc .= " http://localhost:5173 http://127.0.0.1:5173 http://[::1]:5173";
+        }
+        
+        $csp .= "script-src $scriptSrc; ";
+        $csp .= "style-src $styleSrc; ";
         $csp .= "font-src 'self' https://fonts.gstatic.com; ";
-        $csp .= "img-src 'self' data: https: blob:; ";
-        $csp .= "connect-src 'self' https://www.google-analytics.com https://cdn.jsdelivr.net; ";
+        $csp .= "img-src $imgSrc; ";
+        $csp .= "connect-src $connectSrc; ";
         $csp .= "frame-ancestors 'self'; ";
         $csp .= "form-action 'self';";
         

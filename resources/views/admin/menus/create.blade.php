@@ -4,164 +4,144 @@
 @section('page-title', 'Tambah Menu Baru')
 
 @section('content')
-<div class="max-w-4xl mx-auto">
-    <div class="bg-white rounded-xl shadow-lg card-hover overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+<div class="max-w-6xl mx-auto pb-20" x-data="{ 
+    selectedPageUrl: '',
+    updateUrl(event) {
+        const select = event.target;
+        const option = select.options[select.selectedIndex];
+        if (option.value && option.dataset.url) {
+            this.selectedPageUrl = option.dataset.url;
+            $refs.urlInput.value = option.dataset.url;
+        }
+    }
+}">
+    {{-- Sticky Top Header --}}
+    <div class="sticky-header flex items-center justify-between" id="topHeader">
+        <div>
+            <div class="flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">
+                <span class="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-900/40 rounded">Navigasi</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-400">Baru</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Tambah Menu Utama</h2>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <a href="{{ route('admin.menus.index') }}"
+                class="px-5 py-2.5 text-sm font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                Batalkan
+            </a>
+            
+            <button type="submit" form="menuForm"
+                class="relative px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl transition-all shadow-xl shadow-indigo-500/20 active:scale-95 group overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                <span class="relative flex items-center gap-2 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
                     </svg>
+                    Simpan Menu
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <form id="menuForm" method="POST" action="{{ route('admin.menus.store') }}" class="space-y-8 animate-fade-in">
+        @csrf
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {{-- Main Column --}}
+            <div class="lg:col-span-8 space-y-6">
+                {{-- Identity Card --}}
+                <div class="card-premium">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-6 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Identitas Menu
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Menu</label>
+                            <input type="text" name="name" id="name" value="{{ old('name') }}" 
+                                   class="input-premium" 
+                                   placeholder="Contoh: Tentang Kami / Profil" required>
+                            @error('name') <p class="text-rose-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <div>
+                                <label for="page_id" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Relasi Halaman (Opsional)</label>
+                                <select name="page_id" id="page_id" @change="updateUrl" class="input-premium">
+                                    <option value="">-- Pilih Halaman --</option>
+                                    @foreach(\App\Models\Page::published()->orderBy('title')->get() as $page)
+                                        <option value="{{ $page->id }}" data-url="/{{ $page->slug }}" {{ old('page_id') == $page->id ? 'selected' : '' }}>
+                                            {{ $page->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <p class="text-[10px] text-slate-400 mt-2 italic">*Pilih ini untuk otomatis mengisi URL</p>
+                            </div>
+
+                            <div>
+                                <label for="url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">URL / Link Tujuan</label>
+                                <input type="text" name="url" id="url" x-ref="urlInput" value="{{ old('url') }}" 
+                                       class="input-premium" 
+                                       placeholder="Contoh: /profile atau https://..." required>
+                                @error('url') <p class="text-rose-500 text-xs mt-2">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-900">Form Menu Baru</h3>
-                    <p class="text-sm text-gray-600">Isi detail menu dengan lengkap</p>
+            </div>
+
+            {{-- Sidebar Column --}}
+            <div class="lg:col-span-4 space-y-6">
+                {{-- Hierarchy Card --}}
+                <div class="card-premium">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-6 flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        Struktur & Urutan
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label for="parent_id" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Menu Induk</label>
+                            <select name="parent_id" id="parent_id" class="input-premium py-2 text-sm">
+                                <option value="">-- Menu Utama --</option>
+                                @foreach($menus as $menu)
+                                    <option value="{{ $menu->id }}" {{ old('parent_id') == $menu->id ? 'selected' : '' }}>
+                                        {{ $menu->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <p class="text-[10px] text-slate-400 mt-2 italic">*Jadikan sub-menu dari menu di atas</p>
+                        </div>
+
+                        <div>
+                            <label for="order" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Urutan Tampilan</label>
+                            <input type="number" name="order" id="order" value="{{ old('order', 0) }}" min="0" 
+                                   class="input-premium py-2 text-sm" required>
+                            <p class="text-[10px] text-slate-400 mt-2 italic">*0 paling pertama</p>
+                            @error('order') <p class="text-rose-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Help Card --}}
+                <div class="p-6 bg-slate-900 rounded-xl text-white shadow-xl shadow-slate-200 dark:shadow-none">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <span class="font-bold tracking-tight">Tips Navigasi</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed italic">
+                        "Gunakan **Nama Menu** yang singkat dan padat untuk pengalaman pengguna yang lebih baik di perangkat mobile."
+                    </p>
                 </div>
             </div>
         </div>
 
-        <form method="POST" action="{{ route('admin.menus.store') }}" class="p-8">
-            @csrf
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Left Column -->
-                <div class="space-y-6">
-                    <!-- Name -->
-                    <div class="form-group">
-                        <label for="name" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                            </svg>
-                            Nama Menu
-                        </label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="Masukkan nama menu" required>
-                        @error('name')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Page Selection -->
-                    <div class="form-group">
-                        <label for="page_id" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                            Pilih Halaman (Opsional)
-                        </label>
-                        <select name="page_id" id="page_id"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
-                            <option value="">-- Pilih Halaman --</option>
-                            @foreach(\App\Models\Page::published()->orderBy('title')->get() as $page)
-                                <option value="{{ $page->id }}" data-url="/{{ $page->slug }}" {{ old('page_id') == $page->id ? 'selected' : '' }}>
-                                    {{ $page->title }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <p class="mt-1 text-xs text-gray-500">Pilih halaman untuk otomatis mengisi URL</p>
-                        @error('page_id')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- URL -->
-                    <div class="form-group">
-                        <label for="url" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
-                            </svg>
-                            URL
-                        </label>
-                        <input type="text" name="url" id="url" value="{{ old('url') }}"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="Contoh: /berita atau https://example.com" required>
-                        <p class="mt-1 text-xs text-gray-500">URL akan otomatis terisi jika memilih halaman</p>
-                        @error('url')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="space-y-6">
-                    <!-- Parent Menu -->
-                    <div class="form-group">
-                        <label for="parent_id" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                            </svg>
-                            Menu Induk (Opsional)
-                        </label>
-                        <select name="parent_id" id="parent_id"
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
-                            <option value="">-- Pilih Menu Induk --</option>
-                            @foreach($menus as $menu)
-                                <option value="{{ $menu->id }}" {{ old('parent_id') == $menu->id ? 'selected' : '' }}>
-                                    {{ $menu->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <p class="mt-1 text-xs text-gray-500">Biarkan kosong jika ini menu utama</p>
-                        @error('parent_id')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Order -->
-                    <div class="form-group">
-                        <label for="order" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                            </svg>
-                            Urutan
-                        </label>
-                        <input type="number" name="order" id="order" value="{{ old('order', 0) }}" min="0"
-                               class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="0">
-                        <p class="mt-1 text-xs text-gray-500">Urutan tampilan menu (0 = pertama)</p>
-                        @error('order')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end space-x-4">
-                <a href="{{ route('admin.menus.index') }}" class="flex items-center px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                    Batal
-                </a>
-                <button type="submit" class="flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    Simpan Menu
-                </button>
-            </div>
-        </form>
-    </div>
+    </form>
 </div>
-
-<script>
-    // Auto-fill URL when page is selected
-    document.addEventListener('DOMContentLoaded', function() {
-        const pageSelect = document.getElementById('page_id');
-        const urlInput = document.getElementById('url');
-
-        if (pageSelect && urlInput) {
-            pageSelect.addEventListener('change', function() {
-                const selectedOption = this.options[this.selectedIndex];
-                if (selectedOption.value && selectedOption.dataset.url) {
-                    urlInput.value = selectedOption.dataset.url;
-                } else if (!selectedOption.value) {
-                    urlInput.value = '';
-                }
-            });
-        }
-    });
-</script>
 @endsection

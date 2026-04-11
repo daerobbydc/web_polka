@@ -24,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         // Global middleware - apply to all routes
+        $middleware->web(append: [
+            \App\Http\Middleware\TrackVisitors::class,
+        ]);
+
         $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

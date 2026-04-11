@@ -32,4 +32,20 @@ class Program extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /**
+     * Get the lecturers for the program.
+     */
+    public function lecturers()
+    {
+        return $this->hasMany(Lecturer::class);
+    }
+
+    /**
+     * Get the galleries for the program.
+     */
+    public function galleries()
+    {
+        return $this->hasMany(ProgramGallery::class)->orderBy('sort_order');
+    }
 }

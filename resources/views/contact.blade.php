@@ -4,17 +4,26 @@
 
 @section('content')
 {{-- Header Section --}}
-<section class="relative py-16 md:py-20 bg-gradient-hero overflow-hidden">
-    <div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+<section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+    
+    {{-- Decorative Blobs --}}
+    <div class="absolute -top-24 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
+    <div class="absolute top-1/2 -right-20 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px]"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center reveal">
-            <span class="badge glass text-white mb-4">📞 Hubungi Kami</span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">Kontak Kami</h1>
-            <p class="text-blue-100 text-lg max-w-2xl mx-auto">
-                Kami siap membantu Anda. Hubungi kami melalui berbagai kanal yang tersedia
+        {{-- Breadcrumbs --}}
+        <div class="reveal">
+            <x-breadcrumbs :links="[
+                ['title' => 'Kontak Kami', 'url' => '#']
+            ]" />
+        </div>
+
+        <div class="text-center mt-12 reveal">
+            <span class="inline-flex items-center px-4 py-1.5 bg-white/10 backdrop-blur-md text-blue-100 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 mb-6">📞 Hubungi Kami</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight">Kontak Kami</h1>
+            <p class="text-blue-100/80 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                Kami siap membantu Anda. Hubungi kami melalui berbagai kanal yang tersedia di bawah ini.
             </p>
         </div>
     </div>
@@ -75,50 +84,10 @@
                         @endif
                     </div>
                 </div>
-            </div>
-
-            {{-- Contact Form --}}
+            </div>            {{-- Contact Form --}}
             <div class="reveal" style="transition-delay: 100ms;">
                 <h2 class="text-2xl font-bold text-slate-800 mb-6">Kirim Pesan</h2>
-
-                <form id="contactForm" action="{{ url('/api/contacts') }}" method="POST" class="card-modern p-6 md:p-8" data-validate data-ajax data-success-message="Pesan berhasil dikirim!">
-                    @csrf
-                    <div class="grid md:grid-cols-2 gap-4 mb-4">
-                        <div class="form-group">
-                            <label for="firstName" class="form-label">Nama Depan</label>
-                            <input type="text" name="firstName" id="firstName" required class="form-input" placeholder="John">
-                        </div>
-                        <div class="form-group">
-                            <label for="lastName" class="form-label">Nama Belakang</label>
-                            <input type="text" name="lastName" id="lastName" required class="form-input" placeholder="Doe">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" name="email" id="email" required class="form-input" placeholder="john@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="phone" class="form-label">Nomor Telepon</label>
-                        <input type="tel" name="phone" id="phone" class="form-input" placeholder="08123456789">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject" class="form-label">Subjek</label>
-                        <input type="text" name="subject" id="subject" required class="form-input" placeholder="Pertanyaan tentang...">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message" class="form-label">Pesan</label>
-                        <textarea name="message" id="message" rows="4" required class="form-textarea" placeholder="Tulis pesan Anda di sini..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-full">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                        Kirim Pesan
-                    </button>
-                </form>
+                <livewire:contact-form />
             </div>
         </div>
     </div>

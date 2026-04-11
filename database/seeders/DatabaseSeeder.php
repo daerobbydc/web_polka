@@ -25,7 +25,6 @@ class DatabaseSeeder extends Seeder
             FacilitySeeder::class,
             ContactInfoSeeder::class,
             AcademicCalendarSeeder::class,
-            CourseScheduleSeeder::class,
             ScholarshipSeeder::class,
             AlumniTestimonialSeeder::class,
             NewsSeeder::class,

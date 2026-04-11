@@ -3,152 +3,209 @@
 @section('title', 'Tambah Program Studi - Politeknik Krakatau')
 @section('page-title', 'Tambah Program Studi Baru')
 
+
+
 @section('content')
-    <div class="max-w-4xl mx-auto">
-        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
-            <div class="px-6 py-5 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-gray-100">
-                <h3 class="text-xl font-semibold text-gray-900">Form Tambah Program Studi</h3>
+<div class="max-w-6xl mx-auto pb-20">
+    {{-- Header Section --}}
+    {{-- Sticky Top Header --}}
+    <div class="sticky-header flex items-center justify-between" id="topHeader">
+        <div>
+            <div class="flex items-center gap-2 text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">
+                <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 rounded">Akademik</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-400">Tambah Program Studi</span>
             </div>
-
-            <form method="POST" action="{{ route('admin.programs.store') }}" class="p-6 space-y-6">
-                @csrf
-
-                <!-- Name -->
-                <div>
-                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nama Program Studi</label>
-                    <input type="text" name="name" id="name" value="{{ old('name') }}" required
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                           placeholder="Masukkan nama program studi">
-                    @error('name')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Slug -->
-                <div>
-                    <label for="slug" class="block text-sm font-medium text-gray-700 mb-2">Slug</label>
-                    <input type="text" name="slug" id="slug" value="{{ old('slug') }}" required
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                           placeholder="nama-program-studi">
-                    @error('slug')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                    <p class="mt-1 text-sm text-gray-500">Slug akan digunakan untuk URL. Gunakan huruf kecil, angka, dan tanda hubung (-)</p>
-                </div>
-
-                <!-- Degree -->
-                <div>
-                    <label for="degree" class="block text-sm font-medium text-gray-700 mb-2">Gelar</label>
-                    <select name="degree" id="degree" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors">
-                        <option value="">Pilih gelar</option>
-                        <option value="D3" {{ old('degree') == 'D3' ? 'selected' : '' }}>D3 (Diploma 3)</option>
-                        <option value="D4" {{ old('degree') == 'D4' ? 'selected' : '' }}>D4 (Diploma 4)</option>
-                        <option value="S1" {{ old('degree') == 'S1' ? 'selected' : '' }}>S1 (Sarjana)</option>
-                        <option value="S2" {{ old('degree') == 'S2' ? 'selected' : '' }}>S2 (Magister)</option>
-                        <option value="S3" {{ old('degree') == 'S3' ? 'selected' : '' }}>S3 (Doktor)</option>
-                    </select>
-                    @error('degree')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Duration Years -->
-                <div>
-                    <label for="duration_years" class="block text-sm font-medium text-gray-700 mb-2">Durasi (Tahun)</label>
-                    <input type="number" name="duration_years" id="duration_years" value="{{ old('duration_years', 4) }}" min="1" max="8" required
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                           placeholder="4">
-                    @error('duration_years')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Description -->
-                <div>
-                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Deskripsi</label>
-                    <textarea name="description" id="description" rows="4" required
-                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                              placeholder="Deskripsi lengkap program studi">{{ old('description') }}</textarea>
-                    @error('description')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Curriculum -->
-                <div>
-                    <label for="curriculum" class="block text-sm font-medium text-gray-700 mb-2">Kurikulum (Opsional)</label>
-                    <textarea name="curriculum" id="curriculum" rows="3"
-                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                              placeholder="Mata kuliah utama, pisahkan dengan koma">{{ old('curriculum') }}</textarea>
-                    @error('curriculum')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                    <p class="mt-1 text-sm text-gray-500">Pisahkan mata kuliah dengan koma (,)</p>
-                </div>
-
-                <!-- Career Prospects -->
-                <div>
-                    <label for="career_prospects" class="block text-sm font-medium text-gray-700 mb-2">Prospek Karir (Opsional)</label>
-                    <textarea name="career_prospects" id="career_prospects" rows="3"
-                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                              placeholder="Prospek karir, pisahkan dengan koma">{{ old('career_prospects') }}</textarea>
-                    @error('career_prospects')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                    <p class="mt-1 text-sm text-gray-500">Pisahkan prospek karir dengan koma (,)</p>
-                </div>
-
-                <!-- Image -->
-                <div>
-                    <label for="image" class="block text-sm font-medium text-gray-700 mb-2">Gambar (Opsional)</label>
-                    <input type="file" name="image" id="image" accept="image/*"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                    @error('image')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                    <p class="mt-1 text-sm text-gray-500">Upload gambar program studi (JPEG, PNG, JPG, GIF - Max 2MB)</p>
-                </div>
-
-                <!-- Is Active -->
-                <div>
-                    <label class="flex items-center">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}
-                               class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                        <span class="ml-2 text-sm text-gray-700">Aktifkan program studi ini</span>
-                    </label>
-                    @error('is_active')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Submit Buttons -->
-                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
-                    <a href="{{ route('admin.programs.index') }}"
-                       class="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                        Batal
-                    </a>
-                    <button type="submit"
-                            class="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                        Simpan Program Studi
-                    </button>
-                </div>
-            </form>
+            <h2 class="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Tambah Program Studi Baru</h2>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <a href="{{ route('admin.programs.index') }}"
+                class="px-5 py-2.5 text-sm font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                Batalkan
+            </a>
+            
+            <button type="submit" form="programForm"
+                class="relative px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl transition-all shadow-xl shadow-blue-500/20 active:scale-95 group overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                <span class="relative flex items-center gap-2 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    Simpan Program
+                </span>
+            </button>
         </div>
     </div>
+
+    <form id="programForm" method="POST" action="{{ route('admin.programs.store') }}" enctype="multipart/form-data" class="space-y-8">
+        @csrf
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {{-- Main Info Column --}}
+            <div class="lg:col-span-8 space-y-6">
+                {{-- Base Information Card --}}
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="md:col-span-2">
+                            <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Program Studi</label>
+                            <input type="text" name="name" id="name" value="{{ old('name') }}" 
+                                   class="input-premium text-lg font-bold" 
+                                   placeholder="Contoh: Teknik Informatika" required>
+                            @error('name') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="slug" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Slug URL</label>
+                            <input type="text" name="slug" id="slug" value="{{ old('slug') }}" 
+                                   class="input-premium text-sm bg-slate-50 dark:bg-slate-900" 
+                                   placeholder="teknik-informatika" required>
+                            @error('slug') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="degree" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Gelar / Jenjang</label>
+                            <select name="degree" id="degree" class="input-premium" required>
+                                <option value="">Pilih Jenjang</option>
+                                <option value="D3" {{ old('degree') == 'D3' ? 'selected' : '' }}>D3 (Diploma 3)</option>
+                                <option value="D4" {{ old('degree') == 'D4' ? 'selected' : '' }}>D4 (Diploma 4)</option>
+                                <option value="S1" {{ old('degree') == 'S1' ? 'selected' : '' }}>S1 (Sarjana)</option>
+                            </select>
+                            @error('degree') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Deskripsi Program Studi</label>
+                        <textarea name="description" id="description" rows="5" 
+                                  class="input-premium" 
+                                  placeholder="Jelaskan visi dan fokus pengajaran prodi ini..." required>{{ old('description') }}</textarea>
+                        @error('description') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                {{-- Academic Details Card --}}
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mr-3 text-indigo-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white">Detail Akademik</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label for="curriculum" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Fokus Kurikulum</label>
+                            <textarea name="curriculum" id="curriculum" rows="3" 
+                                      class="input-premium" 
+                                      placeholder="Contoh: Web Dev, Mobile App, Cloud Computing (Pisahkan dengan koma)">{{ old('curriculum') }}</textarea>
+                            <p class="text-xs text-slate-400 mt-2 italic">* Pisahkan mata kuliah unggulan dengan tanda koma (,)</p>
+                        </div>
+
+                        <div>
+                            <label for="career_prospects" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Prospek Karir Lulusan</label>
+                            <textarea name="career_prospects" id="career_prospects" rows="3" 
+                                      class="input-premium" 
+                                      placeholder="Contoh: Software Engineer, System Analyst, Entrepreneur">{{ old('career_prospects') }}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Sidebar Column --}}
+            <div class="lg:col-span-4 space-y-6">
+                {{-- Status Card --}}
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-6">Status Keaktifan</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800">
+                            <div>
+                                <span class="block font-semibold text-emerald-900 dark:text-emerald-400">Aktif</span>
+                                <span class="text-xs text-emerald-600">Terlihat di Website</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="is_active" value="1" class="sr-only peer" {{ old('is_active', true) ? 'checked' : '' }}>
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+
+                        <div>
+                            <label for="duration_years" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Durasi Studi (Tahun)</label>
+                            <div class="flex items-center gap-3">
+                                <input type="number" name="duration_years" id="duration_years" value="{{ old('duration_years', 4) }}" 
+                                       class="input-premium text-center w-24">
+                                <span class="text-slate-500 font-medium">Tahun Akademik</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Hero Image Card --}}
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
+                    <h3 class="font-bold text-slate-800 dark:text-white mb-4">Gambar Sampul</h3>
+                    
+                    <div x-data="{ photoPreview: null }" class="space-y-4">
+                        <input type="file" name="image" id="image" class="hidden" x-ref="photo"
+                               @change="
+                                    const reader = new FileReader();
+                                    reader.onload = (e) => { photoPreview = e.target.result; };
+                                    reader.readAsDataURL($event.target.files[0]);
+                               ">
+                        
+                        <div class="relative group">
+                            <div x-show="!photoPreview" @click="$refs.photo.click()" 
+                                 class="aspect-[4/3] w-full border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-blue-400 bg-slate-50 dark:bg-slate-900/30 transition-all">
+                                <svg class="w-10 h-10 text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Klik Unggah</span>
+                            </div>
+
+                            <div x-show="photoPreview" class="aspect-[4/3] w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 relative">
+                                <img :src="photoPreview" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                    <button type="button" @click="$refs.photo.click()" class="bg-white text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">Ganti</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 text-center">Rasio 4:3 direkomendasikan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </form>
+</div>
 @endsection
 
 @push('scripts')
 <script>
-    // Auto-generate slug from name
-    document.getElementById('name').addEventListener('input', function() {
-        const name = this.value;
-        const slug = name.toLowerCase()
-            .replace(/[^a-z0-9\s-]/g, '')
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-')
-            .trim('-');
-        document.getElementById('slug').value = slug;
+    document.addEventListener('DOMContentLoaded', function() {
+        const nameInput = document.getElementById('name');
+        const slugInput = document.getElementById('slug');
+
+        // Auto-slug generation
+        nameInput.addEventListener('input', function() {
+            const name = this.value;
+            const slug = name.toLowerCase()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .trim('-');
+            slugInput.value = slug;
+        });
+
+        // Form change protection
+        let formChanged = false;
+        const form = document.querySelector('form');
+        form.addEventListener('input', () => formChanged = true);
+        window.addEventListener('beforeunload', (e) => {
+            if (formChanged) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+        form.addEventListener('submit', () => formChanged = false);
     });
 </script>
 @endpush

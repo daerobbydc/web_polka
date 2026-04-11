@@ -1,373 +1,208 @@
 @extends('admin.layout')
 
-@section('title', 'Tambah Informasi Kontak - Politeknik Krakatau')
-
-@section('page-title', 'Tambah Informasi Kontak')
-
-@push('styles')
-<style>
-    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    .form-input { transition: all 0.2s ease; }
-    .form-input:focus { transform: scale(1.01); }
-
-    /* Animations */
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-        animation: fadeIn 0.6s ease-out forwards;
-        opacity: 0;
-    }
-
-    /* Form enhancements */
-    .form-group { margin-bottom: 1.5rem; }
-    .form-label { font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: block; }
-
-    /* Icon picker styles */
-    .icon-item { transition: all 0.2s ease; }
-    .icon-item:hover { transform: scale(1.1); }
-    .icon-item.selected {
-        background-color: #dbeafe;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
-    }
-</style>
-@endpush
+@section('title', 'Tambah Info Kontak - Politeknik Krakatau')
+@section('page-title', 'Informasi Baru')
 
 @section('content')
-<div class="max-w-3xl mx-auto animate-fade-in">
-    <!-- Back Button -->
-    <div class="mb-6">
-        <a href="{{ route('admin.contact-infos.index') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            Kembali ke Daftar Info Kontak
-        </a>
+<div class="max-w-4xl mx-auto">
+    {{-- Sticky Top Header --}}
+    <div class="sticky-header flex items-center justify-between" id="topHeader">
+        <div>
+            <div class="flex items-center gap-2 text-[10px] font-bold text-indigo-600 uppercase tracking-widest mb-1">
+                <span class="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-900/40 rounded">Kontak</span>
+                <span class="text-slate-300">/</span>
+                <span class="text-slate-400">Tambah Info</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-800 dark:text-white tracking-tight leadining-tight">Tambah Informasi</h2>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <a href="{{ route('admin.contact-infos.index') }}"
+                class="px-5 py-2.5 text-sm font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all">
+                Batalkan
+            </a>
+            
+            <button type="submit" form="contactInfoForm"
+                class="relative px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl transition-all shadow-xl shadow-indigo-500/20 active:scale-95 group overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                <span class="relative flex items-center gap-2 text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Simpan Info
+                </span>
+            </button>
+        </div>
     </div>
 
-    <div class="bg-white rounded-xl shadow-lg card-hover overflow-hidden">
-        <div class="px-8 py-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-900">Form Informasi Kontak</h3>
-                    <p class="text-sm text-gray-600">Tambahkan informasi kontak baru untuk ditampilkan di website</p>
+    <form id="contactInfoForm" method="POST" action="{{ route('admin.contact-infos.store') }}">
+        @csrf
+        
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-xl shadow-slate-200/50 dark:shadow-none">
+            <!-- Header Section (Secondary) -->
+            <div class="p-8 border-b border-slate-100 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/50">
+                <div class="flex items-center">
+                    <div class="w-14 h-14 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-200 dark:shadow-none mr-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-800 dark:text-white">Detail Konfigurasi</h2>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider italic">Konfigurasi Kontak Baru Website</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <form method="POST" action="{{ route('admin.contact-infos.store') }}" class="p-8">
-            @csrf
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <!-- Left Column -->
-                <div class="space-y-6">
-                    <!-- Type -->
-                    <div class="form-group">
-                        <label for="type" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                            </svg>
-                            Tipe Informasi <span class="text-red-500">*</span>
-                        </label>
-                        <select id="type" name="type" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all" required>
-                            <option value="">Pilih tipe informasi</option>
-                            <option value="address" {{ old('type') === 'address' ? 'selected' : '' }}>📍 Alamat</option>
-                            <option value="phone" {{ old('type') === 'phone' ? 'selected' : '' }}>📞 Telepon</option>
-                            <option value="email" {{ old('type') === 'email' ? 'selected' : '' }}>✉️ Email</option>
-                            <option value="hours" {{ old('type') === 'hours' ? 'selected' : '' }}>🕒 Jam Operasional</option>
-                            <option value="social" {{ old('type') === 'social' ? 'selected' : '' }}>🌐 Media Sosial</option>
-                        </select>
-                        @error('type')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Label -->
-                    <div class="form-group">
-                        <label for="label" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                            </svg>
-                            Label <span class="text-red-500">*</span>
-                        </label>
-                        <input type="text" id="label" name="label" value="{{ old('label') }}"
-                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                               placeholder="Contoh: Alamat Kampus, Telepon Utama" required>
-                        @error('label')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <!-- Icon -->
-                    <div class="form-group">
-                        <label for="icon" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            Ikon (Opsional)
-                        </label>
-                        <div class="relative">
-                            <input type="text" id="icon" name="icon" value="{{ old('icon') }}"
-                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-2xl"
-                                   placeholder="Pilih ikon" readonly>
-                            <button type="button" id="icon-picker-toggle"
-                                    class="absolute inset-y-0 right-0 px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-r-lg hover:from-blue-600 hover:to-blue-700 transition-all">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </button>
-                        </div>
-                        <p class="mt-1 text-sm text-gray-500">Klik tombol untuk memilih ikon</p>
-                        @error('icon')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-                </div>
-
-                <!-- Right Column -->
-                <div class="space-y-6">
-                    <!-- Value -->
-                    <div class="form-group">
-                        <label for="value" class="form-label flex items-center">
-                            <svg class="w-4 h-4 mr-2 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                            </svg>
-                            Nilai <span class="text-red-500">*</span>
-                        </label>
-                        <textarea id="value" name="value" rows="4"
-                                  class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
-                                  placeholder="Masukkan nilai informasi kontak" required>{{ old('value') }}</textarea>
-                        @error('value')
-                            <p class="mt-2 text-sm text-red-600 flex items-center">
-                                <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $message }}
-                            </p>
-                        @enderror
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-6">
-                        <!-- Sort Order -->
-                        <div class="form-group">
-                            <label for="sort_order" class="form-label flex items-center">
-                                <svg class="w-4 h-4 mr-2 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-                                </svg>
-                                Urutan
-                            </label>
-                            <input type="number" id="sort_order" name="sort_order" value="{{ old('sort_order', 0) }}" min="0"
-                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
-                            @error('sort_order')
-                                <p class="mt-2 text-sm text-red-600 flex items-center">
-                                    <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    {{ $message }}
-                                </p>
-                            @enderror
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <!-- Basic Config -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">TIPE INFORMASI</label>
+                            <select name="type" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-600/5 transition-all outline-none font-bold text-slate-700" required>
+                                <option value="">Pilih Tipe...</option>
+                                <option value="address" {{ old('type') === 'address' ? 'selected' : '' }}>📍 Alamat Fisik</option>
+                                <option value="phone" {{ old('type') === 'phone' ? 'selected' : '' }}>📞 Telepon / WhatsApp</option>
+                                <option value="email" {{ old('type') === 'email' ? 'selected' : '' }}>✉️ Email Resmi</option>
+                                <option value="hours" {{ old('type') === 'hours' ? 'selected' : '' }}>🕒 Jam Operasional</option>
+                                <option value="social" {{ old('type') === 'social' ? 'selected' : '' }}>🌐 Media Sosial</option>
+                            </select>
                         </div>
 
-                        <!-- Is Active -->
-                        <div class="form-group">
-                            <label class="form-label flex items-center">
-                                <svg class="w-4 h-4 mr-2 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                Status
-                            </label>
-                            <div class="flex items-center mt-3">
-                                <input type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}
-                                       class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer">
-                                <label for="is_active" class="ml-2 text-sm font-medium text-gray-700 cursor-pointer select-none">
-                                    Aktif
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">LABEL / NAMA</label>
+                            <input type="text" name="label" value="{{ old('label') }}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-600/5 transition-all outline-none font-bold text-slate-700 placeholder-slate-300" placeholder="Contoh: Kantor Pelayanan Mahasiswa" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">IKON VISUAL</label>
+                            <div class="flex space-x-2">
+                                <input type="text" id="icon" name="icon" value="{{ old('icon') }}" class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-2xl text-center outline-none" readonly>
+                                <button type="button" id="icon-picker-toggle" class="px-5 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition-all font-black text-[10px] uppercase tracking-widest border border-slate-200">PILIH</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Config -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">NILAI KONTEN</label>
+                            <textarea name="value" rows="3" class="w-full px-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-600/5 transition-all outline-none font-medium text-slate-700 placeholder-slate-300 resize-none" placeholder="Masukkan detail informasi di sini..." required>{{ old('value') }}</textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">URUTAN</label>
+                                <input type="number" name="sort_order" value="{{ old('sort_order', 0) }}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-600/5 transition-all outline-none font-bold text-slate-700" min="0">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 px-1">STATUS</label>
+                                <label class="flex items-center cursor-pointer p-3 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition-all group">
+                                    <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-600">
+                                    <span class="ml-3 text-sm font-bold text-slate-500 uppercase tracking-widest group-hover:text-slate-800 transition-colors">AKTIF</span>
                                 </label>
                             </div>
-                            <p class="mt-1 text-xs text-gray-500">Centang untuk menampilkan di website</p>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Action Buttons -->
-            <div class="mt-8 pt-6 border-t border-gray-200 flex justify-end space-x-4">
-                <a href="{{ route('admin.contact-infos.index') }}" class="flex items-center px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                    Batal
-                </a>
-                <button type="submit" class="flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    Simpan Info Kontak
-                </button>
+
             </div>
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
 
 <!-- Icon Picker Modal -->
-<div id="icon-picker-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50" style="backdrop-filter: blur(4px);">
-    <div class="relative top-20 mx-auto p-6 border w-11/12 max-w-2xl shadow-2xl rounded-xl bg-white animate-fade-in">
-        <div class="flex justify-between items-center mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 flex items-center">
-                <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<div id="icon-picker-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden z-[100] flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-xl shadow-2xl overflow-hidden animate-fade-in scale-up">
+        <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <h3 class="font-black text-slate-800 uppercase tracking-widest text-sm flex items-center">
+                <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-                Pilih Ikon
+                PILIH IKON VISUAL
             </h3>
-            <button type="button" id="icon-picker-close" class="text-gray-400 hover:text-gray-600 transition-colors">
+            <button id="icon-picker-close" class="text-slate-400 hover:text-rose-500">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
         </div>
-
-        <div class="mb-4">
-            <input type="text" id="icon-search" placeholder="Cari ikon..."
-                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+        <div class="p-6">
+            <input type="text" id="icon-search" placeholder="Cari ikon (contoh: kail, telp)..." class="w-full px-5 py-3 bg-slate-100 rounded-xl border-none focus:ring-4 focus:ring-blue-600/10 outline-none mb-6 font-bold text-slate-700">
+            <div id="icon-grid" class="grid grid-cols-6 gap-3 max-h-80 overflow-y-auto p-2 scrollbar-thin">
+                <!-- Icons populated by JS -->
+            </div>
         </div>
-
-        <div id="icon-grid" class="grid grid-cols-8 gap-3 max-h-80 overflow-y-auto p-2">
-            <!-- Icons will be populated by JavaScript -->
-        </div>
-
-        <div class="flex justify-end mt-6 space-x-3">
-            <button type="button" id="icon-picker-cancel" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-                Batal
-            </button>
-            <button type="button" id="icon-picker-select" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm">
-                Pilih Ikon
-            </button>
+        <div class="p-6 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <button id="icon-picker-select" class="px-8 py-3 bg-slate-800 text-white rounded-xl hover:bg-slate-900 transition-all font-bold text-xs uppercase tracking-widest">KONFIRMASI PILIHAN</button>
         </div>
     </div>
 </div>
+
+<style>
+    .icon-item.selected {
+        background-color: #dbeafe;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+</style>
 @endsection
 
 @push('scripts')
 <script>
-    // Icon Picker Functionality
     const iconInput = document.getElementById('icon');
     const iconPickerToggle = document.getElementById('icon-picker-toggle');
     const iconPickerModal = document.getElementById('icon-picker-modal');
     const iconPickerClose = document.getElementById('icon-picker-close');
-    const iconPickerCancel = document.getElementById('icon-picker-cancel');
     const iconPickerSelect = document.getElementById('icon-picker-select');
     const iconSearch = document.getElementById('icon-search');
     const iconGrid = document.getElementById('icon-grid');
 
     let selectedIcon = null;
 
-    // Icon collection
     const icons = [
         '📍', '📞', '✉️', '🕒', '🏢', '🏠', '📱', '💼',
         '👥', '🎓', '📚', '💡', '🌐', '🔗', '📋', '📝',
         '🏆', '🎯', '🚀', '💎', '⭐', '🌟', '✨', '🔥',
-        '❤️', '💙', '💜', '💛', '💚', '🤍', '🖤', '🤎',
-        '📌', '🏛️', '🏬', '🏭', '🏪', '🏫', '🏥', '⛪',
-        '🕌', '🕍', '⛩️', '🕋', '⛲', '🗺️', '🏗️', '🏘️',
-        '📞', '📟', '📠', '📻', '📺', '📠', '📡', '📢',
-        '📣', '📤', '📥', '📦', '📧', '📨', '📩', '📪'
+        '📌', '🏛️', '🏬', '🏭', '🏫', '🏪', '📡', '📢',
+        '💬', '🌍', '🛠️', '⚖️', '🚲', '🚗', '🛂', '🎟️'
     ];
 
-    // Initialize icon picker
-    function initializeIconPicker() {
-        renderIcons(icons);
-    }
-
-    // Render icons in grid
-    function renderIcons(iconList) {
+    function renderIcons(list) {
         iconGrid.innerHTML = '';
-        iconList.forEach(icon => {
-            const iconElement = document.createElement('div');
-            iconElement.className = 'icon-item w-12 h-12 flex items-center justify-center text-2xl cursor-pointer border border-gray-200 rounded-lg hover:bg-blue-50 hover:border-blue-300 transition-all';
-            iconElement.textContent = icon;
-            iconElement.addEventListener('click', () => selectIcon(icon, iconElement));
-            iconGrid.appendChild(iconElement);
+        list.forEach(ico => {
+            const div = document.createElement('div');
+            div.className = 'icon-item aspect-square flex items-center justify-center text-2xl cursor-pointer bg-white border border-slate-100 rounded-xl hover:bg-blue-50 hover:scale-110 transition-all duration-300';
+            div.textContent = ico;
+            if (ico === selectedIcon) div.classList.add('selected');
+            div.onclick = () => {
+                document.querySelectorAll('.icon-item').forEach(i => i.classList.remove('selected'));
+                div.classList.add('selected');
+                selectedIcon = ico;
+            };
+            iconGrid.appendChild(div);
         });
     }
 
-    // Select icon
-    function selectIcon(icon, element) {
-        // Remove previous selection
-        document.querySelectorAll('.icon-item').forEach(item => {
-            item.classList.remove('selected');
-        });
-
-        // Add selection to current icon
-        element.classList.add('selected');
-        selectedIcon = icon;
-    }
-
-    // Show modal
-    iconPickerToggle.addEventListener('click', () => {
+    iconPickerToggle.onclick = () => {
         iconPickerModal.classList.remove('hidden');
-        initializeIconPicker();
-    });
+        renderIcons(icons);
+    };
 
-    // Hide modal
-    iconPickerClose.addEventListener('click', () => {
-        iconPickerModal.classList.add('hidden');
-    });
-
-    iconPickerCancel.addEventListener('click', () => {
-        iconPickerModal.classList.add('hidden');
-    });
-
-    // Select icon and close modal
-    iconPickerSelect.addEventListener('click', () => {
+    iconPickerClose.onclick = () => iconPickerModal.classList.add('hidden');
+    iconPickerSelect.onclick = () => {
         if (selectedIcon) {
             iconInput.value = selectedIcon;
             iconPickerModal.classList.add('hidden');
         }
-    });
+    };
 
-    // Search functionality
-    iconSearch.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const filteredIcons = icons.filter(icon =>
-            icon.toLowerCase().includes(searchTerm)
-        );
-        renderIcons(filteredIcons);
-    });
-
-    // Close modal when clicking outside
-    iconPickerModal.addEventListener('click', (e) => {
-        if (e.target === iconPickerModal) {
-            iconPickerModal.classList.add('hidden');
-        }
-    });
-
-    // Keyboard shortcuts
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !iconPickerModal.classList.contains('hidden')) {
-            iconPickerModal.classList.add('hidden');
-        }
-    });
+    iconSearch.oninput = (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = icons.filter(i => i.includes(term));
+        renderIcons(filtered);
+    };
 </script>
 @endpush

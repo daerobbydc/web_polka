@@ -5,40 +5,68 @@
 
 @section('content')
 {{-- Program Header --}}
-<section class="relative py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-900 overflow-hidden">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-    </div>
+<section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+    
+    {{-- Decorative Blobs --}}
+    <div class="absolute -top-24 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
+    <div class="absolute top-1/2 -right-20 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px]"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col lg:flex-row items-center gap-12">
-            <div class="lg:w-1/2">
-                <span class="inline-block px-4 py-1.5 bg-white/10 text-white rounded-full text-sm font-semibold mb-4">
-                    {{ $program->degree }}
-                </span>
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">{{ $program->name }}</h1>
-                <div class="flex flex-wrap gap-4 text-blue-100">
-                    <span class="flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        {{ $program->duration_years }} Tahun
+        {{-- Breadcrumbs --}}
+        <div class="reveal">
+            <x-breadcrumbs :links="[
+                ['title' => 'Program Studi', 'url' => url('/program-studi')],
+                ['title' => $program->name, 'url' => '#']
+            ]" />
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-center gap-12 mt-10">
+            <div class="lg:w-1/2 reveal">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-blue-100 text-[10px] font-black uppercase tracking-wider">
+                        {{ $program->degree }}
                     </span>
-                    <span class="flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                        </svg>
-                        Program Reguler
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-100 text-[10px] font-black uppercase tracking-wider">
+                        Terakreditasi
                     </span>
                 </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 leading-[1.1] tracking-tight">
+                    {{ $program->name }}
+                </h1>
+                
+                <div class="flex flex-wrap gap-6 text-blue-100/80">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase font-black tracking-widest leading-none mb-1 opacity-50">Durasi</p>
+                            <p class="text-sm font-bold text-white">{{ $program->duration_years }} Tahun</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase font-black tracking-widest leading-none mb-1 opacity-50">Status</p>
+                            <p class="text-sm font-bold text-white">Reguler</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="lg:w-1/2">
+            <div class="lg:w-1/2 reveal" style="transition-delay: 200ms;">
                 @if($program->image)
-                    <img src="{{ asset('storage/' . $program->image) }}" alt="{{ $program->name }}" class="rounded-2xl shadow-2xl">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-blue-500/20 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="{{ asset('storage/' . $program->image) }}" alt="{{ $program->name }}" class="relative rounded-[2rem] shadow-2xl border border-white/10 w-full object-cover aspect-[4/3]">
+                    </div>
                 @else
-                    <div class="aspect-video bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-2xl shadow-2xl flex items-center justify-center">
-                        <span class="text-8xl">🎓</span>
+                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-500/30 to-indigo-600/30 backdrop-blur-xl rounded-[2rem] border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-blue-500/10 animate-pulse"></div>
+                        <span class="text-9xl relative z-10 group-hover:scale-110 transition-transform duration-500">🎓</span>
                     </div>
                 @endif
             </div>
@@ -47,7 +75,7 @@
 </section>
 
 {{-- Program Content --}}
-<section class="py-16 bg-gray-50">
+<section class="py-16 bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-3 gap-12">
             {{-- Main Content --}}
@@ -77,6 +105,30 @@
                         <h2 class="text-2xl font-bold text-gray-900 mb-4">Prospek Karir</h2>
                         <div class="prose prose-lg max-w-none text-gray-700">
                             {!! $program->career_prospects !!}
+                        </div>
+                    </div>
+                    @endif
+                    {{-- Lecturers --}}
+                    @if($program->lecturers->isNotEmpty())
+                    <div class="mt-12 pt-12 border-t border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
+                            <span class="w-2 h-8 bg-blue-600 rounded-full"></span>
+                            Dosen Pengajar
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            @foreach($program->lecturers as $lecturer)
+                            <div class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50/50 transition-all group">
+                                <div class="relative flex-shrink-0">
+                                    <div class="absolute -inset-1 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity blur shadow"></div>
+                                    <img src="{{ $lecturer->photo_url }}" alt="{{ $lecturer->name }}" class="relative w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm">
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-gray-900 truncate">{{ $lecturer->name }}</h4>
+                                    <p class="text-sm text-gray-500 mb-1 capitalize">{{ $lecturer->position ?: 'Dosen' }}</p>
+                                    <p class="text-xs text-blue-600 font-medium truncate">{{ $lecturer->education }}</p>
+                                </div>
+                            </div>
+                            @endforeach
                         </div>
                     </div>
                     @endif
@@ -139,7 +191,7 @@
 </section>
 
 {{-- Back Button --}}
-<section class="py-8 bg-gray-50 border-t border-gray-200">
+<section class="py-8 bg-white border-t border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <a href="{{ url('/program-studi') }}" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

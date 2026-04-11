@@ -1,22 +1,32 @@
 <!-- Admin Sidebar Component -->
-<div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gradient-to-b from-blue-900 via-blue-800 to-blue-900 text-white shadow-2xl transform transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0">
+<div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#0f172a] text-slate-400 shadow-[20px_0_50px_rgba(0,0,0,0.2)] transform transition-transform duration-500 ease-in-out -translate-x-full lg:translate-x-0 border-r border-white/5 flex flex-col">
+    
+    {{-- Aksen Dekoratif --}}
+    <div class="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-transparent via-blue-500/20 to-transparent"></div>
+
     <!-- Header - Sticky -->
-    <div class="sticky top-0 z-10 p-6 border-b border-blue-700 bg-gradient-to-r from-blue-900 to-blue-800">
+    <div class="p-8 border-b border-white/5 bg-[#0f172a]/80 backdrop-blur-md">
         <div class="flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
+            <div class="flex items-center space-x-4">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative w-11 h-11 bg-slate-900 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden p-2 border border-white/10 shadow-2xl">
+                        @php $logo = \App\Models\Setting::get('app_logo'); @endphp
+                        @if($logo)
+                            <img src="{{ asset('storage/' . $logo) }}" alt="Logo" class="w-full h-full object-contain">
+                        @else
+                            <span class="text-xl">🎓</span>
+                        @endif
+                    </div>
                 </div>
                 <div class="min-w-0">
-                    <h2 class="text-lg font-bold truncate">Admin Panel</h2>
-                    <p class="text-xs text-blue-200 truncate">Politeknik Krakatau</p>
+                    <h2 class="text-sm font-black text-white uppercase tracking-[0.2em] leading-none mb-1">Admin</h2>
+                    <p class="text-[10px] text-blue-400 font-bold uppercase tracking-widest opacity-80 truncate">Politeknik Krakatau</p>
                 </div>
             </div>
             <!-- Close button for mobile -->
-            <button id="sidebar-close" class="lg:hidden p-2 rounded-lg hover:bg-blue-700 transition-colors">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button id="sidebar-close" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 text-white transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
@@ -24,236 +34,234 @@
     </div>
 
     <!-- Navigation - Scrollable -->
-    <nav class="overflow-y-auto h-[calc(100vh-88px)] py-4 px-3 scrollbar-thin scrollbar-thumb-blue-600 scrollbar-track-transparent">
+    <nav class="flex-grow overflow-y-auto py-6 px-4 space-y-2 scrollbar-premium">
+        
+        <div class="px-4 mb-4">
+            <span class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Menu Utama</span>
+        </div>
+
         <!-- Dashboard -->
-        <a href="{{ route('admin.dashboard') }}" class="nav-item flex items-center px-3 py-2.5 text-blue-200 hover:bg-blue-700 hover:text-white rounded-lg mb-1 transition-all duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-            <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
-            </svg>
-            <span class="truncate">Dashboard</span>
+        <a href="{{ route('admin.dashboard') }}" class="nav-item-premium group flex items-center px-4 py-3 rounded-xl transition-all duration-300 {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                <svg class="w-5 h-5 {{ request()->routeIs('admin.dashboard') ? 'text-blue-400' : 'text-slate-500 group-hover:text-blue-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                </svg>
+            </div>
+            <span class="text-sm font-bold tracking-wide">Dashboard</span>
+            @if(request()->routeIs('admin.dashboard'))
+                <div class="ml-auto w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></div>
+            @endif
         </a>
 
-        <!-- Konten & Informasi -->
-        <div class="mb-1">
-            <button type="button" class="sidebar-dropdown w-full flex items-center justify-between px-3 py-2.5 text-blue-200 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200" data-dropdown="konten">
+        <!-- Menu Section: Konten -->
+        <div class="space-y-1">
+            <button type="button" class="sidebar-dropdown-premium w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5" data-dropdown="konten">
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                    <span class="truncate">Konten & Informasi</span>
+                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm font-bold tracking-wide">Publikasi Konten</span>
                 </div>
-                <svg class="w-4 h-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 transform transition-transform duration-300 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
             </button>
-            <div id="dropdown-konten" class="dropdown-content hidden mt-1 ml-4 space-y-0.5 border-l-2 border-blue-700 pl-3">
-                <a href="{{ route('admin.news.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.news.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-                    </svg>
-                    <span class="truncate">Berita</span>
+            <div id="dropdown-konten" class="dropdown-content hidden mt-1 px-2 space-y-1">
+                <a href="{{ route('admin.news.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.news.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Berita Kampus
                 </a>
-                <a href="{{ route('admin.announcements.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.announcements.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
-                    </svg>
-                    <span class="truncate">Pengumuman</span>
+                <a href="{{ route('admin.announcements.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.announcements.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Pengumuman
                 </a>
-                <a href="{{ route('admin.programs.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.programs.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                    <span class="truncate">Program Studi</span>
+                <a href="{{ route('admin.pages.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.pages.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Halaman Statis
                 </a>
-                <a href="{{ route('admin.partners.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.partners.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                    <span class="truncate">Partner</span>
+                <a href="{{ route('admin.partners.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.partners.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Partner Kerjasama
                 </a>
-                <a href="{{ route('admin.services.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.services.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span class="truncate">Layanan</span>
+                <a href="{{ route('admin.facilities.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.facilities.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Fasilitas Kampus
                 </a>
-                <a href="{{ route('admin.facilities.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.facilities.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                    </svg>
-                    <span class="truncate">Fasilitas</span>
+                <a href="{{ route('admin.downloads.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.downloads.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Download Center
                 </a>
-                <a href="{{ route('admin.alumni-testimonials.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.alumni-testimonials.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                    </svg>
-                    <span class="truncate">Testimoni Alumni</span>
+                <a href="{{ route('admin.alumni-testimonials.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.alumni-testimonials.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Testimoni Alumni
                 </a>
             </div>
         </div>
 
-        <!-- Akademik -->
-        <div class="mb-1">
-            <button type="button" class="sidebar-dropdown w-full flex items-center justify-between px-3 py-2.5 text-blue-200 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200" data-dropdown="akademik">
+        <!-- Menu Section: Akademik -->
+        <div class="space-y-1">
+            <button type="button" class="sidebar-dropdown-premium w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5" data-dropdown="akademik">
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                    <span class="truncate">Akademik</span>
+                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm font-bold tracking-wide">Data Akademik</span>
                 </div>
-                <svg class="w-4 h-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 transform transition-transform duration-300 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
             </button>
-            <div id="dropdown-akademik" class="dropdown-content hidden mt-1 ml-4 space-y-0.5 border-l-2 border-blue-700 pl-3">
-                <a href="{{ route('admin.academic-calendars.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.academic-calendars.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                    </svg>
-                    <span class="truncate">Kalender Akademik</span>
+            <div id="dropdown-akademik" class="dropdown-content hidden mt-1 px-2 space-y-1">
+                <a href="{{ route('admin.programs.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.programs.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Program Studi
                 </a>
-                <a href="{{ route('admin.lecturers.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.lecturers.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                    <span class="truncate">Dosen</span>
+                <a href="{{ route('admin.lecturers.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.lecturers.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Data Dosen
                 </a>
-                <a href="{{ route('admin.scholarships.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.scholarships.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                    <span class="truncate">Program Beasiswa</span>
+                <a href="{{ route('admin.scholarships.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.scholarships.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Beasiswa
+                </a>
+                <a href="{{ route('admin.academic-calendars.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.academic-calendars.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Kalender Akademik
                 </a>
             </div>
         </div>
 
-        <!-- Kontak & Dukungan -->
-        <div class="mb-1">
-            <button type="button" class="sidebar-dropdown w-full flex items-center justify-between px-3 py-2.5 text-blue-200 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200" data-dropdown="kontak">
+        <!-- Menu Section: Struktur -->
+        <div class="space-y-1">
+            <button type="button" class="sidebar-dropdown-premium w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5" data-dropdown="struktur">
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                    <span class="truncate">Kontak & Dukungan</span>
+                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm font-bold tracking-wide">Struktur Situs</span>
                 </div>
-                <svg class="w-4 h-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 transform transition-transform duration-300 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
             </button>
-            <div id="dropdown-kontak" class="dropdown-content hidden mt-1 ml-4 space-y-0.5 border-l-2 border-blue-700 pl-3">
-                <a href="{{ route('admin.contacts.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.contacts.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                    <span class="truncate">Kontak</span>
+            <div id="dropdown-struktur" class="dropdown-content hidden mt-1 px-2 space-y-1">
+                <a href="{{ route('admin.menus.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.menus.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Manajemen Menu
                 </a>
-                <a href="{{ route('admin.contact-infos.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.contact-infos.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span class="truncate">Info Kontak</span>
+                <a href="{{ route('admin.services.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.services.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Layanan Digital
                 </a>
             </div>
         </div>
 
-        <!-- Pengaturan Sistem -->
-        <div class="mb-1">
-            <button type="button" class="sidebar-dropdown w-full flex items-center justify-between px-3 py-2.5 text-blue-200 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200" data-dropdown="pengaturan">
+        <!-- Menu Section: Support -->
+        <div class="space-y-1">
+            <button type="button" class="sidebar-dropdown-premium w-full group flex items-center justify-between px-4 py-3 rounded-xl transition-all duration-300 hover:bg-white/5" data-dropdown="support">
                 <div class="flex items-center">
-                    <svg class="w-5 h-5 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span class="truncate">Pengaturan Sistem</span>
+                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                        <svg class="w-5 h-5 text-slate-500 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm font-bold tracking-wide">Layanan Dukungan</span>
                 </div>
-                <svg class="w-4 h-4 transform transition-transform duration-200 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 transform transition-transform duration-300 dropdown-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                 </svg>
             </button>
-            <div id="dropdown-pengaturan" class="dropdown-content hidden mt-1 ml-4 space-y-0.5 border-l-2 border-blue-700 pl-3">
-                <a href="{{ route('admin.menus.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.menus.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                    </svg>
-                    <span class="truncate">Menu</span>
+            <div id="dropdown-support" class="dropdown-content hidden mt-1 px-2 space-y-1">
+                <a href="{{ route('admin.contacts.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.contacts.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Kontak Masuk
                 </a>
-                <a href="{{ route('admin.pages.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.pages.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                    </svg>
-                    <span class="truncate">Halaman</span>
+                <a href="{{ route('admin.tickets.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.tickets.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Tiket Pertanyaan
                 </a>
-                <a href="{{ route('admin.settings.index') }}" class="nav-item flex items-center px-3 py-2 text-sm text-blue-300 hover:bg-blue-700 hover:text-white rounded-lg transition-all duration-200 {{ request()->routeIs('admin.settings.*') ? 'bg-blue-700 text-white shadow-lg' : '' }}">
-                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span class="truncate">Pengaturan Aplikasi</span>
+                <a href="{{ route('admin.contact-infos.index') }}" class="flex items-center px-12 py-2.5 text-xs font-bold rounded-xl transition-all duration-300 {{ request()->routeIs('admin.contact-infos.*') ? 'text-blue-400 bg-blue-500/5' : 'text-slate-500 hover:text-white hover:bg-white/5' }}">
+                    <span class="mr-3">•</span> Info Kontak
                 </a>
             </div>
         </div>
+
+        <div class="px-4 py-4 border-t border-white/5 mt-6">
+            <span class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Pengaturan</span>
+        </div>
+
+        <!-- Pengaturan Aplikasi -->
+        <a href="{{ route('admin.settings.index') }}" class="nav-item-premium group flex items-center px-4 py-3 rounded-xl transition-all duration-300 {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
+            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 mr-3 group-hover:bg-blue-600/20 transition-colors">
+                <svg class="w-5 h-5 {{ request()->routeIs('admin.settings.*') ? 'text-blue-400' : 'text-slate-500 group-hover:text-blue-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </div>
+            <span class="text-sm font-bold tracking-wide">Konfigurasi Sistem</span>
+        </a>
+
+
     </nav>
+
+    <!-- Bottom Profile Section -->
+    <div class="p-6 border-t border-white/5 bg-slate-900/50">
+        <div class="flex items-center space-x-3">
+            <div class="relative">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-black shadow-lg">
+                    {{ substr(auth()->user()->name, 0, 1) }}
+                </div>
+                <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-[#0f172a] rounded-full"></div>
+            </div>
+            <div class="min-w-0">
+                <p class="text-xs font-black text-white truncate leading-none mb-1">{{ auth()->user()->name }}</p>
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest truncate">{{ auth()->user()->role ?? 'Administrator' }}</p>
+            </div>
+            <div class="ml-auto flex items-center space-x-1">
+                <a href="{{ route('admin.profile.edit') }}" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-blue-400 hover:bg-blue-500/10 transition-all" title="Edit Profil">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </a>
+                <button onclick="document.getElementById('logout-form').submit()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-all" title="Keluar">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">@csrf</form>
+        </div>
+    </div>
 </div>
 
 <!-- Mobile Sidebar Overlay -->
-<div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden transition-opacity duration-300"></div>
+<div id="sidebar-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity duration-500 opacity-0"></div>
 
 <style>
-    /* Custom scrollbar for sidebar */
-    .scrollbar-thin::-webkit-scrollbar {
-        width: 5px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-        background-color: rgba(59, 130, 246, 0.5);
-        border-radius: 20px;
-    }
-    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-        background-color: rgba(59, 130, 246, 0.8);
+    .scrollbar-premium::-webkit-scrollbar { width: 4px; }
+    .scrollbar-premium::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-premium::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.2); border-radius: 10px; }
+    .scrollbar-premium::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.4); }
+
+    .nav-item-premium.active {
+        background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+        color: white;
+        box-shadow: inset 4px 0 0 #3b82f6;
     }
 
-    /* Firefox scrollbar */
-    .scrollbar-thin {
-        scrollbar-width: thin;
-        scrollbar-color: rgba(59, 130, 246, 0.5) transparent;
+    .sidebar-dropdown-premium.active {
+        color: white;
     }
 
-    /* Active dropdown rotation */
-    .sidebar-dropdown.active .dropdown-arrow {
+    .sidebar-dropdown-premium.active .dropdown-arrow {
         transform: rotate(180deg);
+        color: #3b82f6;
     }
 
-    /* Smooth transitions */
-    .nav-item {
-        position: relative;
-        overflow: hidden;
+    /* Animation */
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-10px); }
+        to { opacity: 1; transform: translateX(0); }
     }
-
-    .nav-item::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        height: 100%;
-        width: 3px;
-        background: #60a5fa;
-        transform: scaleY(0);
-        transition: transform 0.2s ease;
-    }
-
-    .nav-item:hover::before,
-    .nav-item.bg-blue-700::before {
-        transform: scaleY(1);
+    .dropdown-content a {
+        animation: slideIn 0.3s ease-out forwards;
     }
 </style>
 
 <script>
     // Dropdown functionality
-    document.querySelectorAll('.sidebar-dropdown').forEach(dropdown => {
+    document.querySelectorAll('.sidebar-dropdown-premium').forEach(dropdown => {
         dropdown.addEventListener('click', function() {
             const targetId = this.getAttribute('data-dropdown');
             const content = document.getElementById('dropdown-' + targetId);
@@ -270,53 +278,35 @@
         });
     });
 
-    // Mobile sidebar toggle
+    // Mobile sidebar toggle functions
     const sidebar = document.getElementById('sidebar');
     const sidebarOverlay = document.getElementById('sidebar-overlay');
-    const sidebarClose = document.getElementById('sidebar-close');
 
-    // Open sidebar (add this function to your mobile menu button)
     function openSidebar() {
         sidebar.classList.remove('-translate-x-full');
         sidebarOverlay.classList.remove('hidden');
-        setTimeout(() => sidebarOverlay.classList.remove('opacity-0'), 10);
+        setTimeout(() => sidebarOverlay.classList.replace('opacity-0', 'opacity-100'), 10);
         document.body.style.overflow = 'hidden';
     }
 
-    // Close sidebar
     function closeSidebar() {
         sidebar.classList.add('-translate-x-full');
-        sidebarOverlay.classList.add('opacity-0');
-        setTimeout(() => sidebarOverlay.classList.add('hidden'), 300);
+        sidebarOverlay.classList.replace('opacity-100', 'opacity-0');
+        setTimeout(() => sidebarOverlay.classList.add('hidden'), 500);
         document.body.style.overflow = '';
     }
 
-    if (sidebarClose) {
-        sidebarClose.addEventListener('click', closeSidebar);
-    }
+    document.getElementById('sidebar-close')?.addEventListener('click', closeSidebar);
+    sidebarOverlay?.addEventListener('click', closeSidebar);
 
-    if (sidebarOverlay) {
-        sidebarOverlay.addEventListener('click', closeSidebar);
-    }
-
-    // Auto-expand dropdown if child is active
-    document.addEventListener('DOMContentLoaded', function() {
+    // Auto-expand active dropdowns
+    document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.dropdown-content').forEach(content => {
-            if (content.querySelector('.bg-blue-700')) {
+            if (content.querySelector('.text-blue-400')) {
                 content.classList.remove('hidden');
                 const dropdownId = content.id.replace('dropdown-', '');
-                const dropdown = document.querySelector(`[data-dropdown="${dropdownId}"]`);
-                if (dropdown) dropdown.classList.add('active');
+                document.querySelector(`[data-dropdown="${dropdownId}"]`)?.classList.add('active');
             }
         });
-    });
-
-    // Close sidebar on window resize to desktop
-    window.addEventListener('resize', function() {
-        if (window.innerWidth >= 1024) {
-            sidebar.classList.remove('-translate-x-full');
-            sidebarOverlay.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
     });
 </script>

@@ -30,8 +30,8 @@ $footerServices = \App\Models\Service::where('is_active', true)->orderBy('sort_o
                     </div>
                     @endif
                     <div>
-                        <h3 class="font-bold">{{ $settings['app_name'] ?? 'Politeknik Krakatau' }}</h3>
-                        <p class="text-sm text-white/50">{{ $settings['app_tagline'] ?? 'Pendidikan Vokasi Unggul' }}</p>
+                        <h3 class="font-bold uppercase tracking-wider">{{ $settings['app_name'] ?? 'Politeknik Krakatau' }}</h3>
+                        <p class="text-xs text-white/40 italic leading-tight mt-1">{{ $settings['app_tagline'] ?? 'Pendidikan Vokasi Unggul' }}</p>
                     </div>
                 </div>
                 <p class="text-sm text-slate-400 leading-relaxed mb-4">
@@ -76,7 +76,7 @@ $footerServices = \App\Models\Service::where('is_active', true)->orderBy('sort_o
                     @else
                     <li><a href="#" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block">SIAKAD</a></li>
                     <li><a href="#" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block">E-Learning</a></li>
-                    <li><a href="#" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block">Perpustakaan</a></li>
+                    <li><a href="{{ route('downloads.index') }}" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block font-bold text-blue-400">Download Center</a></li>
                     <li><a href="#" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block">Tracer Study</a></li>
                     <li><a href="#" class="footer-link text-slate-400 hover:text-white transition-all hover:translate-x-1 inline-block">Helpdesk</a></li>
                     @endif

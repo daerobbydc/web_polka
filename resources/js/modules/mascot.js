@@ -1,3 +1,5 @@
+import { animate } from 'animejs';
+
 /**
  * Mascot Module
  * Interactive mascot character that follows mouse movement using Anime.js
@@ -457,8 +459,7 @@ export function showMascotGreeting(message = 'Halo! Selamat datang di Politeknik
     if (text) text.textContent = message;
 
     // Show bubble
-    anime({
-        targets: speechBubble,
+    animate(speechBubble, {
         opacity: [0, 1],
         translateY: [10, 0],
         scale: [0.8, 1],
@@ -468,8 +469,7 @@ export function showMascotGreeting(message = 'Halo! Selamat datang di Politeknik
 
     // Hide after delay
     setTimeout(() => {
-        anime({
-            targets: speechBubble,
+        animate(speechBubble, {
             opacity: 0,
             translateY: -10,
             scale: 0.8,

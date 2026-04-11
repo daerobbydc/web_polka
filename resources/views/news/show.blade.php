@@ -5,28 +5,49 @@
 
 @section('content')
 {{-- Article Header --}}
-<section class="relative py-16 md:py-20 bg-gradient-hero overflow-hidden">
-    <div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-
+<section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden">
+    <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
+    
+    {{-- Decorative Blobs --}}
+    <div class="absolute -top-24 -left-20 w-80 h-80 bg-blue-600/20 rounded-full blur-[100px] animate-pulse"></div>
+    <div class="absolute top-1/2 -right-20 w-80 h-80 bg-indigo-600/20 rounded-full blur-[100px]"></div>
+    
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center reveal">
-            <div class="flex items-center justify-center gap-4 mb-6 text-blue-200 text-sm flex-wrap">
-                <span class="flex items-center gap-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        {{-- Breadcrumbs --}}
+        <div class="reveal">
+            <x-breadcrumbs :links="[
+                ['title' => 'Berita', 'url' => url('/news')],
+                ['title' => Str::limit($newsItem->title, 40), 'url' => '#']
+            ]" />
+        </div>
+
+        <div class="reveal mt-8">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-100 text-[10px] font-black uppercase tracking-wider">
+                    {{ $newsItem->category ?? 'Warta Kampus' }}
+                </span>
+                <span class="text-blue-300/40">•</span>
+                <span class="text-blue-200 text-xs font-medium flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     {{ $newsItem->published_at->format('d M Y') }}
                 </span>
-                <span>•</span>
-                <span class="badge badge-primary text-xs">BERITA</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">{{ $newsItem->title }}</h1>
+            
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-black text-white mb-8 leading-[1.1] tracking-tight max-w-4xl">
+                {{ $newsItem->title }}
+            </h1>
+
             @if($newsItem->user)
-            <div class="flex items-center justify-center gap-3 text-blue-200">
-                <div class="icon-box icon-box-sm">
-                    <span class="text-lg">👤</span>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 border-white/20 p-0.5 overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white text-lg">
+                        {{ substr($newsItem->user->name, 0, 1) }}
+                    </div>
                 </div>
-                <span>Ditulis oleh {{ $newsItem->user->name }}</span>
+                <div>
+                    <p class="text-[10px] text-blue-300 uppercase font-black tracking-widest leading-none mb-1">Diterbitkan Oleh</p>
+                    <p class="text-white font-bold">{{ $newsItem->user->name }}</p>
+                </div>
             </div>
             @endif
         </div>

@@ -13,6 +13,7 @@ use App\Models\Page;
 use App\Models\AcademicCalendar;
 use App\Models\ContactInfo;
 use App\Models\Announcement;
+use App\Models\Download;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -59,13 +60,9 @@ class HomeController extends Controller
      */
     public function news(Request $request)
     {
-        $news = News::where('is_published', true)
-            ->orderBy('published_at', 'desc')
-            ->paginate(9);
-
         $settings = $this->getPublicSettings();
 
-        return view('news.index', compact('news', 'settings'));
+        return view('news.index', compact('settings'));
     }
 
     /**
@@ -93,7 +90,13 @@ class HomeController extends Controller
      */
     public function programs()
     {
-        $programs = Program::where('is_active', true)
+        $programs = Program::with([
+                'lecturers' => function($query) {
+                    $query->where('is_active', true)->orderBy('name');
+                },
+                'galleries'
+            ])
+            ->where('is_active', true)
             ->orderBy('name')
             ->get();
 
@@ -107,7 +110,10 @@ class HomeController extends Controller
      */
     public function programShow($slug)
     {
-        $program = Program::where('slug', $slug)
+        $program = Program::with(['lecturers' => function($query) {
+                $query->where('is_active', true)->orderBy('name');
+            }])
+            ->where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
 
@@ -158,6 +164,22 @@ class HomeController extends Controller
         $settings = $this->getPublicSettings();
 
         return view('testimonials', compact('testimonials', 'settings'));
+    }
+
+    /**
+     * Display download center
+     */
+    public function downloads()
+    {
+        $downloads = Download::where('is_active', true)
+            ->orderBy('category')
+            ->orderBy('title')
+            ->get()
+            ->groupBy('category');
+
+        $settings = $this->getPublicSettings();
+
+        return view('downloads.index', compact('downloads', 'settings'));
     }
 
     /**

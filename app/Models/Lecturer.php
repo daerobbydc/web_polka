@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 class Lecturer extends Model
 {
     protected $fillable = [
+        'program_id',
         'nip',
         'name',
         'email',
@@ -22,6 +23,11 @@ class Lecturer extends Model
         'photo',
         'is_active',
     ];
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class);
+    }
 
     protected $casts = [
         'birth_date' => 'date',
