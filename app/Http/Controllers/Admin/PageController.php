@@ -16,7 +16,7 @@ class PageController extends Controller
     {
         $pages = Page::orderBy('sort_order')
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->paginate(15);
 
         return view('admin.pages.index', compact('pages'));
     }

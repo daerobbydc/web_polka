@@ -11,6 +11,7 @@ class Service extends Model
         'slug',
         'description',
         'icon',
+        'image',
         'href',
         'color',
         'bg_color',

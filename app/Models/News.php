@@ -16,11 +16,13 @@ class News extends Model
         'is_published',
         'published_at',
         'user_id',
+        'views',
     ];
 
     protected $casts = [
         'is_published' => 'boolean',
         'published_at' => 'datetime',
+        'views' => 'integer',
     ];
 
     public function user(): BelongsTo

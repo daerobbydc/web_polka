@@ -21,6 +21,9 @@
         </a>
     </div>
 
+    {{-- Alert --}}
+    
+
     <div class="card-premium p-8">
         <form action="{{ route('admin.settings.update', $setting) }}" method="POST" enctype="multipart/form-data" class="space-y-8">
             @csrf
@@ -146,14 +149,6 @@
         </form>
     </div>
 </div>
-
-        <!-- Delete Form (outside main form) -->
-        <form id="delete-form" action="" method="POST" class="hidden">
-            @csrf
-            @method('DELETE')
-        </form>
-    </div>
-</div>
 @endsection
 
 @push('scripts')
@@ -245,3 +240,4 @@
     });
 </script>
 @endpush
+

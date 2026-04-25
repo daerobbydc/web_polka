@@ -8,7 +8,7 @@ new class extends Component {
     {
         return [
             'announcements' => Announcement::where('is_published', true)
-                ->orderByRaw("FIELD(priority, 'urgent', 'high', 'medium', 'low')")
+                ->orderByRaw("CASE priority WHEN 'urgent' THEN 1 WHEN 'high' THEN 2 WHEN 'medium' THEN 3 WHEN 'low' THEN 4 ELSE 5 END")
                 ->orderBy('published_at', 'desc')
                 ->take(6)
                 ->get(),

@@ -41,11 +41,11 @@
         </div>
         <div class="card-premium p-6 flex items-center gap-5">
             <div class="w-14 h-14 bg-amber-50 dark:bg-amber-900/40 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-inner">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
             <div>
-                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Draft</p>
-                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ $pages->where('is_published', false)->count() }}</h4>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Views</p>
+                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ number_format($pages->sum('views')) }}</h4>
             </div>
         </div>
     </div>
@@ -59,6 +59,7 @@
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Judul Halaman</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Public Link</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Views</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Dibuat Pada</th>
                         <th class="px-6 py-5 text-right text-xs font-bold text-slate-400 uppercase tracking-wider">Aksi</th>
                     </tr>
@@ -90,6 +91,9 @@
                                         Draft
                                     </span>
                                 @endif
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="text-xs font-black text-slate-700 dark:text-slate-300">{{ number_format($page->views) }}</span>
                             </td>
                             <td class="px-6 py-4">
                                 <span class="text-sm text-slate-500 dark:text-slate-400 font-medium">
@@ -129,6 +133,13 @@
                 </tbody>
             </table>
         </div>
+
+        {{-- Pagination --}}
+        @if($pages->hasPages())
+            <div class="px-8 py-6 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800">
+                {{ $pages->links() }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection

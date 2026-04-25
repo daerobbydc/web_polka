@@ -37,16 +37,25 @@ class FacilityController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|string|max:10',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'features' => 'nullable|string',
-            'color' => 'required|string|max:50',
-            'bg_color' => 'required|string|max:50',
+            'icon' => 'nullable|string|max:100',
+            'color' => 'nullable|string|max:20',
+            'bg_color' => 'nullable|string|max:20',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'location_name' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
-        $data = $request->all();
+        $data = $request->except(['image']);
         $data['slug'] = Str::slug($request->title);
+        $data['is_active'] = $request->has('is_active');
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('facilities', 'public');
+        }
 
         // Convert features string to array
         if ($request->features) {
@@ -85,17 +94,30 @@ class FacilityController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|string|max:10',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'features' => 'nullable|string',
-            'color' => 'required|string|max:50',
-            'bg_color' => 'required|string|max:50',
+            'icon' => 'nullable|string|max:100',
+            'color' => 'nullable|string|max:20',
+            'bg_color' => 'nullable|string|max:20',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'location_name' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
         $facility = Facility::findOrFail($id);
-        $data = $request->all();
+        $data = $request->except(['image']);
         $data['slug'] = Str::slug($request->title);
+        $data['is_active'] = $request->has('is_active');
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($facility->image && \Storage::disk('public')->exists($facility->image)) {
+                \Storage::disk('public')->delete($facility->image);
+            }
+            $data['image'] = $request->file('image')->store('facilities', 'public');
+        }
 
         // Convert features string to array
         if ($request->features) {

@@ -4,7 +4,20 @@
 @section('page-title', 'Edit Partner')
 
 @push('styles')
-    {{-- Local styles handled by layout --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <style>
+        #cropperModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+    </style>
  @endpush
 
 @section('content')
@@ -99,13 +112,11 @@
                                             class="bg-white text-slate-800 px-4 py-2 rounded-xl text-xs font-black shadow-lg shadow-black/20 transform hover:scale-105 transition-all">
                                             Ubah Logo
                                         </button>
-                                        <div id="re-crop-btn" class="{{ $partner->logo ? 'block' : 'hidden' }}">
-                                            <button type="button" id="manual-crop" class="text-white text-[10px] font-bold underline">Reposisi</button>
-                                        </div>
+                                    {{-- Re-crop removed by user request --}}
                                     </div>
                                 </div>
                             </div>
-                            <p class="text-[10px] text-slate-400 text-center italic leading-relaxed font-medium">Klik "Ubah Logo" untuk mengganti atau "Reposisi" untuk menyesuaikan posisi saat ini.</p>
+                            <p class="text-[10px] text-slate-400 text-center italic leading-relaxed font-medium">Klik "Ubah Logo" untuk mengganti gambar.</p>
                         </div>
                     </div>
 
@@ -209,14 +220,24 @@
 
         function openCropper() {
             modal.style.display = 'flex';
-            if (cropper) cropper.destroy();
-            cropper = new Cropper(image, {
-                aspectRatio: 2 / 1,
-                viewMode: 1,
-                background: false,
-                responsive: true,
-                autoCropArea: 0.8
-            });
+            setTimeout(() => {
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(image, {
+                    aspectRatio: NaN,
+                    viewMode: 1,
+                    dragMode: 'crop',
+                    background: true,
+                    responsive: true,
+                    autoCropArea: 0.8,
+                    restore: false,
+                    guides: true,
+                    center: true,
+                    highlight: true,
+                    cropBoxMovable: true,
+                    cropBoxResizable: true,
+                    toggleDragModeOnDblclick: false,
+                });
+            }, 100);
         }
 
         function closeCropper() {
@@ -226,9 +247,7 @@
 
         function applyCrop() {
             const canvas = cropper.getCroppedCanvas({
-                width: 640,
-                height: 320,
-                fillColor: '#fff',
+                fillColor: 'transparent',
                 imageSmoothingEnabled: true,
                 imageSmoothingQuality: 'high',
             });
@@ -236,15 +255,11 @@
             const base64 = canvas.toDataURL('image/png');
             preview.src = base64;
             croppedInput.value = base64;
-            reCropBtn.classList.remove('hidden');
             modal.style.display = 'none';
+            input.value = '';
         }
 
-        // Re-crop functionality
-        document.getElementById('manual-crop').onclick = function() {
-            image.src = preview.src;
-            openCropper();
-        };
+        // Re-crop removed
 
         // Form prompt
         let formChanged = false;

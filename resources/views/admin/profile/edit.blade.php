@@ -13,14 +13,7 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="mb-8 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-xl flex items-center gap-3 animate-slide-up">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">{{ session('success') }}</p>
-        </div>
-    @endif
+    
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {{-- Left: User Card --}}
@@ -147,3 +140,4 @@
     </div>
 </div>
 @endsection
+

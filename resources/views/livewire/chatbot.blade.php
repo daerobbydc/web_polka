@@ -44,23 +44,95 @@ new class extends Component {
 
     public function processAI($query)
     {
-        // Simple mock logic for demonstration
-        // In real app, this could call Gemini API or a database search
-        $query = strtolower($query);
-        $response = "Maaf, saya sedang belajar. Silakan hubungi bagian administrasi untuk informasi lebih lanjut.";
+        // Ambil data dinamis dari Database untuk konteks AI
+        $programs = \App\Models\Program::where('is_active', true)->select('name', 'description')->get()->map(function($p) {
+            return "- {$p->name}: " . strip_tags($p->description);
+        })->implode("\n");
 
-        if (str_contains($query, 'daftar') || str_contains($query, 'pendaftaran')) {
-            $response = "Pendaftaran mahasiswa baru Politeknik Krakatau dapat dilakukan melalui website **pmb.poltekkrakatau.ac.id**. Apakah Anda ingin saya bantu menjelaskan persyaratannya?";
-        } elseif (str_contains($query, 'prodi') || str_contains($query, 'jurusan')) {
-            $response = "Kami memiliki beberapa Program Studi unggulan seperti Teknik Informatika, Teknik Industri, dan Manajemen Bisnis. Anda bisa melihat detailnya di halaman **Program Studi**.";
-        } elseif (str_contains($query, 'lokasi') || str_contains($query, 'alamat')) {
-            $response = "Kampus Politeknik Krakatau berlokasi di **Cilegon, Banten**. Lokasi yang sangat strategis karena dekat dengan kawasan industri besar.";
+        $contacts = \App\Models\ContactInfo::select('type', 'value', 'label')->get()->map(function($c) {
+            return "- {$c->label} ({$c->type}): {$c->value}";
+        })->implode("\n");
+
+        // Ambil basis pengetahuan statis dari JSON
+        $knowledgePath = storage_path('app/chatbot/knowledge.json');
+        $staticKnowledge = \Illuminate\Support\Facades\File::exists($knowledgePath) ? \Illuminate\Support\Facades\File::get($knowledgePath) : '{}';
+
+        // Gabungkan dalam System Instruction agar AI memiliki konteks kampus
+        $systemInstruction = "Anda adalah 'Polka AI', asisten cerdas resmi dari Politeknik Krakatau. " .
+            "Tanggapi pengguna dengan ramah, profesional, dan dalam bahasa Indonesia yang baik.\n\n" .
+            "INFORMASI KAMPUS (BASIS PENGETAHUAN):\n" .
+            $staticKnowledge . "\n\n" .
+            "PROGRAM STUDI YANG TERSEDIA:\n" .
+            $programs . "\n\n" .
+            "KONTAK RESMI:\n" .
+            $contacts . "\n\n" .
+            "INSTRUKSI: Gunakan data di atas untuk menjawab. Jika tidak ada di data, arahkan ke kontak resmi. " .
+            "Jangan memberikan informasi yang bertentangan dengan basis pengetahuan di atas.";
+
+        $groqKey = config('services.groq.key');
+        $geminiKey = config('services.gemini.key');
+        $aiResponse = "";
+
+        try {
+            // Priority 1: GROQ (Sangat Cepat)
+            if ($groqKey) {
+                $messages = [['role' => 'system', 'content' => $systemInstruction]];
+                $history = array_slice($this->messages, -6);
+                foreach ($history as $chat) {
+                    $messages[] = [
+                        'role' => ($chat['role'] === 'user' ? 'user' : 'assistant'),
+                        'content' => $chat['content']
+                    ];
+                }
+
+                $response = \Illuminate\Support\Facades\Http::withoutVerifying()
+                    ->withToken($groqKey)
+                    ->post("https://api.groq.com/openai/v1/chat/completions", [
+                        'model' => config('services.groq.model', 'llama-3.3-70b-versatile'),
+                        'messages' => $messages,
+                        'temperature' => 0.7,
+                        'max_tokens' => 1024,
+                    ]);
+
+                if ($response->successful()) {
+                    $aiResponse = $response->json()['choices'][0]['message']['content'] ?? "";
+                }
+            }
+
+            // Priority 2: Gemini Fallback (Jika Groq gagal atau tidak ada key)
+            if (empty($aiResponse) && $geminiKey) {
+                $contents = [];
+                $history = array_slice($this->messages, -6);
+                foreach ($history as $chat) {
+                    $contents[] = [
+                        'role' => ($chat['role'] === 'user' ? 'user' : 'model'),
+                        'parts' => [['text' => $chat['content']]]
+                    ];
+                }
+
+                $response = \Illuminate\Support\Facades\Http::withoutVerifying()
+                    ->post("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={$geminiKey}", [
+                        'contents' => $contents,
+                        'system_instruction' => ['parts' => [['text' => $systemInstruction]]],
+                        'generationConfig' => ['temperature' => 0.7, 'maxOutputTokens' => 800]
+                    ]);
+
+                if ($response->successful()) {
+                    $aiResponse = $response->json()['candidates'][0]['content']['parts'][0]['text'] ?? "";
+                }
+            }
+
+            // Final Fallback jika semua gagal
+            if (empty($aiResponse)) {
+                $aiResponse = "Maaf, saya sedang tidak bisa terhubung ke otak buatan saya. Silakan hubungi bagian administrasi untuk bantuan langsung.";
+            }
+
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Chatbot Livewire Error: ' . $e->getMessage());
+            $aiResponse = "Maaf, terjadi kesalahan sistem. Silakan coba beberapa saat lagi.";
         }
 
-        // Simulate network delay
-        usleep(800000); 
-
-        $this->messages[] = ['role' => 'bot', 'content' => $response];
+        $this->messages[] = ['role' => 'bot', 'content' => $aiResponse];
         $this->isLoading = false;
         $this->dispatch('scroll-chat');
     }
@@ -80,7 +152,7 @@ new class extends Component {
 x-on:chat-opened.window="scrollBottom()"
 x-on:scroll-chat.window="scrollBottom()"
 class="chatbot-wrapper" 
-style="position: fixed; bottom: 10px; right: 90px; z-index: 1000; font-family: 'Plus Jakarta Sans', sans-serif;">
+style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'Plus Jakarta Sans', sans-serif;">
     
     {{-- Trigger Button --}}
     <button @click="open = !open" 
@@ -92,7 +164,7 @@ style="position: fixed; bottom: 10px; right: 90px; z-index: 1000; font-family: '
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             </svg>
         </div>
-        <div class="trigger-text">Tanya Polka AI</div>
+        {{-- Text hidden via CSS or removed --}}
     </button>
 
     {{-- Chat Window --}}
@@ -110,7 +182,7 @@ style="position: fixed; bottom: 10px; right: 90px; z-index: 1000; font-family: '
         <div class="chatbot-header">
             <div class="header-info">
                 <div class="bot-avatar" style="background: white; border: 2px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 12px;">
-                    <img src="{{ asset('images/mascot.svg') }}" alt="Polka AI" onerror="this.src='{{ asset('favicon.ico') }}'" style="width: 80%; height: 80%; object-fit: contain;">
+                    <img src="{{ asset('images/mascot.svg') }}" alt="Polka AI" onerror="this.onerror=null; this.src='{{ asset('favicon.ico') }}'" style="width: 80%; height: 80%; object-fit: contain;">
                     <span class="status-indicator"></span>
                 </div>
                 <div>

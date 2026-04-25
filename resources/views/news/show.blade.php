@@ -3,6 +3,26 @@
 @section('title', $newsItem->title . ' - ' . ($settings['site_name'] ?? 'Politeknik Krakatau'))
 @section('description', $newsItem->excerpt ?? Str::limit(strip_tags($newsItem->content), 160))
 
+@push('scripts')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ $newsItem->title }}",
+  "image": [
+    "{{ $newsItem->image ? (Str::startsWith($newsItem->image, 'http') ? $newsItem->image : asset('storage/' . $newsItem->image)) : asset('images/og-image.jpg') }}"
+  ],
+  "datePublished": "{{ $newsItem->published_at->toIso8601String() }}",
+  "dateModified": "{{ $newsItem->updated_at->toIso8601String() }}",
+  "author": [{
+      "@type": "Person",
+      "name": "{{ $newsItem->user->name ?? 'Admin' }}",
+      "url": "{{ url('/') }}"
+    }]
+}
+</script>
+@endpush
+
 @section('content')
 {{-- Article Header --}}
 <section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden">

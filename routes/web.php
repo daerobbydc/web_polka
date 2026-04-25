@@ -60,6 +60,8 @@ Route::get('/akademik', [App\Http\Controllers\HomeController::class, 'academic']
 Route::get('/testimoni-alumni', [App\Http\Controllers\HomeController::class, 'testimonials'])->name('testimonials');
 Route::get('/download-center', [App\Http\Controllers\HomeController::class, 'downloads'])->name('downloads.index');
 Route::get('/profil', [App\Http\Controllers\HomeController::class, 'page'])->defaults('slug', 'profil');
+Route::get('/peta-kampus', [App\Http\Controllers\MapController::class, 'index'])->name('map.index');
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
 // API Routes
 Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function () {
@@ -123,12 +125,27 @@ Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'
     ->name('login.post');
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
 
+// Google SSO Routes
+Route::get('/auth/google', [App\Http\Controllers\Auth\SocialiteController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('/auth/google/callback', [App\Http\Controllers\Auth\SocialiteController::class, 'handleGoogleCallback']);
+
 // User Routes (redirect to Next.js frontend for user interface)
 // Note: User interface is handled by Next.js frontend, not Laravel views
 
 // Admin Routes - with audit logging and input sanitization
-Route::prefix('admin')->middleware(['auth', 'role:admin,editor', 'audit', 'sanitize'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanitize'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    // User management routes
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->names([
+        'index' => 'admin.users.index',
+        'create' => 'admin.users.create',
+        'store' => 'admin.users.store',
+        'show' => 'admin.users.show',
+        'edit' => 'admin.users.edit',
+        'update' => 'admin.users.update',
+        'destroy' => 'admin.users.destroy',
+    ]);
 
     // Profile routes
     Route::get('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile.edit');

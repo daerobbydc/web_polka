@@ -18,7 +18,7 @@
     <div id="topBar"
         class="hidden lg:block bg-slate-900 border-b border-white/5 transition-all duration-500 overflow-hidden h-10">
         <div class="w-full max-w-[1400px] mx-auto px-6">
-            <div class="flex justify-between items-center py-2.5 text-[11px] font-medium tracking-wide">
+            <div class="flex justify-between items-center py-1.5 text-[11px] font-medium tracking-wide">
                 <div class="flex items-center gap-8">
                     <a href="tel:{{ preg_replace('/[^0-9]/', '', $contactPhone) }}"
                         class="text-white/40 hover:text-white transition-colors flex items-center gap-2 group/top">
@@ -85,12 +85,12 @@
 
     {{-- Main Navbar --}}
     <nav id="navbar"
-        class="w-full bg-blue-900/95 dark:bg-slate-950/90 backdrop-blur-2xl border-b border-white/5 px-6 md:px-12 py-3 md:py-4 transition-all duration-500 shadow-xl overflow-hidden">
+        class="w-full bg-blue-900/95 dark:bg-slate-950/90 backdrop-blur-2xl border-b border-white/5 px-6 md:px-12 py-1.5 md:py-2 transition-all duration-500 shadow-xl overflow-hidden">
         <div class="w-full max-w-[1400px] mx-auto flex items-center justify-between">
             {{-- Logo with Shine --}}
             <a class="flex items-center gap-4 relative z-[2] group" href="{{ url('/') }}">
                 <div
-                    class="relative w-12 md:w-16 h-12 md:h-16 overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                    class="relative w-10 md:w-14 h-10 md:h-14 overflow-hidden transition-transform duration-500 group-hover:scale-105">
                     {{-- Shine effect div --}}
                     <div
                         class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shine transition-none pointer-events-none">
@@ -99,7 +99,7 @@
                         alt="{{ $siteName }}" class="w-full h-full object-contain" loading="eager">
                 </div>
                 <div class="flex flex-col">
-                    <h1 class="text-lg md:text-2xl font-black text-white leading-none tracking-tighter uppercase">
+                    <h1 class="text-lg md:text-2xl font-black text-white leading-none tracking-tighter uppercase whitespace-nowrap">
                         {{ $siteName }}
                     </h1>
                     <p class="text-[10px] md:text-[11px] text-blue-200/70 font-medium leading-none mt-1.5">
@@ -109,7 +109,7 @@
             </a>
 
             {{-- Desktop Navigation --}}
-            <div class="hidden lg:flex items-center gap-4">
+            <div class="hidden lg:flex items-center gap-x-6 gap-y-2 flex-wrap justify-end">
                 @foreach($menus as $menu)
                     @if($menu->children && $menu->children->count() > 0)
                         @php
@@ -117,8 +117,8 @@
                                 return $child->url == $currentUrl || str_contains($currentUrl, $child->url);
                             }) || $menu->url == $currentUrl;
                         @endphp
-                        <div class="relative group/menu" x-data="{ open: false }" @mouseenter="open = true"
-                            @mouseleave="open = false">
+                        <div class="relative group/menu" x-data="{ open: false }" x-on:mouseenter="open = true"
+                            x-on:mouseleave="open = false">
                             <button
                                 class="flex items-center gap-1.5 py-3 px-5 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm font-bold tracking-tight {{ $isActive ? 'text-white' : '' }}"
                                 type="button">
@@ -153,11 +153,16 @@
                         </a>
                     @endif
                 @endforeach
+                
+                <a href="{{ route('map.index') }}"
+                    class="py-3 px-5 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm font-bold tracking-tight {{ request()->routeIs('map.index') ? 'text-white' : '' }}">
+                    Peta Kampus
+                </a>
 
                 <div class="w-px h-8 bg-white/10 mx-4"></div>
 
                 <a href="https://pmb.polka.ac.id" target="_blank"
-                    class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/25 text-white text-[10px] font-black uppercase tracking-[0.1em] hover:scale-105 active:scale-95 transition-all">
+                    class="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/25 text-white text-[9px] font-black uppercase tracking-[0.1em] hover:scale-105 active:scale-95 transition-all">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
                     </svg>
@@ -249,12 +254,17 @@
                     </li>
                 @endif
             @endforeach
+            <li class="mobile-menu-item">
+                <a class="mobile-menu-link {{ request()->routeIs('map.index') ? 'active' : '' }}" href="{{ route('map.index') }}">
+                    Peta Kampus
+                </a>
+            </li>
         </ul>
     </div>
 </div>
 
 {{-- Spacer for fixed header --}}
-<div class="header-spacer h-[72px] md:h-[112px]"></div>
+<div class="header-spacer h-[56px] md:h-[88px]"></div>
 
 <style>
     /* Mobile menu states */

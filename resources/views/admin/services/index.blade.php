@@ -70,18 +70,7 @@
         </div>
 
         {{-- Alert --}}
-        @if(session('success'))
-            <div
-                class="p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-xl flex items-center gap-3 animate-slide-up">
-                <div
-                    class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                </div>
-                <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">{{ session('success') }}</p>
-            </div>
-        @endif
+        
 
         {{-- Main Table Card --}}
         <div class="card-premium overflow-hidden">
@@ -89,8 +78,7 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800">
-                            <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Layanan & Visual
-                            </th>
+                            <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Layanan & Gambar</th>
                             <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Tautan Cepat
                             </th>
                             <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
@@ -103,9 +91,14 @@
                             <tr class="group hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-all duration-200">
                                 <td class="px-6 py-4">
                                     <div class="flex items-center gap-4">
-                                        <div
-                                            class="w-12 h-12 rounded-xl bg-gradient-to-br {{ $service->bg_color ?: 'from-slate-100 to-slate-200' }} flex items-center justify-center text-xl shadow-sm border border-white dark:border-slate-700 shrink-0">
-                                            {{ $service->icon ?: '🚀' }}
+                                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">
+                                            @if($service->image)
+                                                <img src="{{ asset('storage/' . $service->image) }}" class="w-full h-full object-cover">
+                                            @else
+                                                <div class="w-full h-full flex items-center justify-center text-slate-400 font-bold italic text-[10px]">
+                                                    IMG
+                                                </div>
+                                            @endif
                                         </div>
                                         <div class="flex flex-col min-w-0">
                                             <span
@@ -206,3 +199,4 @@
         </div>
     </div>
 @endsection
+

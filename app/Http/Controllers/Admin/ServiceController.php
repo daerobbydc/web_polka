@@ -37,16 +37,18 @@ class ServiceController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|string|max:10',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'href' => 'nullable|string|max:255',
-            'color' => 'required|string|max:50',
-            'bg_color' => 'required|string|max:50',
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
-        $data = $request->all();
+        $data = $request->except(['image', 'icon', 'color', 'bg_color']);
         $data['slug'] = Str::slug($request->title);
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('services', 'public');
+        }
 
         Service::create($data);
 
@@ -78,17 +80,23 @@ class ServiceController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|string|max:10',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
             'href' => 'nullable|string|max:255',
-            'color' => 'required|string|max:50',
-            'bg_color' => 'required|string|max:50',
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'boolean',
         ]);
 
         $service = Service::findOrFail($id);
-        $data = $request->all();
+        $data = $request->except(['image', 'icon', 'color', 'bg_color']);
         $data['slug'] = Str::slug($request->title);
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($service->image && \Storage::disk('public')->exists($service->image)) {
+                \Storage::disk('public')->delete($service->image);
+            }
+            $data['image'] = $request->file('image')->store('services', 'public');
+        }
 
         $service->update($data);
 

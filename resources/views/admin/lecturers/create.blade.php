@@ -4,6 +4,11 @@
 @section('page-title', 'Tambah Data Dosen')
 
 @push('styles')
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+<style>
+    .cropper-view-box, .cropper-face { border-radius: 50%; }
+    .cropper-container { border-radius: 1rem; overflow: hidden; }
+</style>
 @endpush
 
 
@@ -42,6 +47,7 @@
 
     <form id="lecturerForm" method="POST" action="{{ route('admin.lecturers.store') }}" enctype="multipart/form-data" class="space-y-8">
         @csrf
+        <input type="hidden" name="cropped_image" id="cropped_image">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {{-- Personal & Academic Column --}}
@@ -148,6 +154,39 @@
                         </div>
                     </div>
                 </div>
+
+                {{-- Academic Profiles --}}
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center mr-3 text-amber-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white">Profil Akademik (URL)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="sinta_url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">SINTA Profile URL</label>
+                            <input type="url" name="sinta_url" id="sinta_url" value="{{ old('sinta_url') }}" 
+                                   class="input-premium" placeholder="https://sinta.kemdikbud.go.id/authors/detail/...">
+                            @error('sinta_url') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="scholar_url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Google Scholar URL</label>
+                            <input type="url" name="scholar_url" id="scholar_url" value="{{ old('scholar_url') }}" 
+                                   class="input-premium" placeholder="https://scholar.google.com/citations?user=...">
+                            @error('scholar_url') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="scopus_url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Scopus Profile URL</label>
+                            <input type="url" name="scopus_url" id="scopus_url" value="{{ old('scopus_url') }}" 
+                                   class="input-premium" placeholder="https://www.scopus.com/authid/detail.uri?authorId=...">
+                            @error('scopus_url') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+                </div>
             </div>
 
             {{-- Sidebar --}}
@@ -211,18 +250,165 @@
 
     </form>
 </div>
+
+{{-- Cropper Modal --}}
+<div id="cropperModal" class="fixed inset-0 z-[100] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen p-4 text-center sm:p-0">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" aria-hidden="true"></div>
+        
+        <div class="relative inline-block align-middle bg-white dark:bg-slate-800 rounded-[2.5rem] text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-2xl sm:w-full border border-white/20">
+            <div class="bg-white dark:bg-slate-800 px-6 pt-8 pb-4 sm:px-10">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-800 dark:text-white tracking-tight">Sesuaikan Posisi Foto</h3>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Geser dan perbesar untuk posisi terbaik</p>
+                    </div>
+                    <button type="button" onclick="closeCropper()" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="relative w-full aspect-square bg-slate-100 dark:bg-slate-900 rounded-[2rem] overflow-hidden border-2 border-slate-100 dark:border-slate-700">
+                    <img id="cropperImage" class="max-w-full block">
+                </div>
+            </div>
+            <div class="bg-slate-50/50 dark:bg-slate-900/40 px-6 py-8 sm:px-10 flex flex-col sm:flex-row-reverse gap-4">
+                <button type="button" onclick="cropImage()" class="px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl transition-all shadow-xl shadow-blue-500/25 active:scale-95 text-sm">
+                    Terapkan & Simpan Foto
+                </button>
+                <button type="button" onclick="closeCropper()" class="px-8 py-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-all text-sm">
+                    Batalkan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        let formChanged = false;
-        const form = document.querySelector('form');
+(function() {
+    let cropper = null;
+    const photoInput = document.getElementById('photo');
+    const cropperModal = document.getElementById('cropperModal');
+    const cropperImage = document.getElementById('cropperImage');
+    const croppedInput = document.getElementById('cropped_image');
+    
+    // Find buttons
+    const btnCrop = document.querySelector('button[onclick="cropImage()"]') || document.querySelector('#cropperModal button.bg-blue-600');
+    const btnClose = document.querySelectorAll('button[onclick="closeCropper()"]');
+
+    // Remove inline onclick to avoid conflicts
+    if (btnCrop) btnCrop.removeAttribute('onclick');
+    btnClose.forEach(btn => btn.removeAttribute('onclick'));
+
+    photoInput.addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (files && files.length > 0) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                // Set image source
+                cropperImage.src = event.target.result;
+                
+                // Show modal
+                cropperModal.classList.remove('hidden');
+                
+                // Initialize cropper after image loads
+                cropperImage.onload = function() {
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+                    
+                    cropper = new Cropper(cropperImage, {
+                        aspectRatio: 1,
+                        viewMode: 1,
+                        dragMode: 'move',
+                        autoCropArea: 1,
+                        restore: false,
+                        guides: true,
+                        center: true,
+                        highlight: false,
+                        cropBoxMovable: true,
+                        cropBoxResizable: true,
+                        toggleDragModeOnDblclick: false,
+                        ready: function() {
+                            console.log('Cropper ready');
+                        }
+                    });
+                };
+            };
+            reader.readAsDataURL(files[0]);
+        }
+    });
+
+    function closeCropper() {
+        cropperModal.classList.add('hidden');
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+        photoInput.value = '';
+    }
+
+    function cropImage() {
+        console.log('Attempting to crop...');
+        if (!cropper) {
+            console.error('Cropper not initialized');
+            return;
+        }
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 800,
+            height: 800,
+            imageSmoothingQuality: 'high'
+        });
+        
+        if (!canvas) {
+            alert('Gagal mengambil data gambar. Silakan coba lagi.');
+            return;
+        }
+
+        const base64Image = canvas.toDataURL('image/png');
+        if (croppedInput) {
+            croppedInput.value = base64Image;
+        }
+        
+        // Update Alpine/Preview
+        const alpineEl = document.querySelector('[x-data]');
+        if (alpineEl) {
+            if (window.Alpine && Alpine.$data) {
+                Alpine.$data(alpineEl).photoPreview = base64Image;
+            } else if (alpineEl.__x) {
+                alpineEl.__x.$data.photoPreview = base64Image;
+            } else {
+                const previewImg = alpineEl.querySelector('img');
+                if (previewImg) previewImg.src = base64Image;
+            }
+        }
+
+        closeCropper();
+        console.log('Crop successful');
+    }
+
+    // Attach events
+    if (btnCrop) btnCrop.addEventListener('click', cropImage);
+    btnClose.forEach(btn => btn.addEventListener('click', closeCropper));
+
+    // Expose to window just in case
+    window.cropImage = cropImage;
+    window.closeCropper = closeCropper;
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+    let formChanged = false;
+    const form = document.querySelector('form');
+    if (form) {
         form.addEventListener('input', () => formChanged = true);
         window.addEventListener('beforeunload', (e) => {
             if (formChanged) { e.preventDefault(); e.returnValue = ''; }
         });
         form.addEventListener('submit', () => formChanged = false);
-    });
+    }
+});
 </script>
 @endpush

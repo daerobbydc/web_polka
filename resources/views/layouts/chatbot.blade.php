@@ -7,12 +7,13 @@
         background: linear-gradient(135deg, #1e3a8a, #3b82f6);
         color: white;
         border: none;
-        padding: 12px 20px;
-        border-radius: 50px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
         cursor: pointer;
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: center;
         box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
         transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
@@ -23,8 +24,7 @@
     }
 
     .trigger-text {
-        font-weight: 600;
-        font-size: 14px;
+        display: none;
     }
 
     /* Window Styles */
@@ -253,7 +253,7 @@
         .chatbot-wrapper {
             bottom: 20px;
             right: 20px;
-            left: 20px;
+            left: auto; /* Remove full width */
         }
         
         #aiChatbot {
@@ -262,8 +262,9 @@
         }
 
         .chatbot-trigger {
-            width: 100%;
-            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
         }
 
         .chatbot-window {

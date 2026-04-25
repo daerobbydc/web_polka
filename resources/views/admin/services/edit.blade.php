@@ -3,8 +3,6 @@
 @section('title', 'Edit Layanan - Politeknik Krakatau')
 @section('page-title', 'Edit Layanan')
 
-
-
 @section('content')
 <div class="max-w-6xl mx-auto pb-20">
     {{-- Header --}}
@@ -38,11 +36,9 @@
         </div>
     </div>
 
-    <form id="serviceForm" method="POST" action="{{ route('admin.services.update', $service) }}" class="space-y-8" x-data="{ 
-        icon: '{{ $service->icon }}',
+    <form id="serviceForm" method="POST" action="{{ route('admin.services.update', $service) }}" enctype="multipart/form-data" class="space-y-8" x-data="{ 
         title: '{{ $service->title }}',
-        color: '{{ $service->color }}',
-        bgColor: '{{ $service->bg_color }}'
+        imageUrl: '{{ $service->image ? asset('storage/' . $service->image) : '' }}'
     }">
         @csrf
         @method('PUT')
@@ -58,10 +54,19 @@
                                class="input-premium text-lg font-bold" required>
                     </div>
 
-                    <div class="mb-6">
-                        <label for="href" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Link Tujuan</label>
-                        <input type="url" name="href" id="href" value="{{ old('href', $service->href) }}" 
-                               class="input-premium">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="href" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Link Tujuan</label>
+                            <input type="url" name="href" id="href" value="{{ old('href', $service->href) }}" 
+                                   class="input-premium">
+                        </div>
+                        <div>
+                            <label for="image" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Gambar Baru (Opsional)</label>
+                            <input type="file" name="image" id="image" accept="image/*"
+                                   @change="const file = $event.target.files[0]; if(file) { const reader = new FileReader(); reader.onload = (e) => imageUrl = e.target.result; reader.readAsDataURL(file); }"
+                                   class="input-premium text-xs">
+                            @error('image') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
                     </div>
 
                     <div>
@@ -74,9 +79,14 @@
                 <div class="bg-slate-100 dark:bg-slate-900/40 rounded-xl p-10 border border-slate-200 border-dashed dark:border-slate-700 flex flex-col items-center">
                     <span class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-8">Preview Kartu</span>
                     
-                    <div :class="'w-64 p-6 rounded-xl shadow-xl transition-all duration-300 bg-gradient-to-br ' + bgColor">
-                        <div :class="'w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4 shadow-sm bg-gradient-to-br ' + color">
-                            <span x-text="icon"></span>
+                    <div class="w-64 p-6 rounded-xl shadow-xl transition-all duration-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4 shadow-sm overflow-hidden bg-slate-100 dark:bg-slate-900">
+                            <template x-if="imageUrl">
+                                <img :src="imageUrl" class="w-full h-full object-cover">
+                            </template>
+                            <template x-if="!imageUrl">
+                                <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            </template>
                         </div>
                         <h4 class="font-bold text-slate-800 mb-1" x-text="title"></h4>
                         <p class="text-xs text-slate-600 line-clamp-2">{{ $service->description }}</p>
@@ -86,42 +96,6 @@
 
             {{-- Sidebar --}}
             <div class="lg:col-span-4 space-y-6">
-                {{-- Styling --}}
-                <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700">
-                    <h3 class="font-bold text-slate-800 dark:text-white mb-6 text-sm">Visual & Identitas</h3>
-                    
-                    <div class="space-y-6">
-                        <div>
-                            <label for="icon" class="block text-xs font-bold text-slate-400 uppercase mb-2">Icon (Emoji)</label>
-                            <input type="text" name="icon" id="icon" x-model="icon" maxlength="10" 
-                                   class="input-premium text-center text-2xl py-2">
-                        </div>
-
-                        <div>
-                            <label for="color" class="block text-xs font-bold text-slate-400 uppercase mb-2">Warna Ikon</label>
-                            <select name="color" id="color" x-model="color" class="input-premium text-sm">
-                                <option value="from-blue-500 to-blue-600">Biru Elektrik</option>
-                                <option value="from-emerald-500 to-emerald-600">Hijau Zamrud</option>
-                                <option value="from-violet-500 to-violet-600">Ungu Royal</option>
-                                <option value="from-rose-500 to-rose-600">Merah Rose</option>
-                                <option value="from-amber-500 to-orange-500">Amber Glow</option>
-                            </option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="bg_color" class="block text-xs font-bold text-slate-400 uppercase mb-2">Warna Background</label>
-                            <select name="bg_color" id="bg_color" x-model="bgColor" class="input-premium text-sm">
-                                <option value="from-blue-50 to-blue-100">Soft Blue</option>
-                                <option value="from-emerald-50 to-emerald-100">Soft Green</option>
-                                <option value="from-violet-50 to-violet-100">Soft Purple</option>
-                                <option value="from-rose-50 to-rose-100">Soft Red</option>
-                                <option value="from-amber-50 to-amber-100">Soft Amber</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
                 {{-- Status Card --}}
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 text-center">
                     <label for="sort_order" class="block text-xs font-bold text-slate-400 uppercase mb-2">Urutan Tampil</label>
@@ -137,9 +111,6 @@
                 </div>
             </div>
         </div>
-
-
-
     </form>
 </div>
 @endsection
@@ -156,4 +127,3 @@
     });
 </script>
 @endpush
-

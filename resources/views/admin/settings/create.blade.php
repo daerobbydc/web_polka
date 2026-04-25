@@ -17,6 +17,9 @@
         </a>
     </div>
 
+    {{-- Alert --}}
+    
+
     <div class="card-premium p-8">
         <form action="{{ route('admin.settings.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
             @csrf
@@ -196,3 +199,4 @@
     });
 </script>
 @endpush
+

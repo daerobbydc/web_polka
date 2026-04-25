@@ -45,6 +45,11 @@
         @endforeach
     </div>
 
+    {{-- Alert --}}
+    
+
+    
+
     {{-- Main Content Card --}}
     <div class="card-premium overflow-hidden">
         <form id="settings-update-form" action="{{ route('admin.settings.update-all') }}" method="POST" enctype="multipart/form-data">
@@ -173,3 +178,4 @@
     }
 </script>
 @endsection
+

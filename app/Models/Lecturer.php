@@ -21,6 +21,9 @@ class Lecturer extends Model
         'education',
         'bio',
         'photo',
+        'sinta_url',
+        'scholar_url',
+        'scopus_url',
         'is_active',
     ];
 
@@ -35,7 +38,7 @@ class Lecturer extends Model
     ];
 
     // Accessor untuk format gender
-    protected function gender(): Attribute
+    public function gender(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => match($value) {
@@ -46,11 +49,12 @@ class Lecturer extends Model
         );
     }
 
-    // Accessor untuk photo URL
-    protected function photoUrl(): Attribute
+    public function photoUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->photo ? asset('storage/' . $this->photo) : asset('images/default-avatar.png')
+            get: fn () => $this->photo 
+                ? asset('storage/' . $this->photo) 
+                : 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=004aad&color=fff&size=256'
         );
     }
 

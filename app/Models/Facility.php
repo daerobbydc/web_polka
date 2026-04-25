@@ -11,9 +11,13 @@ class Facility extends Model
         'slug',
         'description',
         'icon',
+        'image',
         'features',
         'color',
         'bg_color',
+        'latitude',
+        'longitude',
+        'location_name',
         'sort_order',
         'is_active',
     ];

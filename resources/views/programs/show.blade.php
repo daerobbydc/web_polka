@@ -3,6 +3,25 @@
 @section('title', $program->name . ' - ' . ($settings['site_name'] ?? 'Politeknik Krakatau'))
 @section('description', Str::limit($program->description, 160))
 
+@push('scripts')
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "{{ $program->name }}",
+  "description": "{{ Str::limit(strip_tags($program->description), 200) }}",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "{{ $settings['site_name'] ?? 'Politeknik Krakatau' }}",
+    "sameAs": "{{ url('/') }}"
+  },
+  "courseCode": "{{ $program->slug }}",
+  "educationalCredentialAwarded": "{{ $program->degree }}",
+  "occupationalCategory": "{{ $program->career_prospects ? Str::limit(strip_tags($program->career_prospects), 100) : '' }}"
+}
+</script>
+@endpush
+
 @section('content')
 {{-- Program Header --}}
 <section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden">

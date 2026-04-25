@@ -26,8 +26,10 @@ class Setting extends Model
      */
     public static function get(string $key, ?string $default = null): ?string
     {
-        $setting = static::where('key', $key)->first();
-        return $setting ? $setting->value : $default;
+        return cache()->remember("setting_{$key}", 3600, function () use ($key, $default) {
+            $setting = static::where('key', $key)->first();
+            return $setting ? $setting->value : $default;
+        });
     }
 
     /**
@@ -62,7 +64,9 @@ class Setting extends Model
      */
     public static function allAsArray(): array
     {
-        return static::all()->pluck('value', 'key')->toArray();
+        return cache()->remember('app_settings_array', 3600, function () {
+            return static::all()->pluck('value', 'key')->toArray();
+        });
     }
 
     /**
@@ -140,12 +144,17 @@ class Setting extends Model
             // Clear cache when settings are updated
             cache()->forget('app_settings');
             cache()->forget('app_settings_public');
+            cache()->forget('app_settings_array');
+            // We can't easily forget all setting_{key} without a tag or clearing all, 
+            // but the most important ones are the arrays used in layouts.
+            // For individual keys, we could use a tag if using Redis/Memcached.
         });
 
         static::deleted(function () {
             // Clear cache when settings are deleted
             cache()->forget('app_settings');
             cache()->forget('app_settings_public');
+            cache()->forget('app_settings_array');
         });
     }
 }

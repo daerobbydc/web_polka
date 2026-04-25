@@ -39,14 +39,7 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-4 rounded-xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <p class="text-emerald-800 dark:text-emerald-400 font-semibold">{{ session('success') }}</p>
-        </div>
-    @endif
+    
 
     {{-- Main Table --}}
     <div class="card-premium overflow-hidden">
@@ -160,4 +153,5 @@
     </div>
 </div>
 @endsection
+
 

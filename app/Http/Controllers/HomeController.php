@@ -7,6 +7,7 @@ use App\Models\Program;
 use App\Models\Partner;
 use App\Models\Service;
 use App\Models\Facility;
+use App\Models\Lecturer;
 use App\Models\Setting;
 use App\Models\AlumniTestimonial;
 use App\Models\Page;
@@ -40,6 +41,11 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $lecturers = Lecturer::where('is_active', true)
+            ->orderBy('name')
+            ->take(8)
+            ->get();
+
         $statistics = $this->getStatistics();
         $settings = $this->getPublicSettings();
         $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->take(6)->get();
@@ -49,6 +55,7 @@ class HomeController extends Controller
             'partners',
             'services',
             'facilities',
+            'lecturers',
             'statistics',
             'settings',
             'testimonials'
@@ -81,6 +88,9 @@ class HomeController extends Controller
             ->get();
 
         $settings = $this->getPublicSettings();
+        
+        // Increment view count
+        $newsItem->increment('views');
 
         return view('news.show', compact('newsItem', 'relatedNews', 'settings'));
     }
@@ -197,6 +207,9 @@ class HomeController extends Controller
 
         $settings = $this->getPublicSettings();
 
+        // Increment view count
+        $page->increment('views');
+
         return view('pages.show', compact('page', 'settings'));
     }
 
@@ -234,13 +247,6 @@ class HomeController extends Controller
      */
     private function getPublicSettings()
     {
-        $settings = Setting::all();
-        $result = [];
-
-        foreach ($settings as $setting) {
-            $result[$setting->key] = $setting->value;
-        }
-
-        return $result;
+        return Setting::allAsArray();
     }
 }

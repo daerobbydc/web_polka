@@ -66,13 +66,26 @@ class LecturerController extends Controller
             'education' => 'nullable|string|max:100',
             'bio' => 'nullable|string|max:1000',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'sinta_url' => 'nullable|url|max:255',
+            'scholar_url' => 'nullable|url|max:255',
+            'scopus_url' => 'nullable|url|max:255',
             'is_active' => 'boolean',
         ]);
 
-        $data = $request->except('photo');
+        $data = $request->except(['photo', 'cropped_image']);
         $data['is_active'] = $request->has('is_active');
 
-        if ($request->hasFile('photo')) {
+        // Handle Cropped Image (Base64)
+        if ($request->filled('cropped_image')) {
+            $image_data = $request->input('cropped_image');
+            $image_array_1 = explode(";", $image_data);
+            $image_array_2 = explode(",", $image_array_1[1]);
+            $data_decoded = base64_decode($image_array_2[1]);
+            
+            $image_name = 'lecturers/' . time() . '.png';
+            Storage::disk('public')->put($image_name, $data_decoded);
+            $data['photo'] = $image_name;
+        } elseif ($request->hasFile('photo')) {
             $data['photo'] = $request->file('photo')->store('lecturers', 'public');
         }
 
@@ -121,13 +134,31 @@ class LecturerController extends Controller
             'education' => 'nullable|string|max:100',
             'bio' => 'nullable|string|max:1000',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'sinta_url' => 'nullable|url|max:255',
+            'scholar_url' => 'nullable|url|max:255',
+            'scopus_url' => 'nullable|url|max:255',
             'is_active' => 'boolean',
         ]);
 
-        $data = $request->except('photo');
+        $data = $request->except(['photo', 'cropped_image']);
         $data['is_active'] = $request->has('is_active');
 
-        if ($request->hasFile('photo')) {
+        // Handle Cropped Image (Base64)
+        if ($request->filled('cropped_image')) {
+            // Delete old photo if exists
+            if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
+                Storage::disk('public')->delete($lecturer->photo);
+            }
+
+            $image_data = $request->input('cropped_image');
+            $image_array_1 = explode(";", $image_data);
+            $image_array_2 = explode(",", $image_array_1[1]);
+            $data_decoded = base64_decode($image_array_2[1]);
+            
+            $image_name = 'lecturers/' . time() . '.png';
+            Storage::disk('public')->put($image_name, $data_decoded);
+            $data['photo'] = $image_name;
+        } elseif ($request->hasFile('photo')) {
             // Delete old photo if exists
             if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
                 Storage::disk('public')->delete($lecturer->photo);

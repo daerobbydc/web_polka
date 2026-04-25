@@ -18,10 +18,12 @@ class Page extends Model
         'status',
         'is_homepage',
         'sort_order',
+        'views',
     ];
 
     protected $casts = [
         'is_homepage' => 'boolean',
+        'views' => 'integer',
     ];
 
     /**

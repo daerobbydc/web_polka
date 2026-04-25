@@ -44,21 +44,13 @@
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </div>
             <div>
-                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Draft / Review</p>
-                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ $news->where('is_published', false)->count() }}</h4>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Pembaca</p>
+                <h4 class="text-2xl font-black text-slate-800 dark:text-white">{{ number_format($news->sum('views')) }}</h4>
             </div>
         </div>
     </div>
 
-    {{-- Alert --}}
-    @if(session('success'))
-        <div class="p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-xl flex items-center gap-3 animate-slide-up">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">{{ session('success') }}</p>
-        </div>
-    @endif
+
 
     {{-- Main Table Card --}}
     <div class="card-premium overflow-hidden">
@@ -68,6 +60,7 @@
                     <tr class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800">
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Artikel & Preview</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Views</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Author</th>
                         <th class="px-6 py-5 text-xs font-bold text-slate-400 uppercase tracking-wider">Tanggal</th>
                         <th class="px-6 py-5 text-right text-xs font-bold text-slate-400 uppercase tracking-wider">Aksi</th>
@@ -103,6 +96,9 @@
                                         Drafting
                                     </span>
                                 @endif
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="text-xs font-black text-slate-700 dark:text-slate-300">{{ number_format($item->views) }}</span>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-2">

@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    <form id="facilityForm" method="POST" action="{{ route('admin.facilities.store') }}" class="space-y-8">
+    <form id="facilityForm" method="POST" action="{{ route('admin.facilities.store') }}" enctype="multipart/form-data" class="space-y-8">
         @csrf
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -46,7 +46,7 @@
                 {{-- Base Card --}}
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-                        <div class="md:col-span-3">
+                        <div class="md:col-span-2">
                             <label for="title" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Fasilitas</label>
                             <input type="text" name="title" id="title" value="{{ old('title') }}" 
                                    class="input-premium text-lg font-bold" 
@@ -54,11 +54,11 @@
                             @error('title') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
 
-                        <div>
-                            <label for="icon" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Icon Emoji</label>
-                            <input type="text" name="icon" id="icon" value="{{ old('icon', '🏢') }}" 
-                                   class="input-premium text-center text-2xl" 
-                                   maxlength="5" required>
+                        <div class="md:col-span-2">
+                            <label for="image" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Gambar Fasilitas</label>
+                            <input type="file" name="image" id="image" accept="image/*"
+                                   class="input-premium text-xs" required>
+                            @error('image') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
@@ -79,39 +79,7 @@
                     </div>
                 </div>
 
-                {{-- Visual Styling Card --}}
-                <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
-                    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-6 flex items-center">
-                        <svg class="w-6 h-6 mr-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.172-1.172a4 4 0 115.656 5.656l-1.172 1.172m-3.536-3.536l-1.172-1.172m3.536 3.536l1.172 1.172m-3.536-3.536l1.172 1.172"/></svg>
-                        Tema & Warna Visual
-                    </h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <label for="color" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Warna Aksen (Gradient)</label>
-                            <select name="color" id="color" class="input-premium" required>
-                                <option value="from-blue-500 to-blue-600">Biru (Default)</option>
-                                <option value="from-emerald-500 to-emerald-600">Emerald</option>
-                                <option value="from-purple-500 to-purple-600">Purple</option>
-                                <option value="from-rose-500 to-rose-600">Rose</option>
-                                <option value="from-amber-500 to-orange-600">Amber</option>
-                                <option value="from-indigo-500 to-indigo-600">Indigo</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="bg_color" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Warna Latar (Soft)</label>
-                            <select name="bg_color" id="bg_color" class="input-premium" required>
-                                <option value="from-blue-50 to-blue-100">Biru Muda</option>
-                                <option value="from-emerald-50 to-emerald-100">Emerald Muda</option>
-                                <option value="from-purple-50 to-purple-100">Purple Muda</option>
-                                <option value="from-rose-50 to-rose-100">Rose Muda</option>
-                                <option value="from-amber-50 to-orange-100">Amber Muda</option>
-                                <option value="from-indigo-50 to-indigo-100">Indigo Muda</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </div>
+             </div>
 
             {{-- Sidebar --}}
             <div class="lg:col-span-4 space-y-6">
@@ -145,7 +113,9 @@
                     <h3 class="font-bold text-slate-800 dark:text-white mb-4 relative">Live Preview</h3>
                     
                     <div class="p-6 rounded-[2rem] bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 h-40 flex flex-col items-center justify-center text-center">
-                        <div id="preview-icon" class="text-4xl mb-3">🏢</div>
+                        <div id="preview-icon" class="w-16 h-16 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center mb-3 overflow-hidden">
+                            <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        </div>
                         <h4 id="preview-title" class="font-black text-slate-800 dark:text-white truncate w-full">Nama Fasilitas</h4>
                         <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Status: Aktif</p>
                     </div>
@@ -163,6 +133,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         const titleInput = document.getElementById('title');
         const iconInput = document.getElementById('icon');
+        const imageInput = document.getElementById('image');
         const previewTitle = document.getElementById('preview-title');
         const previewIcon = document.getElementById('preview-icon');
 
@@ -170,8 +141,15 @@
             previewTitle.textContent = e.target.value || 'Nama Fasilitas';
         });
 
-        iconInput.addEventListener('input', (e) => {
-            previewIcon.textContent = e.target.value || '🏢';
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewIcon.innerHTML = `<img src="${e.target.result}" class="w-16 h-16 object-cover rounded-xl shadow-md">`;
+                }
+                reader.readAsDataURL(file);
+            }
         });
 
         // Prevention

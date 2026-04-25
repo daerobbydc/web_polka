@@ -3,8 +3,6 @@
 @section('title', 'Edit Fasilitas - Politeknik Krakatau')
 @section('page-title', 'Edit Fasilitas')
 
-
-
 @section('content')
 <div class="max-w-6xl mx-auto pb-20">
     {{-- Sticky Top Header --}}
@@ -37,7 +35,7 @@
         </div>
     </div>
 
-    <form id="facilityForm" method="POST" action="{{ route('admin.facilities.update', $facility) }}" class="space-y-8">
+    <form id="facilityForm" method="POST" action="{{ route('admin.facilities.update', $facility) }}" enctype="multipart/form-data" class="space-y-8">
         @csrf
         @method('PUT')
 
@@ -46,16 +44,17 @@
             <div class="lg:col-span-8 space-y-6">
                 {{-- Base Card --}}
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-                        <div class="md:col-span-3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
                             <label for="title" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Fasilitas</label>
                             <input type="text" name="title" id="title" value="{{ old('title', $facility->title) }}" 
                                    class="input-premium text-lg font-bold" required>
                         </div>
                         <div>
-                            <label for="icon" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Icon Emoji</label>
-                            <input type="text" name="icon" id="icon" value="{{ old('icon', $facility->icon) }}" 
-                                   class="input-premium text-center text-2xl" maxlength="5" required>
+                            <label for="image" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Gambar Baru (Opsional)</label>
+                            <input type="file" name="image" id="image" accept="image/*"
+                                   class="input-premium text-xs">
+                            @error('image') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
                     </div>
 
@@ -70,25 +69,46 @@
                     </div>
                 </div>
 
-                {{-- Visuals --}}
+                {{-- Map & Visual Card --}}
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
-                    <h3 class="font-bold text-slate-800 dark:text-white mb-6">Visual Identitas</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <h3 class="text-lg font-black text-slate-800 dark:text-white mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Pengaturan Peta & Visual
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                         <div>
-                            <label for="color" class="block text-xs font-bold text-slate-400 uppercase mb-3 text-center">Warna Aksen</label>
-                            <select name="color" id="color" class="input-premium">
-                                <option value="from-blue-500 to-blue-600" {{ old('color', $facility->color) == 'from-blue-500 to-blue-600' ? 'selected' : '' }}>Biru</option>
-                                <option value="from-emerald-500 to-emerald-600" {{ old('color', $facility->color) == 'from-emerald-500 to-emerald-600' ? 'selected' : '' }}>Hijau</option>
-                                <option value="from-purple-500 to-purple-600" {{ old('color', $facility->color) == 'from-purple-500 to-purple-600' ? 'selected' : '' }}>Ungu</option>
-                            </select>
+                            <label for="latitude" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Latitude</label>
+                            <input type="text" name="latitude" id="latitude" value="{{ old('latitude', $facility->latitude) }}" class="input-premium" placeholder="-5.99xx">
                         </div>
                         <div>
-                            <label for="bg_color" class="block text-xs font-bold text-slate-400 uppercase mb-3 text-center">Warna Latar</label>
-                            <select name="bg_color" id="bg_color" class="input-premium">
-                                <option value="from-blue-50 to-blue-100" {{ old('bg_color', $facility->bg_color) == 'from-blue-50 to-blue-100' ? 'selected' : '' }}>Biru Muda</option>
-                                <option value="from-emerald-50 to-emerald-100" {{ old('bg_color', $facility->bg_color) == 'from-emerald-50 to-emerald-100' ? 'selected' : '' }}>Hijau Muda</option>
-                                <option value="from-purple-50 to-purple-100" {{ old('bg_color', $facility->bg_color) == 'from-purple-50 to-purple-100' ? 'selected' : '' }}>Ungu Muda</option>
-                            </select>
+                            <label for="longitude" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Longitude</label>
+                            <input type="text" name="longitude" id="longitude" value="{{ old('longitude', $facility->longitude) }}" class="input-premium" placeholder="106.02xx">
+                        </div>
+                        <div>
+                            <label for="location_name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Nama Lokasi</label>
+                            <input type="text" name="location_name" id="location_name" value="{{ old('location_name', $facility->location_name) }}" class="input-premium" placeholder="Sayap Barat, Lt. 2">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="icon" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Icon Class (FontAwesome)</label>
+                            <input type="text" name="icon" id="icon" value="{{ old('icon', $facility->icon) }}" class="input-premium" placeholder="fas fa-university">
+                        </div>
+                        <div>
+                            <label for="color" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Warna Utama</label>
+                            <div class="flex gap-2">
+                                <input type="color" name="color" id="color" value="{{ old('color', $facility->color ?? '#3b82f6') }}" class="h-12 w-12 rounded-lg border-2 border-slate-200 dark:border-slate-700 cursor-pointer">
+                                <input type="text" value="{{ old('color', $facility->color ?? '#3b82f6') }}" class="input-premium flex-1 font-mono text-sm uppercase" readonly>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="bg_color" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Warna Latar (Soft)</label>
+                            <div class="flex gap-2">
+                                <input type="color" name="bg_color" id="bg_color" value="{{ old('bg_color', $facility->bg_color ?? '#eff6ff') }}" class="h-12 w-12 rounded-lg border-2 border-slate-200 dark:border-slate-700 cursor-pointer">
+                                <input type="text" value="{{ old('bg_color', $facility->bg_color ?? '#eff6ff') }}" class="input-premium flex-1 font-mono text-sm uppercase" readonly>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -120,16 +140,24 @@
                 </div>
 
                 {{-- Live Preview Mockup --}}
-                <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 text-center relative overflow-hidden h-48 flex flex-col items-center justify-center">
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 text-center relative overflow-hidden h-64 flex flex-col items-center justify-center">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full -mr-12 -mt-12 blur-2xl"></div>
-                    <div id="preview-icon" class="text-5xl mb-3">{{ $facility->icon }}</div>
+                    <div id="preview-icon" class="w-20 h-20 rounded-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center mb-4 overflow-hidden border-4 border-white dark:border-slate-700 shadow-xl transition-all duration-500">
+                        @if($facility->image)
+                            <img src="{{ asset('storage/' . $facility->image) }}" class="w-full h-full object-cover">
+                        @else
+                            <i class="{{ $facility->icon ?? 'fas fa-building' }} text-2xl text-slate-400"></i>
+                        @endif
+                    </div>
                     <h4 id="preview-title" class="font-black text-slate-800 dark:text-white text-lg truncate w-full px-4">{{ $facility->title }}</h4>
-                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Status: Terdaftar</p>
+                    <p id="preview-loc" class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">{{ $facility->location_name ?? 'Lokasi belum diatur' }}</p>
+                    <div class="mt-4 flex gap-2">
+                        <div id="color-dot" class="w-3 h-3 rounded-full" style="background: {{ $facility->color ?? '#3b82f6' }}"></div>
+                        <div id="bg-dot" class="w-3 h-3 rounded-full" style="background: {{ $facility->bg_color ?? '#eff6ff' }}"></div>
+                    </div>
                 </div>
             </div>
         </div>
-
-
     </form>
 </div>
 @endsection
@@ -138,12 +166,47 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const titleInput = document.getElementById('title');
+        const imageInput = document.getElementById('image');
         const iconInput = document.getElementById('icon');
+        const locInput = document.getElementById('location_name');
+        const colorInput = document.getElementById('color');
+        const bgColorInput = document.getElementById('bg_color');
+
         const previewTitle = document.getElementById('preview-title');
         const previewIcon = document.getElementById('preview-icon');
+        const previewLoc = document.getElementById('preview-loc');
+        const colorDot = document.getElementById('color-dot');
+        const bgDot = document.getElementById('bg-dot');
 
         titleInput.addEventListener('input', (e) => previewTitle.textContent = e.target.value || 'Nama Fasilitas');
-        iconInput.addEventListener('input', (e) => previewIcon.textContent = e.target.value || '🏢');
+        locInput.addEventListener('input', (e) => previewLoc.textContent = e.target.value || 'Lokasi belum diatur');
+        
+        iconInput.addEventListener('input', (e) => {
+            if (!imageInput.files[0]) {
+                previewIcon.innerHTML = `<i class="${e.target.value || 'fas fa-building'} text-2xl text-slate-400"></i>`;
+            }
+        });
+
+        colorInput.addEventListener('input', (e) => {
+            colorDot.style.background = e.target.value;
+            e.target.nextElementSibling.value = e.target.value;
+        });
+
+        bgColorInput.addEventListener('input', (e) => {
+            bgDot.style.background = e.target.value;
+            e.target.nextElementSibling.value = e.target.value;
+        });
+
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewIcon.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-xl">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
 
         let formChanged = false;
         document.querySelector('form').addEventListener('input', () => formChanged = true);

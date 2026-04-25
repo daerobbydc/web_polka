@@ -48,45 +48,18 @@ class TrackVisitors
                 elseif (preg_match('/opera/i', $userAgent)) $browser = 'Opera';
                 elseif (preg_match('/netscape/i', $userAgent)) $browser = 'Netscape';
 
-                // Geolocation (using a free API - might be limited/slow in local)
-                $city = $country = null;
-                $lat = $lon = null;
-                
-                if ($ip !== '127.0.0.1' && $ip !== '::1') {
-                    // Cache the geolocation per IP to avoid hitting API limit
-                    $geoData = \Illuminate\Support\Facades\Cache::remember('geo_ip_' . $ip, 86400, function() use ($ip) {
-                        try {
-                            $response = file_get_contents("http://ip-api.com/json/{$ip}?fields=status,country,city,lat,lon");
-                            return json_decode($response, true);
-                        } catch (\Exception $e) {
-                            return null;
-                        }
-                    });
-
-                    if ($geoData && $geoData['status'] === 'success') {
-                        $city = $geoData['city'];
-                        $country = $geoData['country'];
-                        $lat = $geoData['lat'];
-                        $lon = $geoData['lon'];
-                    }
-                }
-
-                \App\Models\VisitorLog::create([
+                \App\Jobs\ProcessVisitorLog::dispatch([
                     'ip_address' => $ip,
                     'user_agent' => $userAgent,
                     'device_type' => $deviceType,
                     'platform' => $platform,
                     'browser' => $browser,
-                    'city' => $city,
-                    'country' => $country,
-                    'latitude' => $lat,
-                    'longitude' => $lon,
                     'url' => $request->fullUrl(),
                     'session_id' => $request->session()->getId(),
                 ]);
             } catch (\Exception $e) {
                 // Silently fail to not break the page load
-                \Illuminate\Support\Facades\Log::error('Visitor Tracking Error: ' . $e->getMessage());
+                \Illuminate\Support\Facades\Log::error('Visitor Tracking Dispatch Error: ' . $e->getMessage());
             }
         }
 
