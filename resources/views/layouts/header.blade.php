@@ -85,7 +85,7 @@
 
     {{-- Main Navbar --}}
     <nav id="navbar"
-        class="w-full bg-blue-900/95 dark:bg-slate-950/90 backdrop-blur-2xl border-b border-white/5 px-6 md:px-12 py-1.5 md:py-2 transition-all duration-500 shadow-xl overflow-hidden">
+        class="w-full bg-blue-900/95 dark:bg-slate-950/90 backdrop-blur-2xl border-b border-white/5 px-6 md:px-12 py-1.5 md:py-2 transition-all duration-500 shadow-xl">
         <div class="w-full max-w-[1400px] mx-auto flex items-center justify-between">
             {{-- Logo with Shine --}}
             <a class="flex items-center gap-4 relative z-[2] group" href="{{ url('/') }}">
@@ -99,7 +99,8 @@
                         alt="{{ $siteName }}" class="w-full h-full object-contain" loading="eager">
                 </div>
                 <div class="flex flex-col">
-                    <h1 class="text-lg md:text-2xl font-black text-white leading-none tracking-tighter uppercase whitespace-nowrap">
+                    <h1
+                        class="text-lg md:text-2xl font-black text-white leading-none tracking-tighter uppercase whitespace-nowrap">
                         {{ $siteName }}
                     </h1>
                     <p class="text-[10px] md:text-[11px] text-blue-200/70 font-medium leading-none mt-1.5">
@@ -117,10 +118,10 @@
                                 return $child->url == $currentUrl || str_contains($currentUrl, $child->url);
                             }) || $menu->url == $currentUrl;
                         @endphp
-                        <div class="relative group/menu" x-data="{ open: false }" x-on:mouseenter="open = true"
+                        <div class="relative group/menu w-fit flex-shrink-0" x-data="{ open: false }" x-on:mouseenter="open = true"
                             x-on:mouseleave="open = false">
                             <button
-                                class="flex items-center gap-1.5 py-3 px-5 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm font-bold tracking-tight {{ $isActive ? 'text-white' : '' }}"
+                                class="flex items-center gap-1.5 py-3 px-5 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm font-bold tracking-tight {{ $isActive ? 'text-white bg-white/10' : '' }}"
                                 type="button">
                                 {{ $menu->name }}
                                 <svg class="w-3.5 h-3.5 transition-transform duration-300" :class="open ? 'rotate-180' : ''"
@@ -130,16 +131,30 @@
                             </button>
                             {{-- Dropdown --}}
                             <div
-                                class="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all duration-300 z-50">
+                                class="absolute top-full left-0 pt-4 opacity-0 invisible group-hover/menu:opacity-100 group-hover/menu:visible transition-all duration-300 z-50 pointer-events-none group-hover/menu:pointer-events-auto">
+                                {{-- Dropdown Caret/Arrow --}}
                                 <div
-                                    class="bg-slate-900/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-2xl p-2 min-w-[260px] overflow-hidden">
-                                    @foreach($menu->children as $child)
-                                        <a href="{{ $child->url }}"
-                                            class="flex items-center gap-3 px-5 py-4 rounded-xl transition-all hover:bg-white/10 group/child">
-                                            <span
-                                                class="text-xs font-bold text-white/60 group-hover/child:text-white transition-colors">{{ $child->name }}</span>
-                                        </a>
-                                    @endforeach
+                                    class="absolute top-2.5 left-8 w-4 h-4 bg-slate-900 border-t border-l border-white/10 rotate-45 z-0">
+                                </div>
+
+                                <div
+                                    class="relative bg-slate-900/95 backdrop-blur-3xl border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-2 min-w-[280px] overflow-hidden">
+                                    <div class="flex flex-col gap-1">
+                                        @foreach($menu->children as $child)
+                                            <a href="{{ $child->url }}"
+                                                class="flex items-center justify-between px-5 py-4 rounded-xl transition-all hover:bg-white/10 group/child">
+                                                <span
+                                                    class="text-sm font-bold text-white/70 group-hover/child:text-white transition-colors">
+                                                    {{ $child->name }}
+                                                </span>
+                                                <svg class="w-4 h-4 text-white/0 group-hover/child:text-white/40 -translate-x-2 group-hover/child:translate-x-0 transition-all"
+                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M9 5l7 7-7 7" />
+                                                </svg>
+                                            </a>
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -153,7 +168,7 @@
                         </a>
                     @endif
                 @endforeach
-                
+
                 <a href="{{ route('map.index') }}"
                     class="py-3 px-5 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all text-sm font-bold tracking-tight {{ request()->routeIs('map.index') ? 'text-white' : '' }}">
                     Peta Kampus
@@ -161,26 +176,40 @@
 
                 <div class="w-px h-8 bg-white/10 mx-4"></div>
 
-                <a href="https://pmb.polka.ac.id" target="_blank"
-                    class="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/25 text-white text-[9px] font-black uppercase tracking-[0.1em] hover:scale-105 active:scale-95 transition-all">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+                <button onclick="toggleSearch()"
+                    class="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-all group/search"
+                    title="Cari (Ctrl+K)">
+                    <svg class="w-5 h-5 group-hover/search:scale-110 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                    <span>PMB Online</span>
-                </a>
+                </button>
+
+
 
 
             </div>
 
-            {{-- Mobile Menu --}}
-            <button id="mobileMenuBtn"
-                class="lg:hidden w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center group" type="button">
-                <div class="w-6 h-5 relative flex flex-col justify-between overflow-hidden">
-                    <span class="line-1 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
-                    <span class="line-2 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
-                    <span class="line-3 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
-                </div>
-            </button>
+            {{-- Mobile Actions --}}
+            <div class="flex lg:hidden items-center gap-2">
+                <button onclick="toggleSearch()"
+                    class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-white/70 hover:text-white transition-all"
+                    aria-label="Cari">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                <button id="mobileMenuBtn"
+                    class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center group" type="button">
+                    <div class="w-6 h-5 relative flex flex-col justify-between overflow-hidden">
+                        <span class="line-1 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
+                        <span class="line-2 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
+                        <span class="line-3 block h-0.5 w-full bg-white rounded-full transition-all duration-300"></span>
+                    </div>
+                </button>
+            </div>
         </div>
     </nav>
 </header>
@@ -199,19 +228,29 @@
         class="mobile-menu-header flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
         <h2 class="text-xl font-bold text-slate-800 dark:text-white">Menu</h2>
 
-        <button id="theme-toggle-mobile"
-            class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 transition-all">
-            <svg class="sun-icon-mobile w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
-                </path>
-            </svg>
-            <svg class="moon-icon-mobile w-5 h-5 hidden dark:block" fill="none" stroke="currentColor"
-                viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-            </svg>
-        </button>
+        <div class="flex items-center gap-2">
+            <button onclick="toggleSearch()"
+                class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-blue-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+            <button id="theme-toggle-mobile"
+                class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 transition-all">
+                <svg class="sun-icon-mobile w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                <svg class="moon-icon-mobile w-5 h-5 hidden dark:block" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                    </path>
+                </svg>
+            </button>
+        </div>
     </div>
 
     <div class="mobile-menu-content">
@@ -255,7 +294,8 @@
                 @endif
             @endforeach
             <li class="mobile-menu-item">
-                <a class="mobile-menu-link {{ request()->routeIs('map.index') ? 'active' : '' }}" href="{{ route('map.index') }}">
+                <a class="mobile-menu-link {{ request()->routeIs('map.index') ? 'active' : '' }}"
+                    href="{{ route('map.index') }}">
                     Peta Kampus
                 </a>
             </li>

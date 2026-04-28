@@ -88,13 +88,13 @@
             <div class="card-premium h-full">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
                     <div>
-                        <h3 class="text-xl font-black text-slate-800 dark:text-white tracking-tight">Grafik Pengunjung</h3>
+                        <h3 class="text-xl font-black text-slate-800 dark:text-white tracking-tight">Tren Pengunjung</h3>
                         <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Aktivitas Traffic 7 Hari Terakhir</p>
                     </div>
                     <div class="flex items-center gap-4">
                         <div class="text-right hidden sm:block">
-                            <p class="text-[10px] font-black text-slate-400 uppercase">Total Hits</p>
-                            <p class="text-lg font-black text-indigo-600">{{ number_format($stats['total_visits']) }}</p>
+                            <p class="text-[10px] font-black text-slate-400 uppercase">Hits Hari Ini</p>
+                            <p class="text-lg font-black text-indigo-600">{{ number_format($stats['visits_today']) }}</p>
                         </div>
                         <div class="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-2"></div>
                         <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600">
@@ -103,64 +103,61 @@
                     </div>
                 </div>
                 
-                <div class="h-80 w-full">
-                    <canvas id="visitorChart"></canvas>
+                <div id="visitorChart" class="h-80 w-full"></div>
+            </div>
+
+            <!-- Top News Bar Chart -->
+            <div class="card-premium">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-800 dark:text-white tracking-tight">Performa Berita</h3>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Top 5 Berita dengan View Terbanyak</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m0 0a2 2 0 002 2h2a2 2 0 002-2v-7a2 2 0 00-2-2h-2a2 2 0 00-2 2v7"/></svg>
+                    </div>
                 </div>
+                <div id="newsChart" class="h-80 w-full"></div>
             </div>
         </div>
 
         <!-- System Info & Logs (1/3) -->
         <div class="space-y-8">
-            <!-- Quick Link Cards -->
-            <div class="grid grid-cols-2 gap-4">
-                <div class="card-premium !p-4 text-center group cursor-pointer hover:border-indigo-500 transition-colors">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                    </div>
-                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Visit Site</p>
-                </div>
-                <div class="card-premium !p-4 text-center group cursor-pointer hover:border-emerald-500 transition-colors">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 mx-auto mb-3 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    </div>
-                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Backup</p>
-                </div>
-            </div>
-
-            <!-- Device Info -->
+            <!-- Device Distribution Pie Chart -->
             <div class="card-premium">
-                <h4 class="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Device Usage</h4>
-                <div class="space-y-6">
-                    <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Device Distribution</h4>
+                <div id="deviceChart" class="h-64 w-full"></div>
+                
+                <div class="mt-6 space-y-4">
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-900/10">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-600">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l2-1h2l2 1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            </div>
-                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">Desktop</span>
+                            <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Desktop</span>
                         </div>
-                        <span class="text-sm font-black text-slate-900 dark:text-white">{{ number_format($stats['desktop_users']) }}</span>
+                        <span class="text-xs font-black text-slate-900 dark:text-white">{{ number_format($stats['desktop_users']) }}</span>
                     </div>
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-purple-50 dark:bg-purple-900/10">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                            </div>
-                            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">Mobile</span>
+                            <div class="w-2 h-2 rounded-full bg-purple-500"></div>
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Mobile</span>
                         </div>
-                        <span class="text-sm font-black text-slate-900 dark:text-white">{{ number_format($stats['mobile_users']) }}</span>
+                        <span class="text-xs font-black text-slate-900 dark:text-white">{{ number_format($stats['mobile_users']) }}</span>
                     </div>
                 </div>
             </div>
 
             <!-- Recent Log -->
             <div class="card-premium">
-                <h4 class="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Recent Activity</h4>
+                <div class="flex items-center justify-between mb-6">
+                    <h4 class="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Recent Activity</h4>
+                    <a href="{{ route('admin.audit-logs.index') }}" class="text-[10px] font-black text-indigo-500 uppercase hover:underline">View All</a>
+                </div>
                 <div class="space-y-5">
-                    @foreach($recent_news->take(3) as $news)
-                        <div class="flex gap-4">
-                            <div class="w-1 h-10 bg-indigo-500 rounded-full shrink-0"></div>
+                    @foreach($recent_news->take(4) as $news)
+                        <div class="flex gap-4 group">
+                            <div class="w-1 h-10 bg-indigo-500 rounded-full shrink-0 group-hover:h-12 transition-all"></div>
                             <div>
-                                <p class="text-xs font-bold text-slate-800 dark:text-white line-clamp-1">{{ $news->title }}</p>
+                                <p class="text-xs font-bold text-slate-800 dark:text-white line-clamp-1 group-hover:text-indigo-500 transition-colors">{{ $news->title }}</p>
                                 <p class="text-[10px] text-slate-400 font-bold uppercase mt-1">{{ $news->created_at->diffForHumans() }}</p>
                             </div>
                         </div>
@@ -172,51 +169,121 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const ctx = document.getElementById('visitorChart').getContext('2d');
-        const chartData = @json($visitor_chart_data);
-        
-        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-        gradient.addColorStop(0, 'rgba(79, 70, 229, 0.4)');
-        gradient.addColorStop(1, 'rgba(79, 70, 229, 0.0)');
-
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: chartData.map(d => d.label),
-                datasets: [{
-                    data: chartData.map(d => d.count),
-                    fill: true,
-                    backgroundColor: gradient,
-                    borderColor: '#4f46e5',
-                    borderWidth: 4,
-                    pointBackgroundColor: '#fff',
-                    pointBorderColor: '#4f46e5',
-                    pointBorderWidth: 3,
-                    pointRadius: 6,
-                    pointHoverRadius: 8,
-                    tension: 0.4
-                }]
+        // Visitor Chart
+        const visitorData = @json($visitor_chart_data);
+        const visitorOptions = {
+            series: [{
+                name: 'Pengunjung',
+                data: visitorData.map(d => d.count)
+            }],
+            chart: {
+                height: 320,
+                type: 'area',
+                toolbar: { show: false },
+                zoom: { enabled: false },
+                fontFamily: 'Plus Jakarta Sans, sans-serif'
             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { display: true, color: 'rgba(0,0,0,0.05)', drawBorder: false },
-                        ticks: { font: { size: 10, weight: '900' }, color: '#94a3b8' }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: { font: { size: 10, weight: '900' }, color: '#94a3b8' }
+            dataLabels: { enabled: false },
+            stroke: { curve: 'smooth', width: 4, colors: ['#4f46e5'] },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.45,
+                    opacityTo: 0.05,
+                    stops: [20, 100, 100, 100]
+                }
+            },
+            xaxis: {
+                categories: visitorData.map(d => d.label),
+                axisBorder: { show: false },
+                axisTicks: { show: false },
+                labels: { style: { colors: '#94a3b8', fontWeight: 700 } }
+            },
+            yaxis: {
+                labels: { style: { colors: '#94a3b8', fontWeight: 700 } }
+            },
+            grid: {
+                borderColor: 'rgba(148, 163, 184, 0.1)',
+                strokeDashArray: 4
+            },
+            tooltip: { theme: 'dark' }
+        };
+        new ApexCharts(document.querySelector("#visitorChart"), visitorOptions).render();
+
+        // News Performance Chart
+        const topNews = @json($top_news);
+        const newsOptions = {
+            series: [{
+                name: 'Views',
+                data: topNews.map(n => n.views)
+            }],
+            chart: {
+                height: 320,
+                type: 'bar',
+                toolbar: { show: false },
+                fontFamily: 'Plus Jakarta Sans, sans-serif'
+            },
+            plotOptions: {
+                bar: {
+                    borderRadius: 8,
+                    horizontal: true,
+                    barHeight: '60%',
+                    distributed: true
+                }
+            },
+            colors: ['#4f46e5', '#6366f1', '#818cf8', '#94a3b8', '#cbd5e1'],
+            dataLabels: { enabled: false },
+            xaxis: {
+                categories: topNews.map(n => n.title.substring(0, 20) + '...'),
+                labels: { style: { colors: '#94a3b8', fontWeight: 700 } }
+            },
+            yaxis: {
+                labels: { style: { colors: '#94a3b8', fontWeight: 700 } }
+            },
+            grid: { show: false },
+            legend: { show: false },
+            tooltip: { theme: 'dark' }
+        };
+        new ApexCharts(document.querySelector("#newsChart"), newsOptions).render();
+
+        // Device Chart
+        const deviceOptions = {
+            series: [{{ $stats['desktop_users'] }}, {{ $stats['mobile_users'] }}],
+            chart: {
+                height: 250,
+                type: 'donut',
+                fontFamily: 'Plus Jakarta Sans, sans-serif'
+            },
+            labels: ['Desktop', 'Mobile'],
+            colors: ['#4f46e5', '#a855f7'],
+            stroke: { show: false },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: '75%',
+                        labels: {
+                            show: true,
+                            total: {
+                                show: true,
+                                label: 'Total Visits',
+                                color: '#94a3b8',
+                                formatter: function (w) {
+                                    return w.globals.seriesTotals.reduce((a, b) => a + b, 0)
+                                }
+                            }
+                        }
                     }
                 }
-            }
-        });
+            },
+            dataLabels: { enabled: false },
+            legend: { show: false },
+            tooltip: { theme: 'dark' }
+        };
+        new ApexCharts(document.querySelector("#deviceChart"), deviceOptions).render();
     });
 </script>
 @endpush

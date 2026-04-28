@@ -177,33 +177,44 @@
 
         <!-- Section: Config -->
         <div class="pt-6 px-4 mb-4">
-            <span class="text-[9px] font-black text-slate-600 uppercase tracking-[0.4em] block mb-1">System</span>
+            <span class="text-[9px] font-black text-slate-600 uppercase tracking-[0.4em] block mb-1">System Control</span>
             <div class="w-6 h-0.5 bg-indigo-500/30 rounded-full"></div>
         </div>
 
-        <!-- Settings -->
-        <a href="{{ route('admin.settings.index') }}" 
-           class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-300 group
-                  {{ request()->routeIs('admin.settings.*') ? 'bg-indigo-600/10 text-white' : 'text-slate-400 hover:text-white hover:bg-white/[0.03]' }}">
-            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.03] transition-all duration-300 
-                        {{ request()->routeIs('admin.settings.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/40' : 'text-slate-500 group-hover:text-indigo-400 group-hover:scale-110' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+        <!-- System Dropdown -->
+        <div class="space-y-1">
+            <button type="button" data-dropdown="system"
+                    class="dropdown-btn w-full flex items-center justify-between gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-300 group
+                           {{ request()->routeIs('admin.settings.*', 'admin.2fa.settings', 'admin.users.*', 'admin.audit-logs.*', 'admin.backups.*') ? 'text-white' : 'text-slate-400 hover:text-white hover:bg-white/[0.03]' }}">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.03] transition-all duration-300
+                                {{ request()->routeIs('admin.settings.*', 'admin.2fa.settings', 'admin.users.*', 'admin.audit-logs.*', 'admin.backups.*') ? 'bg-indigo-600/20 text-indigo-400' : 'text-slate-500 group-hover:text-indigo-400 group-hover:scale-110' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                    </div>
+                    <span class="font-bold text-sm tracking-wide">Pengaturan Sistem</span>
+                </div>
+                <svg class="w-4 h-4 transition-transform duration-500 arrow-icon {{ request()->routeIs('admin.settings.*', 'admin.2fa.settings', 'admin.users.*', 'admin.audit-logs.*', 'admin.backups.*') ? 'rotate-180 text-indigo-500' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div id="dropdown-system" class="hidden pl-6 py-2 space-y-1">
+                <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-3 px-6 py-3 text-[11px] font-black uppercase tracking-widest transition-all duration-300 rounded-xl {{ request()->routeIs('admin.settings.*') ? 'text-indigo-400 bg-indigo-600/5' : 'text-slate-500 hover:text-white hover:bg-white/[0.03]' }}">
+                    <div class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.settings.*') ? 'bg-indigo-500 shadow-[0_0_8px_#6366f1]' : 'bg-slate-700' }}"></div> Konfigurasi Situs
+                </a>
+                <a href="{{ route('admin.2fa.settings') }}" class="flex items-center gap-3 px-6 py-3 text-[11px] font-black uppercase tracking-widest transition-all duration-300 rounded-xl {{ request()->routeIs('admin.2fa.settings') ? 'text-indigo-400 bg-indigo-600/5' : 'text-slate-500 hover:text-white hover:bg-white/[0.03]' }}">
+                    <div class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.2fa.settings') ? 'bg-indigo-500 shadow-[0_0_8px_#6366f1]' : 'bg-slate-700' }}"></div> Keamanan (2FA)
+                </a>
+                @role('admin')
+                <a href="{{ route('admin.users.index') }}" class="flex items-center gap-3 px-6 py-3 text-[11px] font-black uppercase tracking-widest transition-all duration-300 rounded-xl {{ request()->routeIs('admin.users.*') ? 'text-indigo-400 bg-indigo-600/5' : 'text-slate-500 hover:text-white hover:bg-white/[0.03]' }}">
+                    <div class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.users.*') ? 'bg-indigo-500 shadow-[0_0_8px_#6366f1]' : 'bg-slate-700' }}"></div> Manajemen User
+                </a>
+                <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-3 px-6 py-3 text-[11px] font-black uppercase tracking-widest transition-all duration-300 rounded-xl {{ request()->routeIs('admin.audit-logs.*') ? 'text-indigo-400 bg-indigo-600/5' : 'text-slate-500 hover:text-white hover:bg-white/[0.03]' }}">
+                    <div class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.audit-logs.*') ? 'bg-indigo-500 shadow-[0_0_8px_#6366f1]' : 'bg-slate-700' }}"></div> Audit Trail
+                </a>
+                <a href="{{ route('admin.backups.index') }}" class="flex items-center gap-3 px-6 py-3 text-[11px] font-black uppercase tracking-widest transition-all duration-300 rounded-xl {{ request()->routeIs('admin.backups.*') ? 'text-indigo-400 bg-indigo-600/5' : 'text-slate-500 hover:text-white hover:bg-white/[0.03]' }}">
+                    <div class="w-1.5 h-1.5 rounded-full {{ request()->routeIs('admin.backups.*') ? 'bg-indigo-500 shadow-[0_0_8px_#6366f1]' : 'bg-slate-700' }}"></div> Backup Sistem
+                </a>
+                @endrole
             </div>
-            <span class="font-bold text-sm tracking-wide">Konfigurasi Situs</span>
-        </a>
-
-        <!-- User Management (Admin Only) -->
-        @role('admin')
-        <a href="{{ route('admin.users.index') }}" 
-           class="flex items-center gap-3.5 px-4 py-3.5 rounded-2xl transition-all duration-300 group
-                  {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600/10 text-white shadow-[inset_0_0_20px_rgba(79,70,229,0.1)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.03]' }}">
-            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.03] transition-all duration-300 
-                        {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/40' : 'text-slate-500 group-hover:text-indigo-400 group-hover:scale-110' }}">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-            </div>
-            <span class="font-bold text-sm tracking-wide">Manajemen User</span>
-        </a>
-        @endrole
+        </div>
 
     </nav>
 

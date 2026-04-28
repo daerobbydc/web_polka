@@ -64,6 +64,10 @@ class DashboardController extends Controller
             return $data;
         });
 
+        $top_news = News::orderBy('views', 'desc')
+            ->limit(5)
+            ->get(['title', 'views']);
+
         $recent_news = News::with('user:id,name')
             ->orderBy('created_at', 'desc')
             ->limit(5)
@@ -76,6 +80,14 @@ class DashboardController extends Controller
 
         $settings = Setting::allAsArray();
 
-        return view('admin.dashboard', compact('stats', 'recent_news', 'recent_announcements', 'settings', 'visitor_chart_data', 'top_cities'));
+        return view('admin.dashboard', compact(
+            'stats', 
+            'recent_news', 
+            'recent_announcements', 
+            'settings', 
+            'visitor_chart_data', 
+            'top_cities',
+            'top_news'
+        ));
     }
 }

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Carbon\Carbon;
 use App\Models\Setting;
 
 class LoginController extends Controller
@@ -26,16 +28,27 @@ class LoginController extends Controller
         $credentials = $request->only('email', 'password');
         $remember = $request->has('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
-            $request->session()->regenerate();
+        if (Auth::validate($credentials)) {
+            $user = \App\Models\User::where('email', $request->email)->first();
 
-            // Redirect based on user role
-            $user = Auth::user();
-            if ($user->hasRole('admin') || $user->hasRole('editor')) {
-                return redirect()->intended(route('admin.dashboard'));
+            // Only require 2FA for admin and editor roles AND if enabled
+            if (($user->hasRole('admin') || $user->hasRole('editor')) && $user->two_factor_enabled) {
+                // Store user ID in session temporarily
+                session(['auth.2fa_user_id' => $user->id, 'auth.2fa_remember' => $remember]);
+
+                return redirect()->route('login.2fa.index');
             }
 
-            return redirect()->intended('/');
+            // Normal login
+            if (Auth::attempt($credentials, $remember)) {
+                $request->session()->regenerate();
+
+                if ($user->hasRole('admin') || $user->hasRole('editor')) {
+                    return redirect()->intended(route('admin.dashboard'));
+                }
+
+                return redirect()->intended('/');
+            }
         }
 
         return back()->withErrors([

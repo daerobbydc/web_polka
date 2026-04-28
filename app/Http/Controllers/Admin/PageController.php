@@ -47,14 +47,16 @@ class PageController extends Controller
             'sort_order' => 'integer|min:0',
         ]);
 
-        // Generate slug if not provided
         $data = $request->all();
+        $data['is_homepage'] = $request->has('is_homepage');
+
+        // Generate slug if not provided
         if (empty($data['slug'])) {
             $data['slug'] = Str::slug($data['title']);
         }
 
         // Ensure only one homepage
-        if ($request->is_homepage) {
+        if ($data['is_homepage']) {
             Page::where('is_homepage', true)->update(['is_homepage' => false]);
         }
 
@@ -101,14 +103,16 @@ class PageController extends Controller
             'sort_order' => 'integer|min:0',
         ]);
 
-        // Generate slug if not provided
         $data = $request->all();
+        $data['is_homepage'] = $request->has('is_homepage');
+
+        // Generate slug if not provided
         if (empty($data['slug'])) {
             $data['slug'] = Str::slug($data['title']);
         }
 
         // Ensure only one homepage
-        if ($request->is_homepage && !$page->is_homepage) {
+        if ($data['is_homepage'] && !$page->is_homepage) {
             Page::where('is_homepage', true)->update(['is_homepage' => false]);
         }
 

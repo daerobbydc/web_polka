@@ -94,4 +94,18 @@ class MenuController extends Controller
 
         return redirect()->route('admin.menus.index')->with('success', 'Menu berhasil dihapus');
     }
+
+    public function reorder(Request $request)
+    {
+        $items = $request->input('items', []);
+
+        foreach ($items as $item) {
+            Menu::where('id', $item['id'])->update([
+                'order' => $item['order'],
+                'parent_id' => $item['parent_id'] ?? null,
+            ]);
+        }
+
+        return response()->json(['success' => true]);
+    }
 }

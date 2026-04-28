@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
+use App\Traits\HasSEO;
 
 class Page extends Model
 {
+    use HasSEO;
+
     protected $fillable = [
         'title',
         'slug',
@@ -17,6 +19,7 @@ class Page extends Model
         'featured_image',
         'status',
         'is_homepage',
+        'custom_css',
         'sort_order',
         'views',
     ];
@@ -40,18 +43,6 @@ class Page extends Model
     protected static function boot()
     {
         parent::boot();
-
-        static::creating(function ($page) {
-            if (empty($page->slug)) {
-                $page->slug = Str::slug($page->title);
-            }
-        });
-
-        static::updating(function ($page) {
-            if ($page->isDirty('title') && empty($page->slug)) {
-                $page->slug = Str::slug($page->title);
-            }
-        });
     }
 
     /**

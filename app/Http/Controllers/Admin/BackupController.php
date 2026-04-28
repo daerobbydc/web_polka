@@ -1,0 +1,203 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use ZipArchive;
+use Carbon\Carbon;
+
+class BackupController extends Controller
+{
+    protected $backupPath = 'backups';
+
+    public function index()
+    {
+        $files = Storage::disk('local')->files($this->backupPath);
+        
+        $backups = collect($files)->map(function ($file) {
+            return [
+                'name' => basename($file),
+                'size' => round(Storage::disk('local')->size($file) / 1024 / 1024, 2), // MB
+                'date' => Carbon::createFromTimestamp(Storage::disk('local')->lastModified($file))->format('d M Y, H:i'),
+                'raw_date' => Storage::disk('local')->lastModified($file),
+                'type' => str_contains($file, 'db_') ? 'Database' : 'Files'
+            ];
+        })->sortByDesc('raw_date');
+
+        return view('admin.backup.index', compact('backups'));
+    }
+
+    public function createDatabaseBackup()
+    {
+        try {
+            $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
+            $sql = "-- Database Backup\n";
+            $sql .= "-- Date: " . date('Y-m-d H:i:s') . "\n\n";
+
+            foreach ($tables as $table) {
+                $tableName = $table->table_name;
+                
+                // Add Truncate to clean table before insert
+                $sql .= "TRUNCATE TABLE \"$tableName\" RESTART IDENTITY CASCADE;\n";
+                
+                // Get Data
+                $rows = DB::table($tableName)->get();
+                foreach ($rows as $row) {
+                    $rowArray = (array)$row;
+                    $keys = array_keys($rowArray);
+                    $values = array_map(function($value) {
+                        if ($value === null) return 'NULL';
+                        return "'" . addslashes($value) . "'";
+                    }, array_values($rowArray));
+                    
+                    $sql .= "INSERT INTO \"$tableName\" (\"" . implode('", "', $keys) . "\") VALUES (" . implode(", ", $values) . ");\n";
+                }
+                $sql .= "\n";
+            }
+
+            $filename = 'db_backup_' . date('Ymd_His') . '.sql';
+            Storage::disk('local')->put($this->backupPath . '/' . $filename, $sql);
+
+            return redirect()->back()->with('success', 'Backup database berhasil dibuat.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal membuat backup database: ' . $e->getMessage());
+        }
+    }
+
+    public function createStorageBackup()
+    {
+        try {
+            $filename = 'files_backup_' . date('Ymd_His') . '.zip';
+            $relativeDir = $this->backupPath;
+            
+            if (!Storage::disk('local')->exists($relativeDir)) {
+                Storage::disk('local')->makeDirectory($relativeDir);
+            }
+
+            $zipPath = Storage::disk('local')->path($relativeDir . '/' . $filename);
+
+            $zip = new ZipArchive();
+            if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
+                $filesPath = storage_path('app/public');
+                
+                if (file_exists($filesPath)) {
+                    $files = new \RecursiveIteratorIterator(
+                        new \RecursiveDirectoryIterator($filesPath),
+                        \RecursiveIteratorIterator::LEAVES_ONLY
+                    );
+
+                    foreach ($files as $name => $file) {
+                        if (!$file->isDir()) {
+                            $filePath = $file->getRealPath();
+                            $relativePath = substr($filePath, strlen($filesPath) + 1);
+                            $zip->addFile($filePath, $relativePath);
+                        }
+                    }
+                }
+                $zip->close();
+            }
+
+            return redirect()->back()->with('success', 'Backup file berhasil dibuat.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal membuat backup file: ' . $e->getMessage());
+        }
+    }
+
+    public function restore($filename)
+    {
+        try {
+            $path = $this->backupPath . '/' . $filename;
+            if (!Storage::disk('local')->exists($path)) {
+                return redirect()->back()->with('error', 'File backup tidak ditemukan.');
+            }
+
+            $fullPath = Storage::disk('local')->path($path);
+            $extension = pathinfo($filename, PATHINFO_EXTENSION);
+
+            if ($extension === 'sql') {
+                $sql = Storage::disk('local')->get($path);
+                
+                // Perform automatic backup before restore
+                $this->createDatabaseBackup();
+
+                // Execute SQL statements
+                DB::transaction(function () use ($sql) {
+                    $statements = explode(";\n", $sql);
+                    foreach ($statements as $statement) {
+                        $statement = trim($statement);
+                        if (!empty($statement)) {
+                            DB::unprepared($statement . ';');
+                        }
+                    }
+                });
+                return redirect()->back()->with('success', 'Database berhasil di-restore dari ' . $filename);
+
+            } elseif ($extension === 'zip') {
+                $zip = new ZipArchive();
+                if ($zip->open($fullPath) === TRUE) {
+                    $extractPath = storage_path('app/public');
+                    $zip->extractTo($extractPath);
+                    $zip->close();
+                    return redirect()->back()->with('success', 'Folder Storage berhasil di-restore dari ' . $filename);
+                } else {
+                    return redirect()->back()->with('error', 'Gagal membuka file ZIP.');
+                }
+            }
+
+            return redirect()->back()->with('error', 'Format file tidak didukung untuk restore.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal melakukan restore: ' . $e->getMessage());
+        }
+    }
+
+    public function download($filename)
+    {
+        $path = $this->backupPath . '/' . $filename;
+        if (Storage::disk('local')->exists($path)) {
+            return Storage::disk('local')->download($path);
+        }
+        return redirect()->back()->with('error', 'File tidak ditemukan.');
+    }
+
+    public function destroy($filename)
+    {
+        $path = $this->backupPath . '/' . $filename;
+        if (Storage::disk('local')->exists($path)) {
+            Storage::disk('local')->delete($path);
+            return redirect()->back()->with('success', 'Backup berhasil dihapus.');
+        }
+        return redirect()->back()->with('error', 'File tidak ditemukan.');
+    }
+
+    public function upload(Request $request)
+    {
+        $request->validate([
+            'backup_file' => 'required|file'
+        ]);
+
+        try {
+            $file = $request->file('backup_file');
+            $extension = $file->getClientOriginalExtension();
+            
+            if (!in_array($extension, ['sql', 'zip'])) {
+                return redirect()->back()->with('error', 'Format file tidak didukung. Gunakan .sql atau .zip');
+            }
+
+            $filename = $file->getClientOriginalName();
+            
+            // Avoid overwriting existing files or ensure proper naming
+            if (Storage::disk('local')->exists($this->backupPath . '/' . $filename)) {
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '_' . time() . '.' . $extension;
+            }
+
+            $file->storeAs($this->backupPath, $filename, 'local');
+
+            return redirect()->back()->with('success', 'File backup berhasil diunggah.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal mengunggah file: ' . $e->getMessage());
+        }
+    }
+}

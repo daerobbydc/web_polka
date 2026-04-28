@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Facility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Helpers\ImageHelper;
 
 class FacilityController extends Controller
 {
@@ -54,7 +55,7 @@ class FacilityController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'facilities', 1000);
         }
 
         // Convert features string to array
@@ -113,10 +114,8 @@ class FacilityController extends Controller
 
         if ($request->hasFile('image')) {
             // Delete old image if exists
-            if ($facility->image && \Storage::disk('public')->exists($facility->image)) {
-                \Storage::disk('public')->delete($facility->image);
-            }
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            ImageHelper::delete($facility->image);
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'facilities', 1000);
         }
 
         // Convert features string to array

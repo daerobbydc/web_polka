@@ -126,6 +126,36 @@
                             <textarea name="meta_description" id="meta_description" rows="3" 
                                       class="input-premium text-sm leading-relaxed" placeholder="Deskripsi singkat untuk hasil pencarian (Max 160 karakter)">{{ old('meta_description') }}</textarea>
                         </div>
+
+                        <div class="pt-6 border-t border-slate-100 dark:border-slate-800">
+                            <label for="excerpt" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 text-indigo-600 font-black">Subtitle / Kutipan Halaman</label>
+                            <textarea name="excerpt" id="excerpt" rows="3" 
+                                      class="input-premium text-sm leading-relaxed border-indigo-100 font-medium" placeholder="Teks singkat yang muncul di bawah judul utama...">{{ old('excerpt') }}</textarea>
+                            <p class="text-[10px] text-slate-400 mt-2 italic">* Teks ini akan muncul di bawah judul utama halaman.</p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Custom CSS Card --}}
+                <div class="card-premium">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 dark:text-white">Custom CSS</h3>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Desain Kustom Halaman</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label for="custom_css" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">CSS Rules (Tanpa tag &lt;style&gt;)</label>
+                        <textarea name="custom_css" id="custom_css" rows="6" 
+                                  class="input-premium font-mono text-xs leading-relaxed bg-slate-900 text-emerald-400 border-slate-800" 
+                                  placeholder=".my-class { color: red; }">{{ old('custom_css') }}</textarea>
+                        <p class="text-[10px] text-slate-400 italic leading-relaxed">
+                            * Gunakan kolom ini untuk menambahkan gaya CSS khusus hanya untuk halaman ini. CSS akan otomatis diinjeksi ke bagian head.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -202,17 +232,200 @@
         // Jodit Initialization
         if (typeof Jodit !== 'undefined') {
             const editor = new Jodit('#content', {
-                height: 500,
+                height: 600,
                 language: 'id',
                 theme: document.body.classList.contains('dark') ? 'dark' : 'default',
-                buttons: ['bold', 'italic', 'underline', 'strikethrough', '|', 'font', 'fontsize', 'brush', 'paragraph', '|', 'ul', 'ol', '|', 'align', '|', 'link', 'image', 'table', '|', 'undo', 'redo', '|', 'source', 'fullsize'],
+                buttons: ['bold', 'italic', 'underline', 'strikethrough', '|', 'font', 'fontsize', 'brush', 'paragraph', '|', 'ul', 'ol', '|', 'align', '|', 'link', 'image', 'table', '|', 'krakatau_layouts', '|', 'undo', 'redo', '|', 'source', 'preview', 'custom_fullsize'],
                 uploader: { insertImageAsBase64URI: true },
-                placeholder: 'Tuliskan detail konten di sini...'
+                placeholder: 'Tuliskan detail konten di sini...',
+                iframe: false,
+                className: 'jodit-wysiwyg-krakatau',
+                
+                // Custom Layouts & Fullsize
+                extraButtons: [
+                    {
+                        name: 'custom_fullsize',
+                        icon: 'fullsize',
+                        tooltip: 'Layar Penuh (Krakatau)',
+                        exec: (editor) => {
+                            editor.container.classList.toggle('jodit-fullsize-krakatau');
+                        }
+                    },
+                    {
+                        name: 'krakatau_layouts',
+                        icon: 'brush',
+                        tooltip: 'Pilih Layout Krakatau',
+                        list: {
+                            'hero': 'Banner Hero Prodi',
+                            'stats': 'Grid Statistik',
+                            'visi': 'Visi & Misi',
+                            'kurikulum': 'Tabel Kurikulum',
+                            'cta': 'Banner Pendaftaran',
+                            'trpl': '✨ Halaman Lengkap TRPL'
+                        },
+                        exec: (editor, _, { control }) => {
+                            const layouts = {
+                                'hero': `<div class="bg-gradient-to-br from-[#1a3a6b] to-[#2d6caa] text-white p-10 rounded-3xl mb-8 shadow-xl">
+                                  <p class="text-[10px] font-black uppercase tracking-[0.2em] opacity-70 mb-2">Program Studi</p>
+                                  <h1 class="text-4xl font-black mb-2 text-white border-none p-0">Nama Program Studi</h1>
+                                  <p class="text-sm font-medium opacity-80 mb-6">Fakultas Teknik — Politeknik Krakatau</p>
+                                  <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-lg text-[9px] font-bold uppercase tracking-wider">S1 — Sarjana</span>
+                                    <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-lg text-[9px] font-bold uppercase tracking-wider">Akreditasi Baik Sekali</span>
+                                    <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-lg text-[9px] font-bold uppercase tracking-wider">144 SKS</span>
+                                  </div>
+                                </div>`,
+                                'stats': `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                                  <div class="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl text-center border border-slate-100 dark:border-slate-800">
+                                    <div class="text-3xl font-black text-blue-600 mb-1">850+</div>
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mahasiswa Aktif</div>
+                                  </div>
+                                  <div class="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl text-center border border-slate-100 dark:border-slate-800">
+                                    <div class="text-3xl font-black text-blue-600 mb-1">42</div>
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Dosen Tetap</div>
+                                  </div>
+                                  <div class="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl text-center border border-slate-100 dark:border-slate-800">
+                                    <div class="text-3xl font-black text-blue-600 mb-1">95%</div>
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Lulusan Kerja</div>
+                                  </div>
+                                  <div class="bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl text-center border border-slate-100 dark:border-slate-800">
+                                    <div class="text-3xl font-black text-blue-600 mb-1">15+</div>
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tahun Berdiri</div>
+                                  </div>
+                                </div>`,
+                                'visi': `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div class="bg-blue-50/50 p-8 rounded-[2rem] border border-blue-100">
+                                      <h3 class="text-blue-600 text-sm font-black uppercase tracking-widest mb-4 flex items-center gap-2">
+                                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">1</span>
+                                        Visi
+                                      </h3>
+                                      <p class="text-slate-600 leading-relaxed font-medium">Menjadi pusat pendidikan vokasi yang unggul dan inovatif...</p>
+                                    </div>
+                                    <div class="bg-emerald-50/50 p-8 rounded-[2rem] border border-emerald-100">
+                                      <h3 class="text-emerald-600 text-sm font-black uppercase tracking-widest mb-4 flex items-center gap-2">
+                                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">2</span>
+                                        Misi
+                                      </h3>
+                                      <p class="text-slate-600 leading-relaxed font-medium">Menyelenggarakan pendidikan berkualitas tinggi berbasis industri...</p>
+                                    </div>
+                                </div>`,
+                                'kurikulum': `<div class="overflow-hidden rounded-2xl border border-slate-100 mb-8 shadow-sm">
+                                  <table class="w-full text-sm text-left">
+                                    <thead class="text-xs text-white uppercase bg-blue-600 tracking-widest">
+                                      <tr>
+                                        <th class="px-6 py-4 font-black">Mata Kuliah</th>
+                                        <th class="px-6 py-4 text-center font-black">SKS</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 bg-white">
+                                      <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-6 py-4 font-medium text-slate-700">Algoritma & Pemrograman</td>
+                                        <td class="px-6 py-4 text-center font-bold text-blue-600">3</td>
+                                      </tr>
+                                      <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="px-6 py-4 font-medium text-slate-700">Basis Data Terdistribusi</td>
+                                        <td class="px-6 py-4 text-center font-bold text-blue-600">4</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>`,
+                                'cta': `<div class="bg-slate-900 p-12 rounded-[3rem] text-center relative overflow-hidden group mb-8">
+                                  <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                  <h2 class="text-3xl font-black text-white mb-4 relative z-10">Mulai Masa Depan Anda Bersama Kami</h2>
+                                  <p class="text-slate-400 mb-8 max-w-xl mx-auto relative z-10">Daftar sekarang untuk mendapatkan pengalaman pendidikan terbaik dengan fasilitas standar industri.</p>
+                                  <a href="#" class="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-full transition-all relative z-10 shadow-xl shadow-blue-500/20">
+                                    Daftar Sekarang
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                                  </a>
+                                </div>`,
+                                'trpl': `<!-- BANNER HERO -->
+<div class="bg-gradient-to-br from-[#1a3a6b] to-[#2d6caa] text-white p-12 rounded-[2.5rem] mb-12 shadow-2xl relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+  <p class="text-[10px] font-black uppercase tracking-[0.3em] text-blue-200 mb-4">Program Sarjana Terapan (D4)</p>
+  <h1 class="text-5xl md:text-6xl font-black mb-4 text-white border-none p-0 tracking-tighter">Teknologi Rekayasa Perangkat Lunak</h1>
+  <p class="text-lg font-medium text-blue-100/80 mb-10 max-w-2xl">Mencetak Insinyur Perangkat Lunak masa depan yang ahli dalam pengembangan sistem enterprise, aplikasi mobile, dan solusi berbasis cloud.</p>
+  <div class="flex flex-wrap gap-3">
+    <span class="px-5 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white">Sarjana Terapan (S.Tr.Kom)</span>
+    <span class="px-5 py-2 bg-amber-400/20 backdrop-blur-md border border-amber-400/30 rounded-2xl text-[10px] font-black uppercase tracking-widest text-amber-300">Akreditasi Baik Sekali</span>
+  </div>
+</div>
+<!-- OVERVIEW -->
+<div class="mb-16">
+  <h2 class="text-3xl font-black text-slate-900 mb-6 tracking-tight">Membangun Karir di Industri Digital</h2>
+  <p class="text-slate-600 leading-relaxed text-lg mb-6">Program Studi Teknologi Rekayasa Perangkat Lunak di Politeknik Krakatau berfokus pada penguasaan siklus hidup pengembangan perangkat lunak secara utuh (SDLC).</p>
+</div>
+<!-- STATISTIK -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+  <div class="bg-slate-50 p-8 rounded-3xl text-center border border-slate-100">
+    <div class="text-4xl font-black text-blue-600 mb-2">98%</div>
+    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Serapan Industri</div>
+  </div>
+  <div class="bg-slate-50 p-8 rounded-3xl text-center border border-slate-100">
+    <div class="text-4xl font-black text-blue-600 mb-2">15+</div>
+    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mitra Perusahaan IT</div>
+  </div>
+  <div class="bg-slate-50 p-8 rounded-3xl text-center border border-slate-100">
+    <div class="text-4xl font-black text-blue-600 mb-2">12</div>
+    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Laboratorium</div>
+  </div>
+  <div class="bg-slate-50 p-8 rounded-3xl text-center border border-slate-100">
+    <div class="text-4xl font-black text-blue-600 mb-2">500+</div>
+    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Alumni</div>
+  </div>
+</div>
+<!-- CTA -->
+<div class="bg-slate-950 p-16 rounded-[4rem] text-center relative overflow-hidden">
+  <h2 class="text-4xl font-black text-white mb-6">Siap Menjadi Ahli Teknologi?</h2>
+  <a href="/daftar" class="inline-flex px-10 py-5 bg-blue-600 text-white font-black rounded-2xl">Daftar Sekarang</a>
+</div>`
+                            };
+                            editor.s.insertHTML(layouts[control.args[0]]);
+                        }
+                    }
+                ],
+
+                // Allow all HTML tags for admins
+
+                // Allow all HTML tags for admins
+                cleanHTML: {
+                    fillEmptyParagraph: false,
+                    replaceOldTags: false,
+                    removeEmptyElements: false,
+                    onBlur: false,
+                    html: false
+                },
+                allowTags: '*', 
+                allowAttributes: {
+                    '*': ['style', 'class', 'id', 'data-*', 'width', 'height', 'cellpadding', 'cellspacing', 'border', 'role', 'aria-*'] 
+                },
+                beautifyHTML: false,
+                askBeforePasteHTML: false,
+                askBeforePasteFromWord: false,
+                defaultActionOnPaste: 'insert_as_html',
+                useSplitMode: true,
+                syncMode: true,
+                language: 'id'
             });
 
-            // Sync editor on change & update read time
+            // Sinkronisasi Real-Time (Lebih Aman)
+            editor.events.on('change', function() {
+                document.getElementById('content').value = editor.value;
+            });
+
+            // Sinkronisasi ekstra saat tombol simpan diklik
+            const pageForm = document.getElementById('pageForm');
+            if (pageForm) {
+                pageForm.addEventListener('submit', function(e) {
+                    if (editor.getMode() === Jodit.MODE_SOURCE) {
+                        editor.setMode(Jodit.MODE_WYSIWYG);
+                    }
+                    document.getElementById('content').value = editor.value;
+                });
+            }
+
+            // Sync editor update read time
             editor.events.on('change', () => {
-                const text = editor.getRealData();
+                const text = editor.value;
                 const cleanText = text.replace(/<[^>]*>?/gm, '');
                 const words = cleanText.split(/\s+/).filter(word => word.length > 0).length;
                 const minutes = Math.ceil(words / 200) || 1;
@@ -234,6 +447,20 @@
                     slugInput.value = slug;
                 }
             });
+        }
+
+        // Auto SEO Generation
+        const metaTitleInput = document.getElementById('meta_title');
+        const metaDescInput = document.getElementById('meta_description');
+
+        if (titleInput && metaTitleInput) {
+            titleInput.addEventListener('input', function() {
+                if (!metaTitleInput.value || metaTitleInput.dataset.auto === 'true') {
+                    metaTitleInput.value = this.value;
+                    metaTitleInput.dataset.auto = 'true';
+                }
+            });
+            metaTitleInput.addEventListener('input', () => metaTitleInput.dataset.auto = 'false');
         }
 
         // Form Dirty Check

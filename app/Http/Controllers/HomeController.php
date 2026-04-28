@@ -16,6 +16,7 @@ use App\Models\ContactInfo;
 use App\Models\Announcement;
 use App\Models\Download;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
@@ -24,42 +25,53 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $news = News::where('is_published', true)
-            ->orderBy('published_at', 'desc')
-            ->take(6)
-            ->get();
+        return Cache::remember('homepage_data', 3600, function() {
+            $news = News::where('is_published', true)
+                ->orderBy('published_at', 'desc')
+                ->get();
 
-        $partners = Partner::where('is_active', true)
-            ->orderBy('sort_order')
-            ->get();
+            $partners = Partner::where('is_active', true)
+                ->orderBy('sort_order')
+                ->get();
 
-        $services = Service::where('is_active', true)
-            ->orderBy('sort_order')
-            ->get();
+            $services = Service::where('is_active', true)
+                ->orderBy('sort_order')
+                ->get();
 
-        $facilities = Facility::where('is_active', true)
-            ->orderBy('sort_order')
-            ->get();
+            $facilities = Facility::where('is_active', true)
+                ->orderBy('sort_order')
+                ->get();
 
-        $lecturers = Lecturer::where('is_active', true)
-            ->orderBy('name')
-            ->take(8)
-            ->get();
+            $lecturerPrograms = Program::with(['lecturers' => function($query) {
+                    $query->where('is_active', true)->orderBy('name');
+                }])
+                ->whereHas('lecturers', function($query) {
+                    $query->where('is_active', true);
+                })
+                ->where('is_active', true)
+                ->get();
 
-        $statistics = $this->getStatistics();
-        $settings = $this->getPublicSettings();
-        $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->take(6)->get();
+            $lecturers = Lecturer::where('is_active', true)
+                ->orderBy('name')
+                ->take(12)
+                ->get();
 
-        return view('home', compact(
-            'news',
-            'partners',
-            'services',
-            'facilities',
-            'lecturers',
-            'statistics',
-            'settings',
-            'testimonials'
-        ));
+            $statistics = $this->getStatistics();
+            $settings = $this->getPublicSettings();
+            $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->take(6)->get();
+
+            return view('home', compact(
+                'news',
+                'partners',
+                'services',
+                'facilities',
+                'lecturers',
+                'lecturerPrograms',
+                'statistics',
+                'settings',
+                'testimonials'
+            ))->render();
+        });
     }
 
     /**
@@ -218,28 +230,30 @@ class HomeController extends Controller
      */
     private function getStatistics()
     {
-        return [
-            'mahasiswa' => [
-                'value' => (int) Setting::getValue('stat_mahasiswa', '2500'),
-                'suffix' => Setting::getValue('stat_mahasiswa_suffix', '+'),
-                'label' => 'Mahasiswa Aktif'
-            ],
-            'dosen' => [
-                'value' => (int) Setting::getValue('stat_dosen', '150'),
-                'suffix' => Setting::getValue('stat_dosen_suffix', '+'),
-                'label' => 'Dosen Berkualitas'
-            ],
-            'kepuasan' => [
-                'value' => (int) Setting::getValue('stat_kepuasan', '95'),
-                'suffix' => Setting::getValue('stat_kepuasan_suffix', '%'),
-                'label' => 'Tingkat Kepuasan'
-            ],
-            'mitra' => [
-                'value' => (int) Setting::getValue('stat_mitra', '50'),
-                'suffix' => Setting::getValue('stat_mitra_suffix', '+'),
-                'label' => 'Mitra Industri'
-            ],
-        ];
+        return Cache::remember('site_statistics', 86400, function() {
+            return [
+                'mahasiswa' => [
+                    'value' => (int) Setting::getValue('stat_mahasiswa', '2500'),
+                    'suffix' => Setting::getValue('stat_mahasiswa_suffix', '+'),
+                    'label' => 'Mahasiswa Aktif'
+                ],
+                'dosen' => [
+                    'value' => (int) Setting::getValue('stat_dosen', '150'),
+                    'suffix' => Setting::getValue('stat_dosen_suffix', '+'),
+                    'label' => 'Dosen Berkualitas'
+                ],
+                'kepuasan' => [
+                    'value' => (int) Setting::getValue('stat_kepuasan', '95'),
+                    'suffix' => Setting::getValue('stat_kepuasan_suffix', '%'),
+                    'label' => 'Tingkat Kepuasan'
+                ],
+                'mitra' => [
+                    'value' => (int) Setting::getValue('stat_mitra', '50'),
+                    'suffix' => Setting::getValue('stat_mitra_suffix', '+'),
+                    'label' => 'Mitra Industri'
+                ],
+            ];
+        });
     }
 
     /**

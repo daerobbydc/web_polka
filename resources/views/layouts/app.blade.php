@@ -77,6 +77,8 @@
     {{-- Favicon --}}
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#0f172a">
 
     {{-- Preconnect for performance --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,7 +116,25 @@
     @stack('styles')
     @livewireStyles
 </head>
-<body>
+<body class="antialiased">
+    {{-- Global Skeleton Loader --}}
+    <div id="global-loader" class="fixed inset-0 z-[10000] bg-white dark:bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="w-full max-w-7xl px-6 space-y-12">
+            <div class="flex items-center justify-between mb-12">
+                <div class="h-12 w-48 bg-slate-100 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
+                <div class="flex gap-4">
+                    <div class="h-10 w-24 bg-slate-50 dark:bg-slate-900 rounded-xl animate-pulse"></div>
+                    <div class="h-10 w-24 bg-slate-50 dark:bg-slate-900 rounded-xl animate-pulse"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="h-96 bg-slate-100 dark:bg-slate-800 rounded-[2.5rem] animate-pulse"></div>
+                <div class="h-96 bg-slate-100 dark:bg-slate-800 rounded-[2.5rem] animate-pulse"></div>
+                <div class="h-96 bg-slate-100 dark:bg-slate-800 rounded-[2.5rem] animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
     {{-- Skip to main content for accessibility --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-white focus:text-blue-600 focus:px-4 focus:py-2 focus:rounded-lg">
         Lewati ke konten utama
@@ -137,6 +157,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
         </svg>
     </button>
+
+    {{-- Search Modal --}}
+    <x-search-modal />
 
     {{-- Toast Container --}}
     <div id="toast-container" class="toast-container"></div>
@@ -167,7 +190,18 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                // navigator.serviceWorker.register('/sw.js');
+                navigator.serviceWorker.register('/sw.js').then(reg => {
+                    console.log('Service Worker registered');
+                }).catch(err => {
+                    console.log('Service Worker registration failed: ', err);
+                });
+                
+                // Hide global loader
+                const loader = document.getElementById('global-loader');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.remove(), 700);
+                }
             });
         }
     </script>

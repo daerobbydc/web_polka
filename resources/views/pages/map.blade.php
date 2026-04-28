@@ -423,7 +423,7 @@
 
 @section('content')
 {{-- Hero Section --}}
-<section class="relative pt-8 pb-20 md:pt-12 md:pb-32 bg-gradient-hero overflow-hidden map-hero">
+<section class="relative pt-8 pb-20 md:pt-12 md:pb-28 bg-gradient-hero overflow-hidden map-hero">
     <div class="absolute inset-0 bg-grid-pattern opacity-20"></div>
     
     {{-- Decorative Blobs --}}
@@ -438,8 +438,8 @@
             ]" />
         </div>
 
-        <div class="text-center mt-12 reveal active">
-            <span class="inline-flex items-center px-4 py-1.5 bg-white/10 backdrop-blur-md text-blue-100 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 mb-6">📍 Eksplorasi Virtual</span>
+        <div class="text-center mt-12 reveal">
+            <span class="inline-flex items-center px-4 py-1.5 bg-white/10 backdrop-blur-md text-blue-100 rounded-full text-[10px] font-black uppercase tracking-widest border border-white/20 mb-6">📍 Peta Interaktif</span>
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight">Peta Kampus</h1>
             <p class="text-blue-100/80 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
                 Jelajahi setiap sudut kampus Politeknik Krakatau dengan mudah dan cepat melalui peta interaktif kami.
@@ -451,9 +451,9 @@
 
 {{-- Map Wrapper --}}
 <div class="w-full max-w-[1400px] mx-auto px-6 md:px-12 map-wrapper">
-    <div class="map-interface reveal">
+    <div class="map-interface shadow-2xl">
         {{-- Map --}}
-        <div id="map"></div>
+        <div id="map" style="width: 100%; height: 750px; min-height: 500px; background: #f1f5f9;"></div>
 
         {{-- Sidebar --}}
         <div class="map-sidebar">
@@ -553,12 +553,22 @@
     // Initialize map
     const map = L.map('map', {
         zoomControl: false,
-        attributionControl: false
+        attributionControl: false,
+        fadeAnimation: true,
+        markerZoomAnimation: true
     }).setView([-5.9934, 106.0245], 17);
 
-    L.tileLayer(tileUrl, {
+    // Primary layer
+    const baseLayer = L.tileLayer(tileUrl, {
         maxZoom: 20,
+        subdomains: 'abcd',
     }).addTo(map);
+
+    // Fallback layer in case primary fails to load tiles
+    baseLayer.on('tileerror', function() {
+        console.warn('Primary tiles failed, switching to fallback');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    });
 
     L.control.zoom({
         position: 'bottomleft'
@@ -634,33 +644,37 @@
     }
 
     // Search Functionality
-    const searchInput = document.getElementById('facilitySearch');
+    const facilitySearchInput = document.getElementById('facilitySearch');
     const noResults = document.getElementById('noResults');
     
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
-        const cards = document.querySelectorAll('.facility-card');
-        let found = 0;
-        
-        cards.forEach(card => {
-            const title = card.getAttribute('data-title');
-            if (title.includes(query)) {
-                card.style.display = 'block';
-                found++;
+    if (facilitySearchInput) {
+        facilitySearchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.facility-card');
+            let found = 0;
+            
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                if (title.includes(query)) {
+                    card.style.display = 'block';
+                    found++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (found === 0) {
+                noResults.classList.remove('hidden');
             } else {
-                card.style.display = 'none';
+                noResults.classList.add('hidden');
             }
         });
-
-        if (found === 0) {
-            noResults.classList.remove('hidden');
-        } else {
-            noResults.classList.add('hidden');
-        }
-    });
+    }
 
     // Auto-resize
-    setTimeout(() => { map.invalidateSize(); }, 400);
+    setTimeout(() => { map.invalidateSize(); }, 100);
+    setTimeout(() => { map.invalidateSize(); }, 500);
+    setTimeout(() => { map.invalidateSize(); }, 1000);
 
     // Modal Functions
     const modal = document.getElementById('facilityModal');
@@ -693,7 +707,7 @@
         modalTag.innerText = 'Campus Facility';
         modalTag.style.background = facility.bg_color || '#eff6ff';
         modalTag.style.color = facility.color || '#3b82f6';
-        modalDesc.innerHTML = facility.description || 'Fasilitas Politeknik Krakatau yang mendukung kenyamanan dan efisiensi kegiatan akademik bagi seluruh civitas akademika.';
+        modalDesc.innerHTML = facility.description || 'Fasilitas Politeknik Krakatau yang mendukung kenyamanan dan efisiensi kegiatan akademik bagi seluruh mahasiswa dan dosen.';
         modalLoc.innerText = facility.location_name || 'Main Campus';
         
         modal.classList.add('active');

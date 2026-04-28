@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Lecturer;
 use App\Models\Program;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Helpers\ImageHelper;
+use Illuminate\Support\Facades\Cache;
 
 class LecturerController extends Controller
 {
@@ -77,19 +78,13 @@ class LecturerController extends Controller
 
         // Handle Cropped Image (Base64)
         if ($request->filled('cropped_image')) {
-            $image_data = $request->input('cropped_image');
-            $image_array_1 = explode(";", $image_data);
-            $image_array_2 = explode(",", $image_array_1[1]);
-            $data_decoded = base64_decode($image_array_2[1]);
-            
-            $image_name = 'lecturers/' . time() . '.png';
-            Storage::disk('public')->put($image_name, $data_decoded);
-            $data['photo'] = $image_name;
+            $data['photo'] = ImageHelper::uploadFromBase64($request->input('cropped_image'), 'lecturers', 400, 400);
         } elseif ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('lecturers', 'public');
+            $data['photo'] = ImageHelper::uploadAndOptimize($request->file('photo'), 'lecturers', 400, 400);
         }
 
         Lecturer::create($data);
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil ditambahkan');
     }
@@ -146,27 +141,16 @@ class LecturerController extends Controller
         // Handle Cropped Image (Base64)
         if ($request->filled('cropped_image')) {
             // Delete old photo if exists
-            if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
-                Storage::disk('public')->delete($lecturer->photo);
-            }
-
-            $image_data = $request->input('cropped_image');
-            $image_array_1 = explode(";", $image_data);
-            $image_array_2 = explode(",", $image_array_1[1]);
-            $data_decoded = base64_decode($image_array_2[1]);
-            
-            $image_name = 'lecturers/' . time() . '.png';
-            Storage::disk('public')->put($image_name, $data_decoded);
-            $data['photo'] = $image_name;
+            ImageHelper::delete($lecturer->photo);
+            $data['photo'] = ImageHelper::uploadFromBase64($request->input('cropped_image'), 'lecturers', 400, 400);
         } elseif ($request->hasFile('photo')) {
             // Delete old photo if exists
-            if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
-                Storage::disk('public')->delete($lecturer->photo);
-            }
-            $data['photo'] = $request->file('photo')->store('lecturers', 'public');
+            ImageHelper::delete($lecturer->photo);
+            $data['photo'] = ImageHelper::uploadAndOptimize($request->file('photo'), 'lecturers', 400, 400);
         }
 
         $lecturer->update($data);
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil diperbarui');
     }
@@ -179,11 +163,10 @@ class LecturerController extends Controller
         $lecturer = Lecturer::findOrFail($id);
 
         // Delete photo if exists
-        if ($lecturer->photo && Storage::disk('public')->exists($lecturer->photo)) {
-            Storage::disk('public')->delete($lecturer->photo);
-        }
+        ImageHelper::delete($lecturer->photo);
 
         $lecturer->delete();
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.lecturers.index')->with('success', 'Data dosen berhasil dihapus');
     }

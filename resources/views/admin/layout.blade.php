@@ -114,6 +114,42 @@
         .dark-mode-transition * {
             transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
         }
+
+        /* Jodit Fullsize Fix (Comprehensive) */
+        .jodit_fullsize, 
+        .jodit-fullsize,
+        .jodit_fullsize_true,
+        .jodit-fullsize-krakatau {
+            z-index: 9999999 !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            background: white !important;
+        }
+
+        .dark .jodit-fullsize-krakatau {
+            background: #0f172a !important;
+        }
+
+        /* Global Admin Page Header Spacing */
+        .sticky-header, .page-header {
+            margin-bottom: 2.5rem !important; /* mb-10 */
+            padding-bottom: 1.5rem !important; /* pb-6 */
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6) !important;
+        }
+
+        .dark .sticky-header, .dark .page-header {
+            border-bottom-color: rgba(51, 65, 85, 0.5) !important;
+        }
+
+        /* Ensure parent doesn't clip the editor */
+        body:has(.jodit_fullsize), 
+        body:has(.jodit-fullsize),
+        body:has(.jodit-fullsize-krakatau) {
+            overflow: hidden !important;
+        }
     </style>
     @stack('styles')
 </head>

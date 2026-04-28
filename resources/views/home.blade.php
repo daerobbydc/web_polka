@@ -52,11 +52,25 @@
             transform: translateY(0);
         }
 
-        .reveal-delay-1 { transition-delay: 100ms; }
-        .reveal-delay-2 { transition-delay: 200ms; }
-        .reveal-delay-3 { transition-delay: 300ms; }
-        .reveal-delay-4 { transition-delay: 400ms; }
-        .reveal-delay-5 { transition-delay: 500ms; }
+        .reveal-delay-1 {
+            transition-delay: 100ms;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 200ms;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 300ms;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 400ms;
+        }
+
+        .reveal-delay-5 {
+            transition-delay: 500ms;
+        }
 
         @media (max-width: 768px) {
             .reveal {
@@ -64,39 +78,6 @@
             }
         }
 
-        /* Premium Service Card Interactivity */
-        .service-card {
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            transform-style: preserve-3d;
-            perspective: 1000px;
-        }
-
-        .service-card:hover {
-            transform: translateY(-12px) rotateX(4deg) rotateY(-2deg);
-        }
-
-        .service-card-icon {
-            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .service-card:hover .service-card-icon {
-            transform: translateZ(30px) scale(1.1);
-            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.2);
-        }
-
-        .service-card-glow {
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 182, 212, 0.1), transparent 70%);
-            opacity: 0;
-            transition: opacity 0.5s;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .service-card:hover .service-card-glow {
-            opacity: 1;
-        }
     </style>
 
     {{-- Hero Section --}}
@@ -109,8 +90,10 @@
             </div>
 
             {{-- Subtle Mesh Gradients with Parallax --}}
-            <div class="bg-parallax absolute top-[-10%] right-[-10%] w-[50%] h-[60%] bg-blue-600/20 blur-[120px] rounded-full" data-speed="0.05"></div>
-            <div class="bg-parallax absolute bottom-[-10%] left-[-10%] w-[40%] h-[50%] bg-indigo-600/10 blur-[100px] rounded-full" data-speed="-0.03"></div>
+            <div class="bg-parallax absolute top-[-10%] right-[-10%] w-[50%] h-[60%] bg-blue-600/20 blur-[120px] rounded-full"
+                data-speed="0.05"></div>
+            <div class="bg-parallax absolute bottom-[-10%] left-[-10%] w-[40%] h-[50%] bg-indigo-600/10 blur-[100px] rounded-full"
+                data-speed="-0.03"></div>
 
             {{-- Precision Tech Grid --}}
             <div class="absolute inset-0 opacity-[0.15]"
@@ -118,7 +101,9 @@
             </div>
 
             {{-- Architectural Lines --}}
-            <div class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-white/10 via-white/5 to-transparent"></div>
+            <div
+                class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-white/10 via-white/5 to-transparent">
+            </div>
         </div>
 
         {{-- Main Content Container --}}
@@ -147,7 +132,7 @@
                             class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-[1.1] tracking-tighter">
                             Bangun Karir<br>
                             <span id="typed-keyword"
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-200 animate-gradient-x shadow-glow">Masa
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-600 to-yellow-400 animate-gradient-x shadow-glow">Masa
                                 Depan</span>
                         </h1>
                         <p class="text-lg md:text-2xl font-bold text-slate-400 mb-10 italic opacity-80">di Politeknik
@@ -177,7 +162,7 @@
                                 </svg>
                             </a>
                             <a href="{{ route('map.index') }}"
-                                class="flex-1 px-4 py-3.5 bg-slate-900 text-white rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-600 transition-all text-center flex items-center justify-center gap-1.5 group">
+                                class="flex-1 px-4 py-3.5 bg-yellow-500 text-white rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-600 transition-all text-center flex items-center justify-center gap-1.5 group">
                                 Peta
                                 <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
@@ -303,9 +288,11 @@
     {{-- Services Section - Premium Cool White --}}
     <section class="py-16 md:py-24 relative overflow-hidden bg-white">
         <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
-             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 32px 32px;">
+            style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 32px 32px;">
         </div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-cyan-500/5 blur-[120px] rounded-full"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-cyan-500/5 blur-[120px] rounded-full">
+        </div>
 
         <div class="relative w-full max-w-[1400px] mx-auto px-6">
             <div class="text-center mb-12 reveal">
@@ -313,7 +300,8 @@
                     class="inline-flex items-center px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-100 text-cyan-600 text-[10px] font-black uppercase tracking-widest mb-6">🚀
                     Layanan Digital</span>
                 <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
-                    Layanan <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Unggulan</span>
+                    Layanan <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Unggulan</span>
                 </h2>
                 <p class="text-slate-500 mx-auto max-w-xl font-medium">
                     Sistem informasi terintegrasi untuk mendukung efisiensi akademik dan administrasi.
@@ -321,40 +309,62 @@
             </div>
 
             @if($services->count() > 0)
-                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
-                    @foreach($services as $service)
-                        <div class="reveal" style="transition-delay: {{ $loop->index * 100 }}ms;">
-                            {{-- Interactive Service Card --}}
-                            <div class="service-card group relative p-5 sm:p-6 lg:p-8 bg-white border border-slate-100 rounded-2xl sm:rounded-[2.5rem] hover:border-cyan-200 transition-all duration-500 text-center h-full flex flex-col items-center overflow-hidden">
-                                {{-- Spotlight Effect inside Card --}}
-                                <div class="service-card-glow"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8">
+                @foreach($services as $service)
+                    <div class="reveal" style="transition-delay: {{ $loop->index * 100 }}ms;">
+                        {{-- Premium Service Card --}}
+                        <div class="service-card group relative p-8 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[2rem] hover:border-blue-500/30 transition-all duration-500 flex flex-col items-center text-center h-full overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-blue-500/10">
+                            
+                            {{-- Dynamic Decorative Gradient --}}
+                            <div class="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br {{ $service->color ?? 'from-blue-500 to-indigo-600' }} opacity-[0.03] group-hover:opacity-[0.08] rounded-full blur-3xl transition-opacity duration-500"></div>
+                            
+                            {{-- Icon/Image Container --}}
+                            <div class="relative mb-8">
+                                {{-- Subtle Background Glow --}}
+                                <div class="absolute inset-0 bg-gradient-to-br {{ $service->color ?? 'from-blue-500 to-indigo-600' }} blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
                                 
-                                <div class="service-card-icon relative z-10 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 mb-5 sm:mb-6 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl bg-cyan-50 text-cyan-500 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-500 shadow-sm">
-                                    @if($service->image)
-                                        <img src="{{ asset('storage/' . $service->image) }}" class="w-full h-full object-cover">
+                                <div class="relative w-24 h-24 rounded-3xl flex items-center justify-center text-5xl bg-gradient-to-br {{ $service->bg_color ?? 'from-slate-50 to-slate-100' }} dark:{{ $service->bg_color ?? 'from-slate-800 to-slate-900' }} shadow-inner border border-white/50 dark:border-slate-700/50 overflow-hidden group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
+                                    @if(!empty($service->image))
+                                        <img src="{{ Str::startsWith($service->image, 'http') ? $service->image : url('storage/' . $service->image) }}" 
+                                             class="w-full h-full object-cover" 
+                                             alt="{{ $service->title }}">
+                                    @elseif(!empty($service->icon))
+                                        <div class="drop-shadow-sm">
+                                            {!! $service->icon !!}
+                                        </div>
                                     @else
-                                        <svg class="w-7 h-7 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                        <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     @endif
                                 </div>
-                                <h3 class="relative z-10 font-bold text-slate-800 mb-2 sm:mb-3 text-xs sm:text-base lg:text-lg leading-tight group-hover:text-cyan-600 transition-colors">
+                            </div>
+
+                            {{-- Content --}}
+                            <div class="relative z-10 flex-grow">
+                                <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors tracking-tight">
                                     {{ $service->title }}
                                 </h3>
-                                <p class="relative z-10 text-[10px] sm:text-sm text-slate-500 leading-relaxed line-clamp-2 sm:line-clamp-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                                     {{ $service->description }}
                                 </p>
-                                @if($service->href)
-                                    <a href="{{ $service->href }}" class="absolute inset-0 z-20"></a>
-                                @endif
-                                
-                                {{-- Bottom accent line --}}
-                                <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                             </div>
+
+                            {{-- Action Label --}}
+                            <div class="mt-8 flex items-center gap-2 px-6 py-2 rounded-full bg-slate-50 dark:bg-slate-800 text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                                <span class="text-[9px] font-black uppercase tracking-[0.2em]">Buka Layanan</span>
+                                <svg class="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </div>
+
+                            @if($service->href)
+                                <a href="{{ $service->href }}" class="absolute inset-0 z-20" aria-label="Akses {{ $service->title }}"></a>
+                            @endif
                         </div>
-                    @endforeach
-                </div>
+                    </div>
+                @endforeach
+            </div>
             @endif
         </div>
     </section>
@@ -363,22 +373,30 @@
     <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-t border-slate-100">
         {{-- Subtle Light Grid --}}
         <div class="absolute inset-0 opacity-[0.05] pointer-events-none"
-             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
+            style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
         </div>
-        
+
         {{-- Soft Cinematic Glows --}}
-        <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="absolute bottom-0 left-[-5%] w-[500px] h-[500px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none"></div>
+        <div
+            class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-blue-500/5 blur-[120px] rounded-full pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-[-5%] w-[500px] h-[500px] bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none">
+        </div>
 
         <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
                 <div class="max-w-2xl">
-                    <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-4">📰 Informasi Terkini</span>
+                    <span
+                        class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-4">📰
+                        Informasi Terkini</span>
                     <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
-                        Berita & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Pengumuman</span>
+                        Berita & <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Pengumuman</span>
                     </h2>
                     <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-xl font-medium">
-                        Tetap ikuti perkembangan terbaru mengenai kegiatan akademik, prestasi mahasiswa, dan inovasi kampus kami.
+                        Tetap ikuti perkembangan terbaru mengenai kegiatan akademik, prestasi mahasiswa, dan inovasi kampus
+                        kami.
                     </p>
                 </div>
                 <div class="mt-8 md:mt-0">
@@ -399,46 +417,53 @@
                     <div class="swiper-wrapper">
                         @foreach($news as $newsItem)
                             <div class="swiper-slide h-auto">
-                                <article
-                                    class="group h-full bg-white border border-slate-200/60 rounded-[2.5rem] p-5 md:p-6 hover:shadow-[0_20px_50px_rgba(59,130,246,0.1)] hover:border-blue-200 transition-all duration-500 flex flex-col relative overflow-hidden">
-                                    {{-- Image --}}
-                                    <div class="relative h-64 rounded-[2rem] overflow-hidden mb-8 shadow-md">
+                                <article class="group h-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[2.5rem] hover:shadow-[0_20px_60px_rgba(59,130,246,0.12)] hover:border-blue-400/30 transition-all duration-500 flex flex-col relative overflow-hidden">
+                                    
+                                    {{-- Image with Gradient Overlay --}}
+                                    <div class="relative h-64 overflow-hidden group/img">
                                         @if($newsItem->image)
                                             <img src="{{ Str::startsWith($newsItem->image, 'http://') || Str::startsWith($newsItem->image, 'https://') ? $newsItem->image : asset('storage/' . $newsItem->image) }}"
-                                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                                class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                                                 alt="{{ $newsItem->title }}">
                                         @else
-                                            <div class="w-full h-full bg-slate-50 flex items-center justify-center text-4xl">📰</div>
+                                            <div class="w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center text-4xl">📰</div>
                                         @endif
-                                        <div class="absolute top-4 left-4">
-                                            <span
-                                                class="px-3 py-1 bg-white/90 backdrop-blur-md text-slate-900 text-[9px] font-black uppercase tracking-widest rounded-lg shadow-sm">Update</span>
+                                        
+                                        {{-- Overlay Gradient --}}
+                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                        
+                                        {{-- Floating Date Tag --}}
+                                        <div class="absolute top-6 left-6">
+                                            <div class="px-4 py-2 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl flex flex-col items-center">
+                                                <span class="text-[14px] font-black text-blue-600 leading-none">{{ $newsItem->published_at->format('d') }}</span>
+                                                <span class="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{{ $newsItem->published_at->format('M') }}</span>
+                                            </div>
+                                        </div>
+
+                                        {{-- Category Badge --}}
+                                        <div class="absolute bottom-6 left-6">
+                                            <span class="px-3 py-1 bg-blue-600 text-white text-[9px] font-black uppercase tracking-[0.2em] rounded-lg shadow-lg">Berita</span>
                                         </div>
                                     </div>
 
                                     {{-- Content --}}
-                                    <div class="flex-grow flex flex-col px-2">
-                                        <div
-                                            class="flex items-center gap-3 mb-4 text-blue-600 text-[10px] font-black uppercase tracking-widest">
-                                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full animate-pulse"></span>
-                                            {{ $newsItem->published_at->format('d M Y') }}
-                                        </div>
-                                        <h3
-                                            class="text-xl font-bold text-slate-900 mb-4 line-clamp-2 group-hover:text-blue-600 transition-colors leading-snug tracking-tight">
+                                    <div class="p-8 flex flex-col flex-grow">
+                                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-4 line-clamp-2 group-hover:text-blue-600 transition-colors leading-snug tracking-tight">
                                             {{ $newsItem->title }}
                                         </h3>
-                                        <p class="text-slate-500 text-sm leading-relaxed line-clamp-3 mb-8 opacity-80">
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-8 opacity-90">
                                             {!! strip_tags($newsItem->excerpt ?? $newsItem->content) !!}
                                         </p>
-                                        <div class="mt-auto pt-6 border-t border-slate-50">
+                                        
+                                        <div class="mt-auto pt-6 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
                                             <a href="{{ url('/news/' . $newsItem->slug) }}"
-                                                class="inline-flex items-center gap-2 text-slate-900 text-[10px] font-black uppercase tracking-widest group/link hover:text-blue-600 transition-colors">
+                                                class="group/btn inline-flex items-center gap-3 text-blue-600 font-black text-[10px] uppercase tracking-widest">
                                                 Baca Selengkapnya
-                                                <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none"
-                                                    stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
-                                                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                                </svg>
+                                                <div class="w-8 h-8 rounded-full bg-blue-50 group-hover/btn:bg-blue-600 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                                    </svg>
+                                                </div>
                                             </a>
                                         </div>
                                     </div>
@@ -478,7 +503,7 @@
     <section class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
         {{-- Subtle Light Background Texture --}}
         <div class="absolute inset-0 opacity-[0.4] pointer-events-none"
-             style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
+            style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
         </div>
         <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent"></div>
         <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent"></div>
@@ -489,7 +514,8 @@
                     class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">🏢
                     Fasilitas Modern</span>
                 <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
-                    Fasilitas <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Kampus</span>
+                    Fasilitas <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Kampus</span>
                 </h2>
                 <p class="text-slate-500 max-w-2xl mx-auto mb-16 font-medium">
                     Mendukung proses belajar mengajar dengan fasilitas berstandar industri dan teknologi terkini.
@@ -502,8 +528,10 @@
                                 <div
                                     class="p-8 bg-white border border-slate-200/60 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 transition-all duration-500 text-left relative overflow-hidden">
                                     {{-- Accent decoration --}}
-                                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150"></div>
-                                    
+                                    <div
+                                        class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150">
+                                    </div>
+
                                     <div
                                         class="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-3xl overflow-hidden group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
                                         @if($facility->image)
@@ -513,7 +541,8 @@
                                         @endif
                                     </div>
                                     <div class="relative z-10">
-                                        <h3 class="font-bold text-slate-800 mb-2 text-lg group-hover:text-blue-600 transition-colors">
+                                        <h3
+                                            class="font-bold text-slate-800 mb-2 text-lg group-hover:text-blue-600 transition-colors">
                                             {{ $facility->title }}
                                         </h3>
                                         <p class="text-sm text-slate-500 leading-relaxed line-clamp-2 opacity-80">
@@ -527,8 +556,9 @@
                     <div class="text-center mt-20 reveal">
                         <a href="{{ route('map.index') }}"
                             class="inline-flex items-center gap-3 px-10 py-4 bg-white border border-slate-200 text-slate-600 rounded-full font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all group shadow-sm hover:shadow-blue-500/20">
-                            Eksplorasi Semua Fasilitas
-                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            Lihat Semua Fasilitas
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                                     d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
@@ -539,128 +569,134 @@
         </div>
     </section>
 
-    {{-- Lecturers Section - Premium Cool White --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-b border-slate-100">
+    {{-- Lecturers Section - Premium Tabbed View --}}
+    <section class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-b border-slate-100"
+        x-data="{ activeProdi: 'all' }">
         {{-- Modern Background Accents --}}
-        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4"></div>
-        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/30 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4"></div>
+        <div
+            class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/30 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4">
+        </div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
-            <div class="text-center mb-16 reveal">
-                <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">
+            <div class="text-center mb-12 reveal">
+                <span
+                    class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">
                     <span class="w-2 h-2 rounded-full bg-blue-500 mr-2 animate-pulse"></span>
-                    Tenaga Pengajar
+                    Dosen Kami
                 </span>
                 <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
-                    Dosen <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Profesional</span>
+                    Dosen <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Profesional</span>
                 </h2>
                 <p class="text-slate-500 max-w-2xl mx-auto font-medium text-base md:text-lg">
-                    Dibimbing oleh para ahli dan praktisi industri yang berdedikasi tinggi.
+                    Dibimbing oleh para ahli dan praktisi industri yang berdedikasi tinggi di setiap program studi.
                 </p>
             </div>
 
-            @if($lecturers->count() > 0)
-                <div class="swiper lecturer-swiper overflow-visible">
-                    <div class="swiper-wrapper">
-                        @foreach($lecturers as $lecturer)
-                            <div class="swiper-slide h-auto">
-                                <div class="reveal group relative bg-white border border-slate-200/60 rounded-[2.5rem] p-8 hover:border-blue-300 hover:shadow-[0_20px_50px_rgba(37,99,235,0.08)] transition-all duration-500 text-center h-full flex flex-col items-center">
-                                    {{-- Photo --}}
-                                    <div class="relative w-32 h-32 md:w-36 md:h-36 mb-6 rounded-full overflow-hidden border-4 border-white shadow-xl group-hover:scale-105 transition-transform duration-500">
-                                        <img src="{{ $lecturer->photo_url }}" class="w-full h-full object-cover" alt="{{ $lecturer->name }}">
-                                    </div>
+            {{-- Prodi Navigation Tabs --}}
+            <div class="flex flex-wrap justify-center gap-3 mb-16 reveal">
+                <button @click="activeProdi = 'all'"
+                    :class="activeProdi === 'all' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 hover:bg-slate-50 border border-slate-200'"
+                    class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
+                    Semua Dosen
+                </button>
+                @foreach($lecturerPrograms as $program)
+                    <button @click="activeProdi = '{{ $program->id }}'"
+                        :class="activeProdi === '{{ $program->id }}' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 hover:bg-slate-50 border border-slate-200'"
+                        class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
+                        {{ $program->name }}
+                    </button>
+                @endforeach
+            </div>
 
-                                    {{-- Name & Title --}}
-                                    <div class="mb-4 flex-grow">
-                                        <h3 class="font-bold text-slate-800 text-base md:text-lg leading-tight mb-2 min-h-[3rem] flex items-center justify-center group-hover:text-blue-600 transition-colors">
-                                            {{ $lecturer->name }}
-                                        </h3>
-                                        <p class="text-[10px] font-black text-blue-500 uppercase tracking-widest">
-                                            {{ $lecturer->position ?? 'Lektor Kepala' }}
-                                        </p>
-                                    </div>
-
-                                    {{-- Social/Academic Icons --}}
-                                    <div class="flex items-center justify-center gap-3 mb-8 min-h-[2.5rem]">
-                                        @php
-                                            $hasLinks = $lecturer->scholar_url || $lecturer->sinta_url || $lecturer->scopus_url;
-                                        @endphp
-
-                                        @if($lecturer->scholar_url)
-                                            <a href="{{ $lecturer->scholar_url }}" target="_blank" 
-                                               class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white hover:border-blue-200 transition-all shadow-sm hover:shadow-md"
-                                               title="Google Scholar">
-                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Scholar_logo.svg/1024px-Google_Scholar_logo.svg.png" class="w-full h-auto" alt="Scholar">
-                                            </a>
-                                        @endif
-                                        
-                                        @if($lecturer->sinta_url)
-                                            <a href="{{ $lecturer->sinta_url }}" target="_blank" 
-                                               class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white hover:border-blue-200 transition-all shadow-sm hover:shadow-md"
-                                               title="SINTA">
-                                                <img src="https://idp-id.com/wp-content/uploads/2021/04/Sinta-Logo.png" class="w-full h-auto" alt="Sinta">
-                                            </a>
-                                        @endif
-
-                                        @if($lecturer->scopus_url)
-                                            <a href="{{ $lecturer->scopus_url }}" target="_blank" 
-                                               class="w-9 h-9 rounded-full bg-slate-50 border border-slate-100 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white hover:border-blue-200 transition-all shadow-sm hover:shadow-md"
-                                               title="Scopus">
-                                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Scopus_logo.svg/2560px-Scopus_logo.svg.png" class="w-full h-auto" alt="Scopus">
-                                            </a>
-                                        @endif
-
-                                        @if(!$hasLinks)
-                                            <div class="flex flex-col items-center opacity-30">
-                                                <div class="w-8 h-1 bg-slate-200 rounded-full mb-1"></div>
-                                                <span class="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">Akademik</span>
-                                            </div>
-                                        @endif
-                                    </div>
-
-                                    {{-- Action Button --}}
-                                    <a href="{{ $lecturer->sinta_url ?? url('/dosen/' . $lecturer->id) }}"
-                                        @if($lecturer->sinta_url) target="_blank" @endif
-                                        class="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all duration-300">
-                                        Lihat Profil
-                                    </a>
-                                </div>
-                            </div>
-                        @endforeach
+            {{-- Panel: Semua Dosen --}}
+            <div x-show="activeProdi === 'all'" x-transition:enter="transition ease-out duration-500"
+                x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
+                @if($lecturers->count() > 0)
+                    <div class="swiper lecturer-swiper-all overflow-visible">
+                        <div class="swiper-wrapper">
+                            @foreach($lecturers as $lecturer)
+                                @include('partials.lecturer-card', ['lecturer' => $lecturer])
+                            @endforeach
+                        </div>
+                        {{-- Navigation --}}
+                        <div class="flex justify-center gap-4 mt-12">
+                            <button
+                                class="lecturer-all-prev w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button
+                                class="lecturer-all-next w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    {{-- Navigation --}}
-                    <div class="flex justify-center gap-4 mt-12">
-                        <button class="lecturer-prev w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/></svg>
-                        </button>
-                        <button class="lecturer-next w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"/></svg>
-                        </button>
+                @endif
+            </div>
+
+            {{-- Panels: Per Prodi --}}
+            @foreach($lecturerPrograms as $program)
+                <div x-show="activeProdi === '{{ $program->id }}'" x-cloak x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8" x-transition:enter-end="opacity-100 translate-y-0">
+                    <div class="swiper lecturer-swiper-{{ $program->id }} overflow-visible">
+                        <div class="swiper-wrapper">
+                            @foreach($program->lecturers as $lecturer)
+                                @include('partials.lecturer-card', ['lecturer' => $lecturer])
+                            @endforeach
+                        </div>
+                        {{-- Navigation --}}
+                        <div class="flex justify-center gap-4 mt-12">
+                            <button
+                                class="lecturer-{{ $program->id }}-prev w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button
+                                class="lecturer-{{ $program->id }}-next w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
-
-                <script>
-                    document.addEventListener('DOMContentLoaded', function () {
-                        new Swiper('.lecturer-swiper', {
-                            slidesPerView: 1,
-                            spaceBetween: 30,
-                            loop: true,
-                            grabCursor: true,
-                            autoplay: { delay: 4000 },
-                            navigation: {
-                                nextEl: '.lecturer-next',
-                                prevEl: '.lecturer-prev',
-                            },
-                            breakpoints: {
-                                640: { slidesPerView: 2 },
-                                1024: { slidesPerView: 3 },
-                                1280: { slidesPerView: 4 },
-                            }
-                        });
-                    });
-                </script>
-            @endif
+            @endforeach
         </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const initSwiper = (selector, next, prev) => {
+                    new Swiper(selector, {
+                        slidesPerView: 1,
+                        spaceBetween: 30,
+                        loop: false,
+                        grabCursor: true,
+                        navigation: { nextEl: next, prevEl: prev },
+                        breakpoints: {
+                            640: { slidesPerView: 2 },
+                            1024: { slidesPerView: 3 },
+                            1280: { slidesPerView: 4 },
+                        }
+                    });
+                };
+
+                // Init All
+                initSwiper('.lecturer-swiper-all', '.lecturer-all-next', '.lecturer-all-prev');
+
+                // Init Per Prodi
+                @foreach($lecturerPrograms as $program)
+                    initSwiper('.lecturer-swiper-{{ $program->id }}', '.lecturer-{{ $program->id }}-next', '.lecturer-{{ $program->id }}-prev');
+                @endforeach
+                    });
+        </script>
     </section>
 
     {{-- Testimonials Section --}}
@@ -677,7 +713,7 @@
                             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
                     </span>
-                    Success Stories
+                    Kisah Sukses
                 </div>
                 <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
                     Apa Kata <span class="text-blue-600">Alumni</span> Kami?
@@ -1124,41 +1160,41 @@
                     uColor: { value: new THREE.Color(0x00e8ff) }
                 },
                 vertexShader: `
-                            varying vec2 vUv;
-                            varying vec3 vPosition;
-                            void main() {
-                                vUv = uv;
-                                vPosition = position;
-                                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                            }
-                        `,
+                                    varying vec2 vUv;
+                                    varying vec3 vPosition;
+                                    void main() {
+                                        vUv = uv;
+                                        vPosition = position;
+                                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                                    }
+                                `,
                 fragmentShader: `
-                            uniform float uTime;
-                            uniform sampler2D uTexture;
-                            uniform vec3 uColor;
-                            varying vec2 vUv;
-                            varying vec3 vPosition;
+                                    uniform float uTime;
+                                    uniform sampler2D uTexture;
+                                    uniform vec3 uColor;
+                                    varying vec2 vUv;
+                                    varying vec3 vPosition;
 
-                            void main() {
-                                vec4 texColor = texture2D(uTexture, vUv);
+                                    void main() {
+                                        vec4 texColor = texture2D(uTexture, vUv);
 
-                                // Scanlines effect
-                                float scanline = sin(vUv.y * 100.0 + uTime * 5.0) * 0.1 + 0.9;
+                                        // Scanlines effect
+                                        float scanline = sin(vUv.y * 100.0 + uTime * 5.0) * 0.1 + 0.9;
 
-                                // Flickering effect
-                                float flicker = sin(uTime * 20.0) * 0.05 + 0.95;
+                                        // Flickering effect
+                                        float flicker = sin(uTime * 20.0) * 0.05 + 0.95;
 
-                                // Edge glow
-                                float edgeGlow = pow(1.0 - vUv.y, 2.0) * 0.2;
+                                        // Edge glow
+                                        float edgeGlow = pow(1.0 - vUv.y, 2.0) * 0.2;
 
-                                float alpha = texColor.a * (0.7 + edgeGlow) * flicker;
+                                        float alpha = texColor.a * (0.7 + edgeGlow) * flicker;
 
-                                // Tint the logo with a holographic blue/cyan
-                                vec3 finalColor = mix(texColor.rgb, uColor, 0.4);
+                                        // Tint the logo with a holographic blue/cyan
+                                        vec3 finalColor = mix(texColor.rgb, uColor, 0.4);
 
-                                gl_FragColor = vec4(finalColor * scanline, alpha);
-                            }
-                        `,
+                                        gl_FragColor = vec4(finalColor * scanline, alpha);
+                                    }
+                                `,
                 transparent: true,
                 side: THREE.DoubleSide
             });
@@ -1320,7 +1356,7 @@
                     const rect = heroSection.getBoundingClientRect();
                     const x = ((e.clientX - rect.left) / rect.width) * 100;
                     const y = ((e.clientY - rect.top) / rect.height) * 100;
-                    
+
                     mouseGlow.style.setProperty('--mouse-x', `${x}%`);
                     mouseGlow.style.setProperty('--mouse-y', `${y}%`);
                     mouseGlow.style.opacity = '1';

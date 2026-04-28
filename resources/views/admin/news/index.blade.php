@@ -110,7 +110,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block tracking-tight">
-                                    {{ $item->created_at->format('d M, Y') }}
+                                    {{ ($item->published_at ?? $item->created_at)->format('d M, Y') }}
                                 </span>
                             </td>
                             <td class="px-6 py-4">
