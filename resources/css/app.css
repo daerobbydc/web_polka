@@ -128,7 +128,6 @@
     .service-card:hover .service-card-bg {
         opacity: 1;
     }
-}
 
     /* Reset tipografi dasar agar tidak mepet */
     .jodit-content p { margin-bottom: 1.25rem; }
