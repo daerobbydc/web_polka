@@ -215,24 +215,6 @@
             <main class="flex-1 p-6 sm:p-10">
                 {{-- Flash Messages (Centralized) --}}
                 <div class="max-w-7xl mx-auto">
-                    @if(session('success'))
-                        <div class="mb-8 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 rounded-2xl flex items-center gap-4 animate-fade-in">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            </div>
-                            <p class="text-sm font-bold text-emerald-800 dark:text-emerald-400">{{ session('success') }}</p>
-                        </div>
-                    @endif
-
-                    @if(session('error'))
-                        <div class="mb-8 p-4 bg-rose-50 dark:bg-rose-900/20 border border-rose-100 dark:border-rose-800 rounded-2xl flex items-center gap-4 animate-fade-in">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500 flex items-center justify-center text-white shadow-lg">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                            </div>
-                            <p class="text-sm font-bold text-rose-800 dark:text-rose-400">{{ session('error') }}</p>
-                        </div>
-                    @endif
-
                     @yield('content')
                 </div>
             </main>
@@ -268,6 +250,33 @@
         // Mobile menu bridge
         document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
             if (window.openSidebar) window.openSidebar();
+        });
+
+        // Global Toast Notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            @if(session('success'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.success("{{ session('success') }}");
+                    }
+                }, 500);
+            @endif
+
+            @if(session('error'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.error("{{ session('error') }}");
+                    }
+                }, 500);
+            @endif
+
+            @if($errors->any())
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.error("{{ $errors->first() }}");
+                    }
+                }, 500);
+            @endif
         });
     </script>
     @stack('scripts')

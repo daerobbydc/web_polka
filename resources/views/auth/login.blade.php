@@ -6,10 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Politeknik Krakatau</title>
 
-    {{-- Vite CSS --}}
-    @vite(['resources/css/app.css'])
+    {{-- Vite Assets --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            @if($errors->any())
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.error("{{ $errors->first() }}");
+                    }
+                }, 500);
+            @endif
+            
+            @if(session('status'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.info("{{ session('status') }}");
+                    }
+                }, 500);
+            @endif
+        });
+    </script>
     <style>
         * {
             font-family: 'Inter', sans-serif;

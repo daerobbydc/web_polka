@@ -22,8 +22,9 @@ $footerServices = \App\Models\Service::where('is_active', true)->orderBy('sort_o
             {{-- Column 1: About --}}
             <div class="lg:col-span-1">
                 <div class="flex items-center gap-3 mb-4">
-                    @if(!empty($settings['app_logo_white']))
-                    <img src="{{ asset('storage/' . $settings['app_logo_white']) }}" alt="{{ $settings['app_name'] ?? 'Logo' }}" class="w-10 h-10 object-contain">
+                    @php $appLogoWhite = trim($settings['app_logo_white'] ?? ''); @endphp
+                    @if(!empty($appLogoWhite))
+                    <img src="{{ asset('storage/' . $appLogoWhite) }}" alt="{{ $settings['app_name'] ?? 'Logo' }}" class="w-10 h-10 object-contain">
                     @else
                     <div class="icon-box icon-box-sm">
                         <span class="text-xl">🎓</span>

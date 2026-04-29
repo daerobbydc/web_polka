@@ -1148,7 +1148,11 @@
             scene.add(logoGroup);
 
             const textureLoader = new THREE.TextureLoader();
-            const logoUrl = "{{ !empty($settings['app_logo']) ? asset('storage/' . $settings['app_logo']) : asset('storage/settings/dY4edacNnoAMODZTveofdADWQW9N76aENgEwsmne.png') }}";
+            @php
+                $appLogo = trim($settings['app_logo'] ?? '');
+                $logoUrl = !empty($appLogo) ? asset('storage/' . $appLogo) : asset('images/mascot.png');
+            @endphp
+            const logoUrl = "{{ $logoUrl }}";
 
             const logoTexture = textureLoader.load(logoUrl);
 

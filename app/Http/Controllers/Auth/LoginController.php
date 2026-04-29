@@ -44,10 +44,10 @@ class LoginController extends Controller
                 $request->session()->regenerate();
 
                 if ($user->hasRole('admin') || $user->hasRole('editor')) {
-                    return redirect()->intended(route('admin.dashboard'));
+                    return redirect()->intended(route('admin.dashboard'))->with('success', 'Selamat datang kembali!');
                 }
 
-                return redirect()->intended('/');
+                return redirect()->intended('/')->with('success', 'Selamat datang kembali!');
             }
         }
 

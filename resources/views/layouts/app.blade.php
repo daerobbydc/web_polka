@@ -204,6 +204,33 @@
                 }
             });
         }
+
+        // Global Toast Notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            @if(session('success'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.success("{{ session('success') }}");
+                    }
+                }, 500);
+            @endif
+
+            @if(session('error'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.error("{{ session('error') }}");
+                    }
+                }, 500);
+            @endif
+
+            @if(session('status'))
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.info("{{ session('status') }}");
+                    }
+                }, 500);
+            @endif
+        });
     </script>
     {{-- AI Chatbot Widget --}}
     @include('layouts.chatbot')

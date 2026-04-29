@@ -45,7 +45,10 @@ self.addEventListener('fetch', event => {
             return cache.match(event.request).then(response => {
                 const fetchPromise = fetch(event.request).then(networkResponse => {
                     if (networkResponse.status === 200) {
-                        cache.put(event.request, networkResponse.clone());
+                        // Only cache http/https requests
+                        if (url.protocol === 'http:' || url.protocol === 'https:') {
+                            cache.put(event.request, networkResponse.clone());
+                        }
                     }
                     return networkResponse;
                 }).catch(() => response);

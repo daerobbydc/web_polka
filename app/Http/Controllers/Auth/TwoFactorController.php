@@ -31,17 +31,17 @@ class TwoFactorController extends Controller
         $user = \App\Models\User::findOrFail($userId);
         $google2fa = new Google2FA();
 
-        $valid = $google2fa->verifyKey($user->two_factor_secret, $request->two_factor_code);
+        $valid = $google2fa->verifyKey($user->two_factor_secret, $request->two_factor_code, 1);
 
         if ($valid) {
             Auth::login($user, session('auth.2fa_remember', false));
             session()->forget(['auth.2fa_user_id', 'auth.2fa_remember']);
 
             if ($user->hasRole('admin') || $user->hasRole('editor')) {
-                return redirect()->route('admin.dashboard');
+                return redirect()->route('admin.dashboard')->with('success', 'Verifikasi berhasil! Selamat datang kembali.');
             }
 
-            return redirect('/');
+            return redirect('/')->with('success', 'Verifikasi berhasil! Selamat datang kembali.');
         }
 
         return back()->withErrors(['two_factor_code' => 'Kode yang Anda masukkan tidak valid.']);

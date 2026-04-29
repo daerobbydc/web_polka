@@ -2,15 +2,23 @@
     $menus = \App\Models\Menu::whereNull('parent_id')->orderBy('order')->with('children')->get();
     $currentUrl = request()->url();
 
-    // Get settings from database
-    $siteName = \App\Models\Setting::get('app_name', 'Politeknik Krakatau');
-    $siteTagline = \App\Models\Setting::get('app_tagline', 'Pendidikan Vokasi Unggul');
-    $contactPhone = \App\Models\Setting::get('contact_phone', '(0254) 123456');
-    $contactEmail = \App\Models\Setting::get('contact_email', 'info@poltek-krakatau.ac.id');
-    $socialFacebook = \App\Models\Setting::get('social_facebook', '#');
-    $socialTwitter = \App\Models\Setting::get('social_twitter', '#');
-    $socialInstagram = \App\Models\Setting::get('social_instagram', '#');
-    $socialYoutube = \App\Models\Setting::get('social_youtube', '#');
+    // Get settings from database if not already provided
+    if (!isset($settings)) {
+        $settings = \App\Models\Setting::allAsArray();
+    }
+
+    $siteName = $settings['app_name'] ?? 'Politeknik Krakatau';
+    $siteTagline = $settings['app_tagline'] ?? 'Pendidikan Vokasi Unggul';
+    $contactPhone = $settings['contact_phone'] ?? '(0254) 123456';
+    $contactEmail = $settings['contact_email'] ?? 'info@poltek-krakatau.ac.id';
+    $socialFacebook = $settings['social_facebook'] ?? '#';
+    $socialTwitter = $settings['social_twitter'] ?? '#';
+    $socialInstagram = $settings['social_instagram'] ?? '#';
+    $socialYoutube = $settings['social_youtube'] ?? '#';
+
+    // Logo Logic
+    $appLogo = trim($settings['app_logo'] ?? '');
+    $logoUrl = !empty($appLogo) ? asset('storage/' . $appLogo) : asset('images/mascot.png');
 @endphp
 
 <header id="mainHeader" class="fixed top-0 left-0 right-0 z-[1030] transition-all duration-500">
@@ -95,7 +103,7 @@
                     <div
                         class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-shine transition-none pointer-events-none">
                     </div>
-                    <img src="{{ !empty($settings['app_logo']) ? asset('storage/' . $settings['app_logo']) : asset('storage/settings/dY4edacNnoAMODZTveofdADWQW9N76aENgEwsmne.png') }}"
+                    <img src="{{ $logoUrl }}"
                         alt="{{ $siteName }}" class="w-full h-full object-contain" loading="eager">
                 </div>
                 <div class="flex flex-col">
