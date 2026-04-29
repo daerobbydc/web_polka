@@ -47,9 +47,9 @@ class SecurityHeadersMiddleware
         
         $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
         $styleSrc = "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
-        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com";
+        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://placehold.co";
         
-        $imgSrc = "'self' data: https: blob:";
+        $imgSrc = "'self' data: https: blob: https://placehold.co";
         
         // Allow Vite dev server in local environment
         if (app()->environment('local')) {
