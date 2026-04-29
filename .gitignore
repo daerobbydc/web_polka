@@ -12,6 +12,8 @@
 /bootstrap/cache/*
 !/bootstrap/cache/.gitignore
 .phpunit.result.cache
+/public/hot
+/public/storage
 
 # Environment files
 .env
