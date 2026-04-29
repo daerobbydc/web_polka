@@ -39,7 +39,6 @@ yarn-error.log*
 /out/
 
 # Production builds
-/public/build/
 /build/
 /dist/
 

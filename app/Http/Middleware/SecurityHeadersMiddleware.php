@@ -45,9 +45,9 @@ class SecurityHeadersMiddleware
         // Content Security Policy
         $csp = "default-src 'self'; ";
         
-        $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net";
-        $styleSrc = "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net";
-        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net";
+        $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
+        $styleSrc = "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
+        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com";
         
         $imgSrc = "'self' data: https: blob:";
         
@@ -61,7 +61,7 @@ class SecurityHeadersMiddleware
         
         $csp .= "script-src $scriptSrc; ";
         $csp .= "style-src $styleSrc; ";
-        $csp .= "font-src 'self' https://fonts.gstatic.com; ";
+        $csp .= "font-src 'self' data: https://fonts.gstatic.com; ";
         $csp .= "img-src $imgSrc; ";
         $csp .= "connect-src $connectSrc; ";
         $csp .= "frame-ancestors 'self'; ";

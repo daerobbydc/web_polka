@@ -140,18 +140,17 @@ class Setting extends Model
     {
         parent::boot();
 
-        static::saved(function () {
+        static::saved(function ($setting) {
             // Clear cache when settings are updated
+            cache()->forget("setting_{$setting->key}");
             cache()->forget('app_settings');
             cache()->forget('app_settings_public');
             cache()->forget('app_settings_array');
-            // We can't easily forget all setting_{key} without a tag or clearing all, 
-            // but the most important ones are the arrays used in layouts.
-            // For individual keys, we could use a tag if using Redis/Memcached.
         });
 
-        static::deleted(function () {
+        static::deleted(function ($setting) {
             // Clear cache when settings are deleted
+            cache()->forget("setting_{$setting->key}");
             cache()->forget('app_settings');
             cache()->forget('app_settings_public');
             cache()->forget('app_settings_array');
