@@ -299,7 +299,7 @@
                 <!-- Logo Container with Glow -->
                 <div
                     class="w-32 h-32 bg-white/10 backdrop-blur-lg rounded-3xl flex items-center justify-center mb-8 animate-float border border-white/20 shadow-2xl overflow-hidden p-4">
-                    @if(isset($settings['app_logo']) && $settings['app_logo'])
+                    @if(isset($settings['app_logo']) && trim($settings['app_logo']))
                         <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo"
                             class="w-full h-full object-contain">
                     @else
@@ -362,7 +362,7 @@
                 <div class="lg:hidden flex flex-col items-center mb-8">
                     <div
                         class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg overflow-hidden p-3">
-                        @if(isset($settings['app_logo']) && $settings['app_logo'])
+                        @if(isset($settings['app_logo']) && trim($settings['app_logo']))
                             <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo"
                                 class="w-full h-full object-contain">
                         @else

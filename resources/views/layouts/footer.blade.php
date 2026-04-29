@@ -24,11 +24,11 @@ $footerServices = \App\Models\Service::where('is_active', true)->orderBy('sort_o
                 <div class="flex items-center gap-3 mb-4">
                     @php $appLogoWhite = trim($settings['app_logo_white'] ?? ''); @endphp
                     @if(!empty($appLogoWhite))
-                    <img src="{{ asset('storage/' . $appLogoWhite) }}" alt="{{ $settings['app_name'] ?? 'Logo' }}" class="w-10 h-10 object-contain">
+                        <img src="{{ asset('storage/' . $appLogoWhite) }}" alt="{{ $settings['app_name'] ?? 'Logo' }}" class="w-10 h-10 object-contain">
                     @else
-                    <div class="icon-box icon-box-sm">
-                        <span class="text-xl">🎓</span>
-                    </div>
+                        <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                            <span class="text-xl">🎓</span>
+                        </div>
                     @endif
                     <div>
                         <h3 class="font-bold uppercase tracking-wider">{{ $settings['app_name'] ?? 'Politeknik Krakatau' }}</h3>

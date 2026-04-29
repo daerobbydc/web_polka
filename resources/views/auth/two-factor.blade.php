@@ -80,7 +80,11 @@
         <div class="text-center mb-8">
             <div class="w-20 h-20 bg-white/10 backdrop-blur-lg rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/20 shadow-2xl overflow-hidden p-4">
                 @if(isset($settings['app_logo']) && $settings['app_logo'])
-                    <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo" class="w-full h-full object-contain">
+                    @if(isset($settings['app_logo']) && trim($settings['app_logo']))
+                        <img src="{{ asset('storage/' . $settings['app_logo']) }}" alt="Logo" class="w-full h-full object-contain">
+                    @else
+                        <span class="text-3xl">🎓</span>
+                    @endif
                 @else
                     <span class="text-4xl">🎓</span>
                 @endif
