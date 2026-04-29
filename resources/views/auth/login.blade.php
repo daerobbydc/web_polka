@@ -12,21 +12,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Function to show toast with retry if Poltek JS is not yet loaded
+            const showToast = (message, type = 'error') => {
+                if (window.Poltek && window.Poltek.Toast) {
+                    if (type === 'error') window.Poltek.Toast.error(message);
+                    else if (type === 'success') window.Poltek.Toast.success(message);
+                    else window.Poltek.Toast.info(message);
+                } else {
+                    setTimeout(() => showToast(message, type), 300);
+                }
+            };
+
             @if($errors->any())
-                setTimeout(() => {
-                    if (window.Poltek && window.Poltek.Toast) {
-                        window.Poltek.Toast.error("{{ $errors->first() }}");
-                    }
-                }, 500);
+                showToast("{{ $errors->first() }}", 'error');
             @endif
             
             @if(session('status'))
-                setTimeout(() => {
-                    if (window.Poltek && window.Poltek.Toast) {
-                        window.Poltek.Toast.info("{{ session('status') }}");
-                    }
-                }, 500);
+                showToast("{{ session('status') }}", 'info');
             @endif
+
+            @if(session('success'))
+                showToast("{{ session('success') }}", 'success');
+            @endif
+
+            // Login Loading State
+            const loginForm = document.querySelector('form');
+            if (loginForm) {
+                const loginBtn = loginForm.querySelector('button[type="submit"]');
+                const btnContent = loginBtn ? loginBtn.querySelector('span') : null;
+
+                loginForm.addEventListener('submit', () => {
+                    if (loginBtn && btnContent) {
+                        loginBtn.disabled = true;
+                        loginBtn.classList.add('opacity-80', 'cursor-not-allowed');
+                        btnContent.innerHTML = `
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Memverifikasi...
+                        `;
+                    }
+                });
+            }
         });
     </script>
     <style>
