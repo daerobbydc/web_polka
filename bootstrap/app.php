@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\TrackVisitors::class,
         ]);
 
-        // $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
+        $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

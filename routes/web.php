@@ -140,8 +140,8 @@ Route::get('/auth/google/callback', [App\Http\Controllers\Auth\SocialiteControll
 // User Routes (redirect to Next.js frontend for user interface)
 // Note: User interface is handled by Next.js frontend, not Laravel views
 
-// Admin Routes - simplified for debugging
-Route::prefix('admin')->middleware(['auth'])->group(function () {
+// Admin Routes - with audit logging and input sanitization
+Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanitize'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
 
     // User management routes
