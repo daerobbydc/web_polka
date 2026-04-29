@@ -11,8 +11,8 @@
             <div class="relative flex-shrink-0 group">
                 <div class="absolute -inset-1.5 bg-gradient-to-tr from-indigo-600 to-cyan-500 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-700"></div>
                 <div class="relative w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center p-2 border border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-110">
-                    @php $logo = \App\Models\Setting::get('app_logo'); @endphp
-                    @if($logo)
+                    @php $logo = trim(\App\Models\Setting::get('app_logo') ?? ''); @endphp
+                    @if(!empty($logo))
                         <img src="{{ asset('storage/' . $logo) }}" alt="Logo" class="w-full h-full object-contain">
                     @else
                         <span class="text-2xl">🎓</span>
