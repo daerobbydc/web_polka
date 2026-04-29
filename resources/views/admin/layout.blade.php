@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel - Politeknik Krakatau')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @php
+        if (!isset($settings)) {
+            $settings = \App\Models\Setting::allAsArray();
+        }
+    @endphp
+    <link rel="icon" type="image/x-icon" href="{{ isset($settings['app_favicon']) && trim($settings['app_favicon']) ? asset('storage/' . $settings['app_favicon']) : asset('favicon.ico') }}">
     
     {{-- Vite Assets --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])

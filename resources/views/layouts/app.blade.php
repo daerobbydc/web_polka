@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/x-icon" href="{{ isset($settings['app_favicon']) && trim($settings['app_favicon']) ? asset('storage/' . $settings['app_favicon']) : asset('favicon.ico') }}">
     <title>@yield('title', $settings['meta_title'] ?? $settings['site_name'] ?? 'Politeknik Krakatau')</title>
     
     {{-- SEO Meta Tags --}}
