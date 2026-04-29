@@ -116,6 +116,9 @@ Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function (
 
     // Chatbot route
     Route::post('chatbot/chat', [\App\Http\Controllers\Api\ChatbotController::class, 'chat']);
+
+    // Global Search route
+    Route::get('search', [\App\Http\Controllers\Api\SearchController::class, 'search'])->name('api.search');
 });
 
 // Authentication Routes - with rate limiting for login
@@ -124,6 +127,11 @@ Route::post('/login', [App\Http\Controllers\Auth\LoginController::class, 'login'
     ->middleware('throttle:login')
     ->name('login.post');
 Route::post('/logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
+
+// 2FA Routes
+Route::get('/login/2fa', [App\Http\Controllers\Auth\TwoFactorController::class, 'index'])->name('login.2fa.index');
+Route::post('/login/2fa', [App\Http\Controllers\Auth\TwoFactorController::class, 'verify'])->name('login.2fa.verify');
+Route::post('/login/2fa/resend', [App\Http\Controllers\Auth\TwoFactorController::class, 'resend'])->name('login.2fa.resend');
 
 // Google SSO Routes
 Route::get('/auth/google', [App\Http\Controllers\Auth\SocialiteController::class, 'redirectToGoogle'])->name('auth.google');
@@ -150,6 +158,15 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     // Profile routes
     Route::get('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile.edit');
     Route::put('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('admin.profile.update');
+    
+    // Settings
+    Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+    Route::post('/settings', [App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+
+    // 2FA Settings
+    Route::get('/2fa-settings', [App\Http\Controllers\Admin\TwoFactorSettingsController::class, 'index'])->name('admin.2fa.settings');
+    Route::post('/2fa-settings/enable', [App\Http\Controllers\Admin\TwoFactorSettingsController::class, 'enable'])->name('admin.2fa.enable');
+    Route::post('/2fa-settings/disable', [App\Http\Controllers\Admin\TwoFactorSettingsController::class, 'disable'])->name('admin.2fa.disable');
     Route::put('/profile/password', [App\Http\Controllers\Admin\ProfileController::class, 'updatePassword'])->name('admin.profile.password.update');
 
     // News routes
@@ -242,7 +259,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Menus routes
-    Route::resource('menus', AdminMenuController::class)->names([
+    Route::resource('menus', \App\Http\Controllers\Admin\MenuController::class)->names([
         'index' => 'admin.menus.index',
         'create' => 'admin.menus.create',
         'store' => 'admin.menus.store',
@@ -251,6 +268,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
         'update' => 'admin.menus.update',
         'destroy' => 'admin.menus.destroy',
     ]);
+    Route::post('menus/reorder', [\App\Http\Controllers\Admin\MenuController::class, 'reorder'])->name('admin.menus.reorder');
 
     // Pages routes
     Route::resource('pages', AdminPageController::class)->names([
@@ -336,6 +354,20 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
         'update' => 'admin.settings.update',
         'destroy' => 'admin.settings.destroy',
     ]);
+
+    // Audit Log routes
+    Route::get('audit-logs', [\App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('admin.audit-logs.index');
+    Route::get('audit-logs/{auditLog}', [\App\Http\Controllers\Admin\AuditLogController::class, 'show'])->name('admin.audit-logs.show');
+    Route::delete('audit-logs/{auditLog}', [\App\Http\Controllers\Admin\AuditLogController::class, 'destroy'])->name('admin.audit-logs.destroy');
+
+    // Backup routes
+    Route::get('backups', [\App\Http\Controllers\Admin\BackupController::class, 'index'])->name('admin.backups.index');
+    Route::post('backups/database', [\App\Http\Controllers\Admin\BackupController::class, 'createDatabaseBackup'])->name('admin.backups.database');
+    Route::post('backups/storage', [\App\Http\Controllers\Admin\BackupController::class, 'createStorageBackup'])->name('admin.backups.storage');
+    Route::post('backups/restore/{filename}', [\App\Http\Controllers\Admin\BackupController::class, 'restore'])->name('admin.backups.restore');
+    Route::post('backups/upload', [\App\Http\Controllers\Admin\BackupController::class, 'upload'])->name('admin.backups.upload');
+    Route::get('backups/download/{filename}', [\App\Http\Controllers\Admin\BackupController::class, 'download'])->name('admin.backups.download');
+    Route::delete('backups/{filename}', [\App\Http\Controllers\Admin\BackupController::class, 'destroy'])->name('admin.backups.destroy');
 });
 
 // Dynamic pages - MUST BE LAST - this catch-all route should be after all specific routes

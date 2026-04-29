@@ -1,16 +1,43 @@
 <IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
     RewriteEngine On
-    
-    # Redirect all requests to public folder
+
+    # Redirect all requests to the public directory
+    # If the request is NOT for a file/directory in the root, and NOT already for /public/
     RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ /public/$1 [L,QSA]
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# Disable directory browsing
-Options -Indexes
+# Security: Prevent access to sensitive files and dotfiles
+<IfModule mod_authz_core.c>
+    # Apache 2.4
+    <FilesMatch "^\.env|^\.htaccess|^\.git|^\.editorconfig|^composer\.(json|lock)|^package\.(json|lock)|^phpunit\.xml|^vite\.config\.js">
+        Require all denied
+    </FilesMatch>
+    
+    # Block access to all hidden files (starting with a dot)
+    RewriteRule "(^|/)\.(?!well-known/)" - [F]
+</IfModule>
 
-# Protect sensitive files
-<FilesMatch "^\.">
-    Order allow,deny
-    Deny from all
-</FilesMatch>
+<IfModule !mod_authz_core.c>
+    # Apache 2.2
+    <FilesMatch "^\.env|^\.htaccess|^\.git|^\.editorconfig|^composer\.(json|lock)|^package\.(json|lock)|^phpunit\.xml|^vite\.config\.js">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Handle Authorization Header (Needed for some hosting)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>

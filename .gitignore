@@ -2,11 +2,15 @@
 /vendor/
 /node_modules/
 /storage/app/*
+!/storage/app/public/
 !/storage/app/chatbot/
 !/storage/app/chatbot/**
-/storage/framework/
-/storage/logs/
-bootstrap/cache/
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
 .phpunit.result.cache
 
 # Environment files

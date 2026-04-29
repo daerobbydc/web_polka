@@ -25,72 +25,34 @@ Portal resmi kampus Politeknik Krakatau yang menyediakan informasi akademik, ber
 
 ## 📋 Prerequisites
 
-- PHP 8.1 atau lebih tinggi
-- Composer
-- Node.js 18 atau lebih tinggi (untuk build assets)
-- npm atau yarn
-- MySQL 8.0 atau MariaDB
+- **PHP 8.2+**
+- **Composer 2.x**
+- **Node.js 18+**
+- **MySQL 8.0+**
 
-## 🚀 Instalasi dan Setup
+## 🚀 Instalasi Cepat
 
-### 1. Clone Repository
+Untuk panduan lengkap langkah-demi-langkah, silakan baca:
+👉 **[PANDUAN_CLONE.md](./PANDUAN_CLONE.md)**
 
+### Ringkasan Setup:
 ```bash
-git clone https://github.com/Daerobby96/WebQ.git
-cd WebQ
+# 1. Clone dengan Token & Masuk Folder
+git clone https://<YOUR_TOKEN>@github.com/Daerobby96/WebQ.git && cd WebQ
+
+# 2. Install Dependencies
+composer install && npm install
+
+# 3. Environment & Key
+cp .env.example .env && php artisan key:generate
+
+# 4. Database (Buat DB dulu di phpMyAdmin)
+php artisan migrate --seed
+
+# 5. Build Assets & Run
+npm run build && php artisan serve
 ```
 
-### 2. Setup Backend (Laravel)
-
-```bash
-# Install PHP dependencies
-composer install
-
-# Copy environment file
-copy .env.example .env
-
-# Generate application key
-php artisan key:generate
-
-# Setup database di .env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=websiteq
-DB_USERNAME=root
-DB_PASSWORD=
-
-# Jalankan migrasi
-php artisan migrate
-
-# Seed data awal
-php artisan db:seed
-
-# Buat symbolic link untuk storage
-php artisan storage:link
-```
-
-### 3. Build Assets
-
-```bash
-# Install npm dependencies
-npm install
-
-# Build assets untuk production
-npm run build
-
-# Atau untuk development
-npm run dev
-```
-
-### 4. Jalankan Aplikasi
-
-```bash
-# Development server
-php artisan serve
-
-# Akses di http://localhost:8000
-```
 
 ## 🔧 Konfigurasi
 
@@ -179,7 +141,7 @@ DELETE /admin/news/{id}    # Hapus berita
 - **Responsive Design**: Mobile-first approach
 - **Dark/Light Mode**: Toggle tema
 - **Accessibility**: WCAG 2.1 compliant
-- **Performance**: Optimized loading dengan Next.js
+- **Performance**: Optimized loading dengan Laravel & Vite Asset Bundling
 - **SEO Optimized**: Meta tags, structured data, sitemap
 
 ## 📱 Pages

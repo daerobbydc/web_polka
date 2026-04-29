@@ -1,0 +1,44 @@
+/* Tailwind Safelist for Jodit CMS Content */
+
+/* Grids & Layout */
+grid grid-cols-1 grid-cols-2 grid-cols-3 grid-cols-4 grid-cols-5
+md:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:grid-cols-5
+gap-2 gap-3 gap-4 gap-6 gap-8 gap-10
+flex flex-wrap flex-col sm:flex-row items-center justify-center gap-2 gap-4 gap-6
+
+/* Spacing */
+p-6 p-8 p-10 p-12 p-16 px-4 px-5 px-6 px-8 px-10 py-1 py-2 py-3 py-4 py-5
+mb-2 mb-3 mb-4 mb-6 mb-8 mb-10 mb-12 mb-16
+mt-1 mt-2 mt-4
+
+/* Colors (Backgrounds) */
+bg-white bg-slate-50 bg-slate-100 bg-slate-900 bg-slate-950
+bg-blue-50 bg-blue-100 bg-blue-500 bg-blue-600 bg-blue-700 bg-blue-900
+bg-indigo-50 bg-indigo-600 bg-indigo-700
+bg-emerald-50 bg-emerald-600 bg-emerald-700
+bg-amber-400 bg-white/5 bg-white/10 bg-blue-500/10 bg-blue-600/20
+bg-gradient-to-br from-[#1a3a6b] to-[#2d6caa] from-blue-400 to-indigo-400 from-blue-600 to-indigo-700
+
+/* Text Colors */
+text-white text-slate-400 text-slate-500 text-slate-600 text-slate-700 text-slate-800 text-slate-900
+text-blue-100 text-blue-200 text-blue-400 text-blue-600 text-blue-900 text-blue-950
+text-emerald-600 text-emerald-900 text-emerald-950 text-indigo-400 text-amber-300
+text-transparent bg-clip-text
+
+/* Typography */
+text-xs text-sm text-lg text-xl text-2xl text-3xl text-4xl text-5xl text-6xl text-7xl
+font-black font-extrabold font-bold font-semibold font-medium font-normal
+italic tracking-tight tracking-tighter tracking-widest tracking-[0.2em] tracking-[0.3em]
+leading-none leading-tight leading-relaxed
+
+/* Borders & Decoration */
+rounded-lg rounded-xl rounded-2xl rounded-3xl rounded-[2rem] rounded-[2.5rem] rounded-[3rem] rounded-[4rem] rounded-full
+border border-white/10 border-white/20 border-slate-100 border-slate-200 border-blue-100 border-blue-500/20 border-emerald-100
+shadow-sm shadow-md shadow-lg shadow-xl shadow-2xl shadow-blue-200 shadow-blue-500/20 shadow-blue-600/30
+blur-2xl blur-3xl backdrop-blur-md backdrop-blur-sm opacity-10 opacity-20 opacity-70 opacity-80
+
+/* Animations & Transitions */
+animate-pulse animate-bounce transition-all duration-300 duration-500
+hover:scale-105 hover:rotate-3 hover:shadow-xl hover:shadow-2xl hover:translate-y-1 hover:-translate-y-1
+hover:bg-blue-600 hover:bg-blue-700 hover:bg-white/10 hover:text-white
+group group-hover:opacity-100 group-hover:opacity-[0.08] group-hover:text-blue-600
