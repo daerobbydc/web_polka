@@ -43,6 +43,14 @@ class BackupController extends Controller
             // Get all tables using Schema facade (Driver agnostic)
             $tables = Schema::getTables();
 
+            // SORT TABLES DESCENDING (Z-A)
+            // This is a heuristic to process parent tables (Users, Pages) before child tables (AuditLogs, Menus)
+            usort($tables, function($a, $b) {
+                $nameA = is_array($a) ? ($a['name'] ?? $a['table_name']) : ($a->name ?? $a->table_name);
+                $nameB = is_array($b) ? ($b['name'] ?? $b['table_name']) : ($b->name ?? $b->table_name);
+                return strcmp($nameB, $nameA); // Reverse Sort
+            });
+
             foreach ($tables as $table) {
                 // Normalize table name from different schema manager formats
                 $tableName = is_array($table) ? ($table['name'] ?? $table['table_name']) : ($table->name ?? $table->table_name);
@@ -151,18 +159,11 @@ class BackupController extends Controller
             $extension = pathinfo($filename, PATHINFO_EXTENSION);
 
             if ($extension === 'sql') {
-                $sql = Storage::disk('local')->get($path);
-                
-                // Wrap SQL execution to handle foreign key constraints
+                // Handle SQL execution without superuser privileges
                 if (DB::connection()->getDriverName() === 'pgsql') {
-                    // Disable constraints for the current session in PostgreSQL
-                    DB::unprepared("SET session_replication_role = 'replica';");
-                    try {
-                        DB::unprepared($sql);
-                    } finally {
-                        // Re-enable constraints
-                        DB::unprepared("SET session_replication_role = 'origin';");
-                    }
+                    // On shared hosting, we cannot disable FK checks easily.
+                    // We rely on the order of tables (Parents first).
+                    DB::unprepared($sql);
                 } else {
                     // For MySQL
                     DB::unprepared("SET FOREIGN_KEY_CHECKS = 0;");
