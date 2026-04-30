@@ -51,7 +51,16 @@ class BackupController extends Controller
                     $keys = array_keys($rowArray);
                     $values = array_map(function($value) {
                         if ($value === null) return 'NULL';
-                        // PostgreSQL uses double single quotes '' for escaping, not backslashes
+                        
+                        // Handle Boolean (PostgreSQL strict types)
+                        if (is_bool($value)) return $value ? 'true' : 'false';
+                        
+                        // Handle Numeric (optional, but cleaner without quotes)
+                        if (is_numeric($value) && !is_string($value)) return $value;
+
+                        // Handle String with PostgreSQL escaping
+                        // If it's an empty string and potentially a boolean/numeric column, 
+                        // we'll keep it as '' but the real fix is to ensure data integrity.
                         $escaped = str_replace("'", "''", $value);
                         return "'" . $escaped . "'";
                     }, array_values($rowArray));
