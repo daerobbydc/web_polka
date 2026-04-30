@@ -165,6 +165,8 @@ class BackupController extends Controller
                         if (!$file->isDir()) {
                             $filePath = $file->getRealPath();
                             $relativePath = substr($filePath, strlen($filesPath) + 1);
+                            // Normalize slashes for Linux compatibility
+                            $relativePath = str_replace('\\', '/', $relativePath);
                             $zip->addFile($filePath, $relativePath);
                         }
                     }
