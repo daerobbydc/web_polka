@@ -33,40 +33,59 @@ class BackupController extends Controller
     public function createDatabaseBackup()
     {
         set_time_limit(600);
+        ini_set('memory_limit', '512M');
+
         try {
-            $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
-            $sql = "-- Database Backup\n";
+            $driver = DB::connection()->getDriverName();
+            $sql = "-- Database Backup (" . strtoupper($driver) . ")\n";
             $sql .= "-- Date: " . date('Y-m-d H:i:s') . "\n\n";
 
-            foreach ($tables as $table) {
-                $tableName = $table->table_name;
-                
-                // Add Truncate to clean table before insert
-                $sql .= "TRUNCATE TABLE \"$tableName\" RESTART IDENTITY CASCADE;\n";
-                
-                // Get Data
-                $rows = DB::table($tableName)->get();
-                foreach ($rows as $row) {
-                    $rowArray = (array)$row;
-                    $keys = array_keys($rowArray);
-                    $values = array_map(function($value) {
-                        if ($value === null) return 'NULL';
-                        
-                        // Handle Boolean (PostgreSQL strict types)
-                        if (is_bool($value)) return $value ? 'true' : 'false';
-                        
-                        // Handle Numeric (optional, but cleaner without quotes)
-                        if (is_numeric($value) && !is_string($value)) return $value;
+            // Get all tables using Schema facade (Driver agnostic)
+            $tables = Schema::getTables();
 
-                        // Handle String with PostgreSQL escaping
-                        // If it's an empty string and potentially a boolean/numeric column, 
-                        // we'll keep it as '' but the real fix is to ensure data integrity.
-                        $escaped = str_replace("'", "''", $value);
-                        return "'" . $escaped . "'";
-                    }, array_values($rowArray));
-                    
-                    $sql .= "INSERT INTO \"$tableName\" (\"" . implode('", "', $keys) . "\") VALUES (" . implode(", ", $values) . ");\n";
+            foreach ($tables as $table) {
+                // Normalize table name from different schema manager formats
+                $tableName = is_array($table) ? ($table['name'] ?? $table['table_name']) : ($table->name ?? $table->table_name);
+                
+                // Skip internal PostgreSQL tables
+                if ($driver === 'pgsql' && (str_contains($tableName, 'pg_') || str_contains($tableName, 'sql_'))) continue;
+
+                // Add Truncate to clean table before insert
+                if ($driver === 'pgsql') {
+                    $sql .= "TRUNCATE TABLE \"$tableName\" RESTART IDENTITY CASCADE;\n";
+                } else {
+                    $sql .= "SET FOREIGN_KEY_CHECKS = 0; TRUNCATE TABLE `$tableName`; SET FOREIGN_KEY_CHECKS = 1;\n";
                 }
+                
+                // Use chunking to process large datasets without exhausting memory
+                // Find a column to order by (id is preferred)
+                $orderBy = Schema::hasColumn($tableName, 'id') ? 'id' : null;
+                
+                $query = DB::table($tableName);
+                if ($orderBy) {
+                    $query->orderBy($orderBy);
+                }
+
+                $query->chunk(100, function($rows) use (&$sql, $tableName, $driver) {
+                    foreach ($rows as $row) {
+                        $rowArray = (array)$row;
+                        $keys = array_keys($rowArray);
+                        $values = array_map(function($value) use ($driver) {
+                            if ($value === null) return 'NULL';
+                            if (is_bool($value)) return $value ? 'true' : 'false';
+                            if (is_numeric($value) && !is_string($value)) return $value;
+
+                            if ($driver === 'pgsql') {
+                                return "'" . str_replace("'", "''", $value) . "'";
+                            } else {
+                                return "'" . addslashes($value) . "'";
+                            }
+                        }, array_values($rowArray));
+                        
+                        $quote = ($driver === 'pgsql') ? '"' : '`';
+                        $sql .= "INSERT INTO $quote$tableName$quote ($quote" . implode("$quote, $quote", $keys) . "$quote) VALUES (" . implode(", ", $values) . ");\n";
+                    }
+                });
                 $sql .= "\n";
             }
 
