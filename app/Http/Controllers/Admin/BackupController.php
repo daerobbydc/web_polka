@@ -159,6 +159,8 @@ class BackupController extends Controller
             $extension = pathinfo($filename, PATHINFO_EXTENSION);
 
             if ($extension === 'sql') {
+                $sql = Storage::disk('local')->get($path);
+                
                 // Handle SQL execution without superuser privileges
                 if (DB::connection()->getDriverName() === 'pgsql') {
                     // On shared hosting, we cannot disable FK checks easily.
