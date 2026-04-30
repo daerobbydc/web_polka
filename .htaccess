@@ -6,9 +6,8 @@
     RewriteEngine On
 
     # Redirect all requests to the public directory
-    # If the request is NOT for a file/directory in the root, and NOT already for /public/
-    RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
 </IfModule>
 
 # Security: Prevent access to sensitive files and dotfiles

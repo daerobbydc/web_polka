@@ -32,6 +32,7 @@ class BackupController extends Controller
 
     public function createDatabaseBackup()
     {
+        set_time_limit(600);
         try {
             $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
             $sql = "-- Database Backup\n";
@@ -69,6 +70,7 @@ class BackupController extends Controller
 
     public function createStorageBackup()
     {
+        set_time_limit(600);
         try {
             $filename = 'files_backup_' . date('Ymd_His') . '.zip';
             $relativeDir = $this->backupPath;
@@ -108,6 +110,7 @@ class BackupController extends Controller
 
     public function restore($filename)
     {
+        set_time_limit(600); // Set time limit to 10 minutes
         try {
             $path = $this->backupPath . '/' . $filename;
             if (!Storage::disk('local')->exists($path)) {
@@ -120,19 +123,9 @@ class BackupController extends Controller
             if ($extension === 'sql') {
                 $sql = Storage::disk('local')->get($path);
                 
-                // Perform automatic backup before restore
-                $this->createDatabaseBackup();
-
-                // Execute SQL statements
-                DB::transaction(function () use ($sql) {
-                    $statements = explode(";\n", $sql);
-                    foreach ($statements as $statement) {
-                        $statement = trim($statement);
-                        if (!empty($statement)) {
-                            DB::unprepared($statement . ';');
-                        }
-                    }
-                });
+                // Execute SQL directly (more robust than exploding by semicolon)
+                DB::unprepared($sql);
+                
                 return redirect()->back()->with('success', 'Database berhasil di-restore dari ' . $filename);
 
             } elseif ($extension === 'zip') {

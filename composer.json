@@ -17,6 +17,7 @@
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.2",
         "livewire/volt": "^1.10",
+        "php-open-source-saver/jwt-auth": "^2.9",
         "pragmarx/google2fa-laravel": "^3.0",
         "pragmarx/google2fa-qrcode": "^3.0",
         "predis/predis": "^2.2",

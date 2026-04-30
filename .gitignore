@@ -19,6 +19,7 @@
 .env
 .env.local
 .env.production
+.user.ini
 
 # IDE
 .vscode/
