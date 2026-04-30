@@ -44,12 +44,37 @@ class BackupController extends Controller
             // Get all tables using Schema facade (Driver agnostic)
             $tables = Schema::getTables();
 
-            // SORT TABLES DESCENDING (Z-A)
-            // This is a heuristic to process parent tables (Users, Pages) before child tables (AuditLogs, Menus)
+            // SMART TABLE SORTING (Priority-based)
+            // This ensures master tables are populated before relationship/pivot tables
             usort($tables, function($a, $b) {
                 $nameA = is_array($a) ? ($a['name'] ?? $a['table_name']) : ($a->name ?? $a->table_name);
                 $nameB = is_array($b) ? ($b['name'] ?? $b['table_name']) : ($b->name ?? $b->table_name);
-                return strcmp($nameB, $nameA); // Reverse Sort
+                
+                // Define priorities (Lower number = Earlier processing)
+                $priorities = [
+                    'permissions' => 10,
+                    'roles' => 20,
+                    'users' => 30,
+                    'pages' => 40,
+                    'programs' => 50,
+                    'facilities' => 60,
+                    'services' => 70,
+                    'news' => 80,
+                ];
+                
+                $weightA = $priorities[$nameA] ?? 500;
+                $weightB = $priorities[$nameB] ?? 500;
+                
+                // Defer Pivot and Relationship tables to the end
+                $pivotPatterns = ['_has_', 'model_', 'role_', 'menus'];
+                foreach ($pivotPatterns as $pattern) {
+                    // Skip the main 'roles' table itself from being deferred
+                    if ($nameA !== 'roles' && str_contains($nameA, $pattern)) $weightA += 1000;
+                    if ($nameB !== 'roles' && str_contains($nameB, $pattern)) $weightB += 1000;
+                }
+                
+                if ($weightA !== $weightB) return $weightA - $weightB;
+                return strcmp($nameA, $nameB); // Alphabetical if same weight
             });
 
             foreach ($tables as $table) {
