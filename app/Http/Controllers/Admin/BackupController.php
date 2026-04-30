@@ -136,8 +136,22 @@ class BackupController extends Controller
                 
                 // Execute SQL directly (more robust than exploding by semicolon)
                 DB::unprepared($sql);
+
+                // FIX: PostgreSQL Sequence Sync
+                // After manual INSERTs with IDs, we must update the sequences so next inserts don't fail.
+                if (DB::connection()->getDriverName() === 'pgsql') {
+                    $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
+                    foreach ($tables as $table) {
+                        $tName = $table->table_name;
+                        // Check if table has an 'id' column and a sequence associated with it
+                        $hasId = DB::select("SELECT column_name FROM information_schema.columns WHERE table_name = ? AND column_name = 'id'", [$tName]);
+                        if (!empty($hasId)) {
+                            DB::statement("SELECT setval(pg_get_serial_sequence('\"$tName\"', 'id'), coalesce(max(id), 1), max(id) IS NOT null) FROM \"$tName\"");
+                        }
+                    }
+                }
                 
-                return redirect()->back()->with('success', 'Database berhasil di-restore dari ' . $filename);
+                return redirect()->back()->with('success', 'Database berhasil di-restore dan hitungan ID telah disinkronkan!');
 
             } elseif ($extension === 'zip') {
                 $zip = new ZipArchive();
