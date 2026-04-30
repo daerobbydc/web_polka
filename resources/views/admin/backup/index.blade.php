@@ -148,4 +148,38 @@
         </div>
     </div>
 </div>
+</div>
+
+{{-- Processing Overlay --}}
+<div id="processing-overlay" class="fixed inset-0 z-[200] hidden">
+    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-md"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+        <div class="relative w-24 h-24 mx-auto mb-6">
+            <div class="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-indigo-500 rounded-full border-t-transparent animate-spin"></div>
+            <div class="absolute inset-4 bg-indigo-500/10 rounded-full flex items-center justify-center">
+                <svg class="w-8 h-8 text-indigo-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </div>
+        </div>
+        <h3 class="text-2xl font-black text-white mb-2">Memproses Data...</h3>
+        <p class="text-slate-400 text-sm max-w-xs mx-auto">Mohon jangan tutup halaman ini. Sistem sedang menyelaraskan data Anda.</p>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            // Only show for backup/restore/upload actions
+            const action = this.getAttribute('action');
+            if (action && (action.includes('backup') || action.includes('restore') || action.includes('upload'))) {
+                document.getElementById('processing-overlay').classList.remove('hidden');
+                // If it's a modal form, hide the modal first
+                const modal = this.closest('[id$="-modal"]');
+                if (modal) modal.classList.add('hidden');
+            }
+        });
+    });
+</script>
 @endsection
