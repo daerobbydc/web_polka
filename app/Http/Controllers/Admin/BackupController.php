@@ -153,8 +153,22 @@ class BackupController extends Controller
             if ($extension === 'sql') {
                 $sql = Storage::disk('local')->get($path);
                 
-                // Execute SQL directly (more robust than exploding by semicolon)
-                DB::unprepared($sql);
+                // Wrap SQL execution to handle foreign key constraints
+                if (DB::connection()->getDriverName() === 'pgsql') {
+                    // Disable constraints for the current session in PostgreSQL
+                    DB::unprepared("SET session_replication_role = 'replica';");
+                    try {
+                        DB::unprepared($sql);
+                    } finally {
+                        // Re-enable constraints
+                        DB::unprepared("SET session_replication_role = 'origin';");
+                    }
+                } else {
+                    // For MySQL
+                    DB::unprepared("SET FOREIGN_KEY_CHECKS = 0;");
+                    DB::unprepared($sql);
+                    DB::unprepared("SET FOREIGN_KEY_CHECKS = 1;");
+                }
 
                 // FIX: Robust PostgreSQL Sequence Sync
                 if (DB::connection()->getDriverName() === 'pgsql') {
