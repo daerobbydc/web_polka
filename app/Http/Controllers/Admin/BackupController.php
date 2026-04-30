@@ -217,8 +217,10 @@ class BackupController extends Controller
 
     public function upload(Request $request)
     {
+        set_time_limit(300); // Give it 5 minutes to upload large files
+        
         $request->validate([
-            'backup_file' => 'required|file'
+            'backup_file' => 'required|file|max:102400' // Limit validation to 100MB as a safety measure
         ]);
 
         try {
@@ -229,16 +231,21 @@ class BackupController extends Controller
                 return redirect()->back()->with('error', 'Format file tidak didukung. Gunakan .sql atau .zip');
             }
 
+            // Ensure directory exists
+            if (!Storage::disk('local')->exists($this->backupPath)) {
+                Storage::disk('local')->makeDirectory($this->backupPath);
+            }
+
             $filename = $file->getClientOriginalName();
             
-            // Avoid overwriting existing files or ensure proper naming
+            // Avoid overwriting existing files
             if (Storage::disk('local')->exists($this->backupPath . '/' . $filename)) {
                 $filename = pathinfo($filename, PATHINFO_FILENAME) . '_' . time() . '.' . $extension;
             }
 
             $file->storeAs($this->backupPath, $filename, 'local');
 
-            return redirect()->back()->with('success', 'File backup berhasil diunggah.');
+            return redirect()->back()->with('success', 'File backup berhasil diunggah: ' . $filename);
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Gagal mengunggah file: ' . $e->getMessage());
         }
