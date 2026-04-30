@@ -152,32 +152,87 @@
 
 {{-- Processing Overlay --}}
 <div id="processing-overlay" class="fixed inset-0 z-[200] hidden">
-    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-md"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <div class="relative w-24 h-24 mx-auto mb-6">
+    <div class="absolute inset-0 bg-slate-900/90 backdrop-blur-xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-6 text-center">
+        <!-- Logo/Icon Animation -->
+        <div class="relative w-24 h-24 mx-auto mb-8">
             <div class="absolute inset-0 border-4 border-indigo-500/20 rounded-full"></div>
             <div class="absolute inset-0 border-4 border-indigo-500 rounded-full border-t-transparent animate-spin"></div>
             <div class="absolute inset-4 bg-indigo-500/10 rounded-full flex items-center justify-center">
-                <svg class="w-8 h-8 text-indigo-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-10 h-10 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
             </div>
         </div>
-        <h3 class="text-2xl font-black text-white mb-2">Memproses Data...</h3>
-        <p class="text-slate-400 text-sm max-w-xs mx-auto">Mohon jangan tutup halaman ini. Sistem sedang menyelaraskan data Anda.</p>
+
+        <h3 class="text-3xl font-black text-white mb-2 tracking-tight">Sinkronisasi Data</h3>
+        <p class="text-slate-400 text-sm mb-10">Mohon tunggu, kami sedang menyelaraskan database Anda...</p>
+
+        <!-- Progress Bar Container -->
+        <div class="relative pt-1">
+            <div class="flex mb-4 items-center justify-between">
+                <div>
+                    <span id="progress-status" class="text-xs font-black inline-block py-1 px-3 uppercase rounded-full text-indigo-600 bg-indigo-200">
+                        Memulai...
+                    </span>
+                </div>
+                <div class="text-right">
+                    <span id="progress-percentage" class="text-xs font-black inline-block text-indigo-400">
+                        0%
+                    </span>
+                </div>
+            </div>
+            <div class="overflow-hidden h-3 mb-4 text-xs flex rounded-full bg-slate-700 shadow-inner">
+                <div id="progress-bar-width" style="width:0%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-gradient-to-r from-indigo-600 to-blue-500 transition-all duration-500 ease-out"></div>
+            </div>
+            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest animate-pulse">Jangan menyegarkan atau menutup halaman ini</p>
+        </div>
     </div>
 </div>
 
 <script>
     document.querySelectorAll('form').forEach(form => {
         form.addEventListener('submit', function(e) {
-            // Only show for backup/restore/upload actions
             const action = this.getAttribute('action');
             if (action && (action.includes('backup') || action.includes('restore') || action.includes('upload'))) {
-                document.getElementById('processing-overlay').classList.remove('hidden');
+                const overlay = document.getElementById('processing-overlay');
+                const progressBar = document.getElementById('progress-bar-width');
+                const progressText = document.getElementById('progress-percentage');
+                const statusText = document.getElementById('progress-status');
+                
+                overlay.classList.remove('hidden');
+                
                 // If it's a modal form, hide the modal first
                 const modal = this.closest('[id$="-modal"]');
                 if (modal) modal.classList.add('hidden');
+
+                // Simulate Progress
+                let width = 0;
+                const statuses = [
+                    { at: 0, text: 'Menyiapkan...' },
+                    { at: 20, text: 'Membaca File...' },
+                    { at: 45, text: 'Memvalidasi Query...' },
+                    { at: 70, text: 'Menulis ke Database...' },
+                    { at: 85, text: 'Membersihkan Cache...' }
+                ];
+
+                const interval = setInterval(() => {
+                    if (width >= 95) {
+                        clearInterval(interval);
+                    } else {
+                        // Progress slows down as it gets higher
+                        const increment = width < 50 ? Math.random() * 5 : Math.random() * 1.5;
+                        width += increment;
+                        if (width > 95) width = 95;
+                        
+                        progressBar.style.width = width + '%';
+                        progressText.innerText = Math.round(width) + '%';
+
+                        // Update status text
+                        const currentStatus = statuses.filter(s => width >= s.at).pop();
+                        if (currentStatus) statusText.innerText = currentStatus.text;
+                    }
+                }, 400);
             }
         });
     });
