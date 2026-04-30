@@ -51,7 +51,9 @@ class BackupController extends Controller
                     $keys = array_keys($rowArray);
                     $values = array_map(function($value) {
                         if ($value === null) return 'NULL';
-                        return "'" . addslashes($value) . "'";
+                        // PostgreSQL uses double single quotes '' for escaping, not backslashes
+                        $escaped = str_replace("'", "''", $value);
+                        return "'" . $escaped . "'";
                     }, array_values($rowArray));
                     
                     $sql .= "INSERT INTO \"$tableName\" (\"" . implode('", "', $keys) . "\") VALUES (" . implode(", ", $values) . ");\n";
