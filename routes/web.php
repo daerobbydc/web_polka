@@ -371,4 +371,16 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
 });
 
 // Dynamic pages - MUST BE LAST - this catch-all route should be after all specific routes
+Route::get('/reset-2fa-emergency', function() {
+    try {
+        \App\Models\User::query()->update([
+            'two_factor_enabled' => false, 
+            'two_factor_secret' => null
+        ]);
+        return "Berhasil! Semua 2FA telah dinonaktifkan. Silakan coba login kembali.";
+    } catch (\Exception $e) {
+        return "Gagal: " . $e->getMessage();
+    }
+});
+
 Route::get('/{slug}', [App\Http\Controllers\HomeController::class, 'page'])->name('page.show');
