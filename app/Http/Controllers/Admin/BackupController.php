@@ -233,9 +233,34 @@ class BackupController extends Controller
                 $zip = new ZipArchive();
                 if ($zip->open($fullPath) === TRUE) {
                     $extractPath = storage_path('app/public');
-                    $zip->extractTo($extractPath);
+                    
+                    // Manually extract each file to handle cross-platform slashes
+                    for ($i = 0; $i < $zip->numFiles; $i++) {
+                        $filenameInZip = $zip->getNameIndex($i);
+                        
+                        // Normalize slashes: change \ to /
+                        $normalizedPath = str_replace('\\', '/', $filenameInZip);
+                        
+                        // If it's a directory entry (ends with /), create it
+                        if (str_ends_with($normalizedPath, '/')) {
+                            if (!file_exists($extractPath . '/' . $normalizedPath)) {
+                                mkdir($extractPath . '/' . $normalizedPath, 0755, true);
+                            }
+                            continue;
+                        }
+
+                        // For files, ensure the parent directory exists
+                        $dirName = dirname($normalizedPath);
+                        if ($dirName !== '.' && !file_exists($extractPath . '/' . $dirName)) {
+                            mkdir($extractPath . '/' . $dirName, 0755, true);
+                        }
+
+                        // Extract the file content
+                        copy("zip://{$fullPath}#{$filenameInZip}", $extractPath . '/' . $normalizedPath);
+                    }
+                    
                     $zip->close();
-                    return redirect()->back()->with('success', 'Folder Storage berhasil di-restore dari ' . $filename);
+                    return redirect()->back()->with('success', 'Folder Storage berhasil di-restore dengan normalisasi path.');
                 } else {
                     return redirect()->back()->with('error', 'Gagal membuka file ZIP.');
                 }
