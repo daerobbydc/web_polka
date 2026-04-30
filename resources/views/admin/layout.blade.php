@@ -220,7 +220,37 @@
             <!-- Content Area -->
             <main class="flex-1 p-6 sm:p-10">
                 {{-- Flash Messages (Centralized) --}}
-                <div class="max-w-7xl mx-auto">
+                <div class="max-w-7xl mx-auto mb-6">
+                    @if(session('success'))
+                    <div class="animate-fade-in bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800/50 rounded-2xl p-4 flex items-center gap-4 shadow-sm mb-6">
+                        <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg shadow-emerald-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-black text-emerald-800 dark:text-emerald-300 leading-tight">Berhasil!</h4>
+                            <p class="text-xs font-bold text-emerald-600/80 dark:text-emerald-400/80 mt-0.5">{{ session('success') }}</p>
+                        </div>
+                        <button onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-emerald-600 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    @endif
+
+                    @if(session('error'))
+                    <div class="animate-fade-in bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800/50 rounded-2xl p-4 flex items-center gap-4 shadow-sm mb-6">
+                        <div class="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg shadow-rose-500/20">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-black text-rose-800 dark:text-rose-300 leading-tight">Gagal!</h4>
+                            <p class="text-xs font-bold text-rose-600/80 dark:text-rose-400/80 mt-0.5">{{ session('error') }}</p>
+                        </div>
+                        <button onclick="this.parentElement.remove()" class="text-rose-400 hover:text-rose-600 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    @endif
+
                     @yield('content')
                 </div>
             </main>
