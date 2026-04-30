@@ -70,6 +70,12 @@ class BackupController extends Controller
                 // Find a column to order by (id is preferred)
                 $orderBy = Schema::hasColumn($tableName, 'id') ? 'id' : null;
                 
+                // Fallback to first column if no 'id' exists
+                if (!$orderBy) {
+                    $columns = Schema::getColumnListing($tableName);
+                    $orderBy = !empty($columns) ? $columns[0] : null;
+                }
+                
                 $query = DB::table($tableName);
                 if ($orderBy) {
                     $query->orderBy($orderBy);
