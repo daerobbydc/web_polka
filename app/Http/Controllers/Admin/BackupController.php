@@ -137,17 +137,23 @@ class BackupController extends Controller
                 // Execute SQL directly (more robust than exploding by semicolon)
                 DB::unprepared($sql);
 
-                // FIX: PostgreSQL Sequence Sync
-                // After manual INSERTs with IDs, we must update the sequences so next inserts don't fail.
+                // FIX: Robust PostgreSQL Sequence Sync
                 if (DB::connection()->getDriverName() === 'pgsql') {
-                    $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
-                    foreach ($tables as $table) {
-                        $tName = $table->table_name;
-                        // Check if table has an 'id' column and a sequence associated with it
-                        $hasId = DB::select("SELECT column_name FROM information_schema.columns WHERE table_name = ? AND column_name = 'id'", [$tName]);
-                        if (!empty($hasId)) {
-                            DB::statement("SELECT setval(pg_get_serial_sequence('\"$tName\"', 'id'), coalesce(max(id), 1), max(id) IS NOT null) FROM \"$tName\"");
-                        }
+                    $queries = DB::select("
+                        SELECT 'SELECT setval(' || 
+                            quote_literal(quote_ident(s.relname)) || 
+                            ', COALESCE(MAX(' ||quote_ident(c.attname)|| '), 1) ) FROM ' || 
+                            quote_ident(t.relname) AS query
+                        FROM pg_class s
+                        JOIN pg_depend d ON s.oid = d.objid
+                        JOIN pg_class t ON d.refobjid = t.oid
+                        JOIN pg_attribute c ON (d.refobjid = c.attrelid AND d.refobjsubid = c.attnum)
+                        JOIN pg_namespace n ON n.oid = s.relnamespace
+                        WHERE s.relkind = 'S' 
+                        AND n.nspname = 'public'
+                    ");
+                    foreach ($queries as $q) {
+                        DB::statement($q->query);
                     }
                 }
                 
