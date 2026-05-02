@@ -877,12 +877,18 @@
                 </p>
                 <div class="flex flex-col sm:flex-row gap-6 justify-center">
                     <a href="https://pmb.polka.ac.id" target="_blank"
-                        class="px-10 py-5 bg-white text-slate-950 rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-white/5">
+                        class="px-10 py-5 !bg-white dark:!bg-blue-600 !text-slate-950 dark:!text-white rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-white/10 flex items-center justify-center gap-2 group">
                         Daftar PMB Sekarang
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
                     </a>
                     <a href="{{ url('/kontak') }}"
-                        class="px-10 py-5 bg-white/5 border border-white/10 text-white rounded-full font-black text-sm uppercase tracking-widest hover:bg-white/10 transition-all">
+                        class="px-10 py-5 !bg-yellow-400 dark:!bg-yellow-500 !text-slate-950 rounded-full font-black text-sm uppercase tracking-widest hover:bg-yellow-500 transition-all flex items-center justify-center gap-2 group shadow-lg shadow-yellow-400/20">
                         Hubungi Tim PMB
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
                     </a>
                 </div>
             </div>
