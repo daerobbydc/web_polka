@@ -526,7 +526,7 @@
                         @foreach($facilities->take(6) as $facility)
                             <div class="reveal" style="transition-delay: {{ $loop->index * 50 }}ms;">
                                 <div
-                                    class="p-8 bg-white dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-white/10 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 dark:hover:border-blue-500/30 transition-all duration-500 text-left relative overflow-hidden">
+                                    class="p-8 bg-white dark:bg-[#050505]/60 backdrop-blur-md border border-slate-200/60 dark:border-white/10 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 dark:hover:border-blue-500/30 transition-all duration-500 text-left relative overflow-hidden">
                                     {{-- Accent decoration --}}
                                     <div
                                         class="absolute top-0 right-0 w-24 h-24 bg-blue-50 dark:bg-blue-900/20 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150">
@@ -599,13 +599,13 @@
             {{-- Prodi Navigation Tabs --}}
             <div class="flex flex-wrap justify-center gap-3 mb-16 reveal">
                 <button @click="activeProdi = 'all'"
-                    :class="activeProdi === 'all' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
+                    :class="activeProdi === 'all' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-[#0a0a0a] text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-black border border-slate-200 dark:border-white/5'"
                     class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
                     Semua Dosen
                 </button>
                 @foreach($lecturerPrograms as $program)
                     <button @click="activeProdi = '{{ $program->id }}'"
-                        :class="activeProdi === '{{ $program->id }}' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
+                        :class="activeProdi === '{{ $program->id }}' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-[#0a0a0a] text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-black border border-slate-200 dark:border-white/5'"
                         class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
                         {{ $program->name }}
                     </button>

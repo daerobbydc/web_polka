@@ -194,6 +194,10 @@ body {
     overflow-x: hidden;
 }
 
+.dark body {
+    background-color: #000000 !important;
+}
+
 /* ===== CSS CUSTOM PROPERTIES ===== */
 :root {
     /* Spacing */
