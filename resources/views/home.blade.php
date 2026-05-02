@@ -153,7 +153,7 @@
                     <div class="reveal">
                         <div class="flex flex-row gap-3 md:gap-6 mb-16">
                             <a href="https://pmb.polka.ac.id" target="_blank"
-                                class="flex-1 px-4 py-3.5 bg-white text-slate-950 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-50 transition-all text-center flex items-center justify-center gap-1.5 group shadow-xl shadow-white/10">
+                                class="flex-1 px-4 py-3.5 bg-white !text-slate-950 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-50 transition-all text-center flex items-center justify-center gap-1.5 group shadow-xl shadow-white/10">
                                 Daftar
                                 <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
@@ -162,7 +162,7 @@
                                 </svg>
                             </a>
                             <a href="{{ route('map.index') }}"
-                                class="flex-1 px-4 py-3.5 bg-yellow-400 text-slate-950 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-yellow-500 transition-all text-center flex items-center justify-center gap-1.5 group shadow-lg shadow-yellow-400/20">
+                                class="flex-1 px-4 py-3.5 bg-yellow-400 !text-slate-950 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-yellow-500 transition-all text-center flex items-center justify-center gap-1.5 group shadow-lg shadow-yellow-400/20">
                                 Peta
                                 <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
