@@ -430,7 +430,7 @@
                                         @endif
                                         
                                         {{-- Overlay Gradient --}}
-                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 dark:opacity-80 transition-opacity duration-500"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 dark:opacity-80 transition-opacity duration-500"></div>
                                         
                                         {{-- Floating Date Tag - Glassmorphism --}}
                                         <div class="absolute top-6 left-6">
