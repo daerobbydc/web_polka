@@ -8,21 +8,20 @@ use Illuminate\Support\Facades\DB;
 
 $tables = DB::select("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' AND table_type = 'BASE TABLE'");
 
-echo "Memulai perbaikan timezone (menambah 7 jam ke semua data lama)...\n";
+echo "Memulai perbaikan timezone (menambah 7 jam ke data yang tersisa)...\n";
 
 foreach ($tables as $table) {
     $tableName = $table->table_name;
-    
-    // Lewati tabel migrasi
     if ($tableName == 'migrations') continue;
 
-    // Cari kolom bertipe timestamp
+    // Ambil detail kolom (nama dan tipe data)
     $columns = DB::select("
-        SELECT column_name 
+        SELECT column_name, data_type 
         FROM information_schema.columns 
         WHERE table_name = ? 
         AND table_schema = 'public' 
-        AND (data_type LIKE 'timestamp%' OR column_name LIKE '%_at')
+        AND (data_type LIKE 'timestamp%' OR (column_name LIKE '%_at' AND data_type IN ('integer', 'bigint')))
+        AND column_name NOT IN ('alamat', 'seat') -- Kecualikan kolom teks yang berakhiran 'at'
     ", [$tableName]);
 
     if (empty($columns)) continue;
@@ -30,7 +29,14 @@ foreach ($tables as $table) {
     $updateParts = [];
     foreach ($columns as $column) {
         $col = $column->column_name;
-        $updateParts[] = "\"$col\" = \"$col\" + INTERVAL '7 hours'";
+        $type = $column->data_type;
+
+        if (str_contains($type, 'timestamp')) {
+            $updateParts[] = "\"$col\" = \"$col\" + INTERVAL '7 hours'";
+        } elseif (in_array($type, ['integer', 'bigint'])) {
+            // Untuk UNIX timestamp (integer), tambah 7 jam dalam detik (7 * 3600 = 25200)
+            $updateParts[] = "\"$col\" = \"$col\" + 25200";
+        }
     }
 
     if (!empty($updateParts)) {
@@ -44,4 +50,5 @@ foreach ($tables as $table) {
     }
 }
 
-echo "\nSelesai! Semua waktu telah ditambah 7 jam.\n";
+echo "\nSelesai! Perbaikan tambahan telah diterapkan.\n";
+
