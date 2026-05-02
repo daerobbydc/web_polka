@@ -370,7 +370,7 @@
     </section>
 
     {{-- News Section - Premium Deep Night --}}
-    <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 dark:bg-[#020617] relative overflow-hidden border-t border-slate-100 dark:border-white/5">
+    <section id="news-section" class="py-16 md:py-24 bg-white dark:bg-[#050505] relative overflow-hidden border-t border-slate-100 dark:border-white/5">
         {{-- Subtle Light Grid --}}
         <div class="absolute inset-0 opacity-[0.05] dark:opacity-[0.02] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
@@ -500,13 +500,13 @@
     </section>
 
     {{-- Facilities Section - Premium Deep Night --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-black relative overflow-hidden border-y border-slate-100 dark:border-white/5">
+    <section class="py-16 md:py-24 bg-white dark:bg-black relative overflow-hidden border-y border-slate-100 dark:border-white/5">
         {{-- Subtle Light Background Texture --}}
-        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0.02] pointer-events-none"
+        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
         </div>
-        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-[#020617] to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-[#020617] to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-black to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
@@ -570,7 +570,7 @@
     </section>
 
     {{-- Lecturers Section - Premium Tabbed View --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-[#020617] relative overflow-hidden border-b border-slate-100 dark:border-white/5"
+    <section class="py-16 md:py-24 bg-white dark:bg-[#050505] relative overflow-hidden border-b border-slate-100 dark:border-white/5"
         x-data="{ activeProdi: 'all' }">
         {{-- Modern Background Accents --}}
         <div
@@ -700,7 +700,7 @@
     </section>
 
     {{-- Testimonials Section --}}
-    <section class="py-16 md:py-28 bg-slate-50 dark:bg-black relative overflow-hidden">
+    <section class="py-16 md:py-28 bg-white dark:bg-black relative overflow-hidden">
         {{-- Swiper CSS --}}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
@@ -831,7 +831,7 @@
         </div>
     </section>
     {{-- Statistics Section --}}
-    <section class="py-24 bg-white dark:bg-slate-950 relative overflow-hidden">
+    <section class="py-24 bg-white dark:bg-[#050505] relative overflow-hidden">
         <div
             class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.01] pointer-events-none">
         </div>
@@ -841,7 +841,7 @@
     </section>
 
     {{-- Partners Section --}}
-    <section class="py-16 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 overflow-hidden">
+    <section class="py-16 bg-white dark:bg-black border-t border-slate-100 dark:border-white/5 overflow-hidden">
         <div class="w-full max-w-[1400px] mx-auto px-6">
             <div class="text-center mb-12 reveal">
                 <span class="text-[10px] font-black text-blue-400 dark:text-blue-500 uppercase tracking-[0.4em] mb-4 block">Trusted by
