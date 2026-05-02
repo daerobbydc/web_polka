@@ -153,21 +153,19 @@
                     <div class="reveal">
                         <div class="flex flex-row gap-3 md:gap-6 mb-16">
                             <a href="https://pmb.polka.ac.id" target="_blank"
-                                style="background-color: #ffffff !important; color: #020617 !important;"
-                                class="flex-1 px-4 py-3.5 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-50 transition-all text-center flex items-center justify-center gap-1.5 group shadow-xl shadow-white/10">
+                                class="flex-1 px-4 py-3.5 bg-white dark:bg-blue-600 text-slate-950 dark:text-white rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-blue-50 dark:hover:bg-blue-700 transition-all text-center flex items-center justify-center gap-1.5 group shadow-xl shadow-white/10">
                                 Daftar
                                 <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none"
-                                    stroke="currentColor" viewBox="0 0 24 24" style="color: #020617 !important;">
+                                    stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                                         d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                 </svg>
                             </a>
                             <a href="{{ route('map.index') }}"
-                                style="background-color: #fbbf24 !important; color: #020617 !important;"
-                                class="flex-1 px-4 py-3.5 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-yellow-500 transition-all text-center flex items-center justify-center gap-1.5 group shadow-lg shadow-yellow-400/20">
+                                class="flex-1 px-4 py-3.5 bg-yellow-400 dark:bg-yellow-500 text-slate-950 rounded-full font-black text-[9px] sm:text-xs md:text-sm uppercase tracking-widest hover:bg-yellow-500 dark:hover:bg-yellow-600 transition-all text-center flex items-center justify-center gap-1.5 group shadow-lg shadow-yellow-400/20">
                                 Peta
                                 <svg class="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none"
-                                    stroke="currentColor" viewBox="0 0 24 24" style="color: #020617 !important;">
+                                    stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                                         d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                 </svg>
