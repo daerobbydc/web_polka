@@ -435,8 +435,8 @@
                                         {{-- Floating Date Tag --}}
                                         <div class="absolute top-6 left-6">
                                             <div class="px-4 py-2 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl flex flex-col items-center">
-                                                <span class="text-[14px] font-black text-blue-600 leading-none">{{ $newsItem->published_at->format('d') }}</span>
-                                                <span class="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{{ $newsItem->published_at->format('M') }}</span>
+                                                <span class="text-[14px] font-black text-blue-600 leading-none">{{ $newsItem->published_at->translatedFormat('d') }}</span>
+                                                <span class="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{{ $newsItem->published_at->translatedFormat('M') }}</span>
                                             </div>
                                         </div>
 

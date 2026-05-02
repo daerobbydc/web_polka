@@ -43,8 +43,8 @@
                     @forelse($logs as $log)
                         <tr class="group hover:bg-slate-50/50 dark:hover:bg-slate-900/30 transition-colors">
                             <td class="px-6 py-5">
-                                <p class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ $log->created_at->format('d M Y') }}</p>
-                                <p class="text-[10px] font-medium text-slate-400 uppercase mt-0.5">{{ $log->created_at->format('H:i:s') }}</p>
+                                <p class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ $log->created_at->translatedFormat('d M Y') }}</p>
+                                <p class="text-[10px] font-medium text-slate-400 uppercase mt-0.5">{{ $log->created_at->translatedFormat('H:i:s') }} WIB</p>
                             </td>
                             <td class="px-6 py-5">
                                 <div class="flex items-center gap-3">

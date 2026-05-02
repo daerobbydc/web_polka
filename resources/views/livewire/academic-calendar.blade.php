@@ -86,7 +86,7 @@ new class extends Component {
                     </svg>
                     <span class="font-bold text-slate-700">
                         @if($event->start_date->format('Y-m-d') === $event->end_date->format('Y-m-d'))
-                            {{ $event->start_date->format('d M Y') }}
+                            {{ $event->start_date->translatedFormat('d M Y') }}
                         @else
                             {{ $event->start_date->format('d M') }} - {{ $event->end_date->format('d M Y') }}
                         @endif
