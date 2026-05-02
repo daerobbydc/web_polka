@@ -120,8 +120,8 @@
                                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 </span>
-                                <input type="datetime-local" name="published_at" id="published_at" value="{{ old('published_at', $news->published_at ? $news->published_at->format('Y-m-d\TH:i') : '') }}"
-                                       class="input-premium pl-10 text-sm">
+                                <input type="text" name="published_at" id="published_at" value="{{ old('published_at', $news->published_at ? $news->published_at->format('Y-m-d H:i') : '') }}"
+                                       class="datepicker input-premium pl-10 text-sm" placeholder="Pilih Tanggal...">
                             </div>
                             @error('published_at') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
@@ -196,6 +196,15 @@
                 }
             });
         }
+
+        // Initialize Flatpickr
+        flatpickr(".datepicker", {
+            enableTime: true,
+            dateFormat: "Y-m-d H:i",
+            time_24hr: true,
+            locale: "id",
+            allowInput: true
+        });
 
         // Excerpt character counter
         const excerpt = document.getElementById('excerpt');

@@ -71,7 +71,7 @@ new class extends Component {
                 <div class="p-6 flex flex-col flex-grow">
                     <div class="flex items-center gap-2 text-sm text-slate-500 mb-3">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        {{ $newsItem->published_at->format('d M Y') }}
+                        {{ $newsItem->published_at->translatedFormat('d M Y') }}
                     </div>
                     <h2 class="font-bold text-lg text-slate-900 mb-3 line-clamp-2 hover:text-blue-600 transition-colors">
                         <a href="{{ url('/news/' . $newsItem->slug) }}">{{ $newsItem->title }}</a>
