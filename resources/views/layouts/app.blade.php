@@ -94,7 +94,7 @@
     @vite(['resources/css/app.css'])
 
     {{-- Lottie Player --}}
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
 
     {{-- Critical CSS inline --}}
     <style>
@@ -172,6 +172,7 @@
     @stack('scripts')
 
     {{-- Service Worker Registration (optional) --}}
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
     <script>
         const themeToggleBtn = document.getElementById('theme-toggle-frontend');
         const themeToggleMobile = document.getElementById('theme-toggle-mobile');
@@ -189,6 +190,16 @@
         if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
         if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
 
+        // Hide global loader as soon as possible
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('global-loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 700);
+            }
+        });
+
+        // Service Worker Registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').then(reg => {
@@ -196,13 +207,6 @@
                 }).catch(err => {
                     console.log('Service Worker registration failed: ', err);
                 });
-                
-                // Hide global loader
-                const loader = document.getElementById('global-loader');
-                if (loader) {
-                    loader.style.opacity = '0';
-                    setTimeout(() => loader.remove(), 700);
-                }
             });
         }
 

@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- Typed.js for Interactive Text --}}
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
 
     <style>
         @keyframes gradient-x {
@@ -183,6 +183,7 @@
                                             <img src="{{ asset('storage/' . $partner->logo) }}"
                                                 class="h-full w-auto object-contain hover:scale-110 transition-transform brightness-100 dark:brightness-125"
                                                 alt="{{ $partner->name }}" title="{{ $partner->name }}"
+                                                loading="lazy"
                                                 onerror="this.onerror=null; this.src='https://placehold.co/100x40?text={{ urlencode($partner->name) }}'">
                                         </div>
                                     @endforeach
@@ -327,7 +328,8 @@
                                     @if(!empty($service->image))
                                         <img src="{{ Str::startsWith($service->image, 'http') ? $service->image : url('storage/' . $service->image) }}" 
                                              class="w-full h-full object-cover" 
-                                             alt="{{ $service->title }}">
+                                             alt="{{ $service->title }}"
+                                             loading="lazy">
                                     @elseif(!empty($service->icon))
                                         <div class="drop-shadow-sm">
                                             {!! $service->icon !!}
@@ -424,7 +426,8 @@
                                         @if($newsItem->image)
                                             <img src="{{ Str::startsWith($newsItem->image, 'http://') || Str::startsWith($newsItem->image, 'https://') ? $newsItem->image : asset('storage/' . $newsItem->image) }}"
                                                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                                                alt="{{ $newsItem->title }}">
+                                                alt="{{ $newsItem->title }}"
+                                                loading="lazy">
                                         @else
                                             <div class="w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-4xl">📰</div>
                                         @endif
@@ -533,7 +536,7 @@
                                     <div
                                         class="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 text-3xl overflow-hidden group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
                                         @if($facility->image)
-                                            <img src="{{ asset('storage/' . $facility->image) }}" class="w-full h-full object-cover">
+                                            <img src="{{ asset('storage/' . $facility->image) }}" class="w-full h-full object-cover" loading="lazy">
                                         @else
                                             <i class="{{ $facility->icon ?? 'fas fa-building' }} opacity-80 transition-opacity"></i>
                                         @endif
@@ -1439,4 +1442,6 @@
 
         }); // DOMContentLoaded
     </script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+@endsection
 @endsection

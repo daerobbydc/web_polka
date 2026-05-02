@@ -2,7 +2,7 @@
     <div class="reveal group relative bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] p-8 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-[0_20px_50px_rgba(37,99,235,0.08)] transition-all duration-500 text-center h-full flex flex-col items-center">
         {{-- Photo --}}
         <div class="relative w-32 h-32 md:w-36 md:h-36 mb-6 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-xl group-hover:scale-105 transition-transform duration-500">
-            <img src="{{ $lecturer->photo_url }}" class="w-full h-full object-cover" alt="{{ $lecturer->name }}">
+            <img src="{{ $lecturer->photo_url }}" class="w-full h-full object-cover" alt="{{ $lecturer->name }}" loading="lazy">
         </div>
 
         {{-- Name & Title --}}
