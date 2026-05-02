@@ -369,8 +369,8 @@
         </div>
     </section>
 
-    {{-- News Section - Premium Cool White --}}
-    <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-t border-slate-100 dark:border-slate-900">
+    {{-- News Section - Premium Deep Night --}}
+    <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 dark:bg-[#020617] relative overflow-hidden border-t border-slate-100 dark:border-white/5">
         {{-- Subtle Light Grid --}}
         <div class="absolute inset-0 opacity-[0.05] dark:opacity-[0.02] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
@@ -417,7 +417,7 @@
                     <div class="swiper-wrapper">
                         @foreach($news as $newsItem)
                             <div class="swiper-slide h-auto">
-                                <article class="group h-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-[2.5rem] hover:shadow-[0_20px_60px_rgba(59,130,246,0.15)] hover:border-blue-500/50 transition-all duration-500 flex flex-col relative overflow-hidden">
+                                <article class="group h-full bg-white dark:bg-slate-900/50 backdrop-blur-md border border-slate-100 dark:border-white/10 rounded-[2.5rem] hover:shadow-[0_20px_60px_rgba(59,130,246,0.15)] hover:border-blue-500/50 transition-all duration-500 flex flex-col relative overflow-hidden">
                                     
                                     {{-- Image with Gradient Overlay --}}
                                     <div class="relative h-64 overflow-hidden group/img bg-slate-100 dark:bg-slate-800">
@@ -499,14 +499,14 @@
         </div>
     </section>
 
-    {{-- Facilities Section - Premium Cool White --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-y border-slate-100 dark:border-slate-900">
+    {{-- Facilities Section - Premium Deep Night --}}
+    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-black relative overflow-hidden border-y border-slate-100 dark:border-white/5">
         {{-- Subtle Light Background Texture --}}
-        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0.05] pointer-events-none"
+        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0.02] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
         </div>
-        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-slate-950 to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-[#020617] to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-[#020617] to-transparent"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
@@ -526,7 +526,7 @@
                         @foreach($facilities->take(6) as $facility)
                             <div class="reveal" style="transition-delay: {{ $loop->index * 50 }}ms;">
                                 <div
-                                    class="p-8 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 dark:hover:border-blue-900 transition-all duration-500 text-left relative overflow-hidden">
+                                    class="p-8 bg-white dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-white/10 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 dark:hover:border-blue-500/30 transition-all duration-500 text-left relative overflow-hidden">
                                     {{-- Accent decoration --}}
                                     <div
                                         class="absolute top-0 right-0 w-24 h-24 bg-blue-50 dark:bg-blue-900/20 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150">
@@ -570,7 +570,7 @@
     </section>
 
     {{-- Lecturers Section - Premium Tabbed View --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-b border-slate-100 dark:border-slate-900"
+    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-[#020617] relative overflow-hidden border-b border-slate-100 dark:border-white/5"
         x-data="{ activeProdi: 'all' }">
         {{-- Modern Background Accents --}}
         <div
@@ -700,7 +700,7 @@
     </section>
 
     {{-- Testimonials Section --}}
-    <section class="py-16 md:py-28 bg-slate-50 dark:bg-slate-950 relative overflow-hidden">
+    <section class="py-16 md:py-28 bg-slate-50 dark:bg-black relative overflow-hidden">
         {{-- Swiper CSS --}}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
@@ -729,10 +729,10 @@
                         @foreach($testimonials as $testimonial)
                             <div class="swiper-slide h-full">
                                 <div
-                                    class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2rem] p-10 md:p-12 h-full flex flex-col relative group transition-all duration-500 hover:border-blue-500/20 hover:shadow-[0_20px_50px_rgba(59,130,246,0.08)]">
+                                    class="bg-white dark:bg-[#020617]/60 backdrop-blur-xl border border-slate-200/60 dark:border-white/10 rounded-[2rem] p-10 md:p-12 h-full flex flex-col relative group transition-all duration-500 hover:border-blue-500/20 hover:shadow-[0_20px_50px_rgba(59,130,246,0.08)]">
                                     {{-- Accent Quote --}}
                                     <div
-                                        class="absolute top-10 right-10 text-slate-100 dark:text-slate-800 group-hover:text-blue-50 dark:group-hover:text-blue-900/30 transition-colors duration-500">
+                                        class="absolute top-10 right-10 text-slate-100 dark:text-white/5 group-hover:text-blue-50 dark:group-hover:text-blue-900/30 transition-colors duration-500">
                                         <svg width="60" height="60" fill="currentColor" viewBox="0 0 24 24">
                                             <path
                                                 d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
@@ -749,7 +749,7 @@
                                         </div>
 
                                         {{-- Alumni Info --}}
-                                        <div class="flex items-center gap-6 pt-10 border-t border-slate-100 dark:border-slate-800">
+                                        <div class="flex items-center gap-6 pt-10 border-t border-slate-100 dark:border-white/5">
                                             <div class="relative shrink-0">
                                                 <div
                                                     class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-blue-500/20">
