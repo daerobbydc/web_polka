@@ -417,10 +417,10 @@
                     <div class="swiper-wrapper">
                         @foreach($news as $newsItem)
                             <div class="swiper-slide h-auto">
-                                <article class="group h-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[2.5rem] hover:shadow-[0_20px_60px_rgba(59,130,246,0.12)] hover:border-blue-400/30 transition-all duration-500 flex flex-col relative overflow-hidden">
+                                <article class="group h-full bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/50 rounded-[2.5rem] hover:shadow-[0_20px_60px_rgba(59,130,246,0.15)] hover:border-blue-500/50 transition-all duration-500 flex flex-col relative overflow-hidden">
                                     
                                     {{-- Image with Gradient Overlay --}}
-                                    <div class="relative h-64 overflow-hidden group/img">
+                                    <div class="relative h-64 overflow-hidden group/img bg-slate-100 dark:bg-slate-800">
                                         @if($newsItem->image)
                                             <img src="{{ Str::startsWith($newsItem->image, 'http://') || Str::startsWith($newsItem->image, 'https://') ? $newsItem->image : asset('storage/' . $newsItem->image) }}"
                                                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
@@ -430,19 +430,19 @@
                                         @endif
                                         
                                         {{-- Overlay Gradient --}}
-                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 dark:opacity-80 transition-opacity duration-500"></div>
                                         
-                                        {{-- Floating Date Tag --}}
+                                        {{-- Floating Date Tag - Glassmorphism --}}
                                         <div class="absolute top-6 left-6">
-                                            <div class="px-4 py-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl shadow-xl flex flex-col items-center border border-white/10">
+                                            <div class="px-4 py-2 bg-white/80 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl shadow-xl flex flex-col items-center border border-white/20 dark:border-white/5">
                                                 <span class="text-[14px] font-black text-blue-600 dark:text-blue-400 leading-none">{{ $newsItem->published_at->translatedFormat('d') }}</span>
-                                                <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-tighter">{{ $newsItem->published_at->translatedFormat('M') }}</span>
+                                                <span class="text-[9px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-tighter">{{ $newsItem->published_at->translatedFormat('M') }}</span>
                                             </div>
                                         </div>
 
                                         {{-- Category Badge --}}
                                         <div class="absolute bottom-6 left-6">
-                                            <span class="px-3 py-1 bg-blue-600 text-white text-[9px] font-black uppercase tracking-[0.2em] rounded-lg shadow-lg">Berita</span>
+                                            <span class="px-4 py-1.5 bg-blue-600/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-[0.2em] rounded-xl shadow-lg border border-white/10">Berita</span>
                                         </div>
                                     </div>
 
@@ -451,15 +451,15 @@
                                         <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-4 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug tracking-tight">
                                             {{ $newsItem->title }}
                                         </h3>
-                                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-8 opacity-90">
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-8 opacity-80">
                                             {!! strip_tags($newsItem->excerpt ?? $newsItem->content) !!}
                                         </p>
                                         
-                                        <div class="mt-auto pt-6 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+                                        <div class="mt-auto pt-6 border-t border-slate-50 dark:border-slate-800/50 flex items-center justify-between">
                                             <a href="{{ url('/news/' . $newsItem->slug) }}"
-                                                class="group/btn inline-flex items-center gap-3 text-blue-600 dark:text-blue-400 font-black text-[10px] uppercase tracking-widest">
-                                                Baca Selengkapnya
-                                                <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-900/50 group-hover/btn:bg-blue-600 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
+                                                class="group/btn inline-flex items-center gap-3 text-blue-600 dark:text-blue-400 font-black text-[10px] uppercase tracking-[0.2em]">
+                                                BACA SELENGKAPNYA
+                                                <div class="w-9 h-9 rounded-full bg-blue-50 dark:bg-blue-900/30 group-hover/btn:bg-blue-600 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                                     </svg>
