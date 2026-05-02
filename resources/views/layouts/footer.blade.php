@@ -135,7 +135,11 @@ $footerServices = \App\Models\Service::where('is_active', true)->orderBy('sort_o
         <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col md:flex-row items-center justify-between gap-2 text-sm">
                 <p class="text-slate-500 text-center md:text-left">
-                    © {{ date('Y') }} {{ $settings['site_name'] ?? 'Politeknik Krakatau' }}. All rights reserved.
+                    @if(!empty($settings['footer_copyright']))
+                        {!! $settings['footer_copyright'] !!}
+                    @else
+                        © {{ date('Y') }} {{ $settings['site_name'] ?? 'Politeknik Krakatau' }}. All rights reserved.
+                    @endif
                 </p>
                 <div class="flex items-center gap-4">
                     <a href="#" class="text-slate-500 hover:text-blue-400 transition-colors">Kebijakan Privasi</a>
