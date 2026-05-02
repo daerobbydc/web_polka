@@ -370,7 +370,7 @@
     </section>
 
     {{-- News Section - Premium Deep Night --}}
-    <section id="news-section" class="py-16 md:py-24 bg-white dark:bg-[#050505] relative overflow-hidden border-t border-slate-100 dark:border-white/5">
+    <section id="news-section" class="py-16 md:py-24 bg-white dark:bg-black relative overflow-hidden border-t border-slate-100 dark:border-white/5">
         {{-- Subtle Light Grid --}}
         <div class="absolute inset-0 opacity-[0.05] dark:opacity-[0.02] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
@@ -570,15 +570,11 @@
     </section>
 
     {{-- Lecturers Section - Premium Tabbed View --}}
-    <section class="py-16 md:py-24 bg-white dark:bg-[#050505] relative overflow-hidden border-b border-slate-100 dark:border-white/5"
+    <section class="py-16 md:py-24 bg-white dark:bg-black relative overflow-hidden border-b border-slate-100 dark:border-white/5"
         x-data="{ activeProdi: 'all' }">
-        {{-- Modern Background Accents --}}
-        <div
-            class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 dark:bg-blue-900/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4">
-        </div>
-        <div
-            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/30 dark:bg-cyan-900/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4">
-        </div>
+        {{-- Pure Black Transition --}}
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-black to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
@@ -831,7 +827,7 @@
         </div>
     </section>
     {{-- Statistics Section --}}
-    <section class="py-24 bg-white dark:bg-[#050505] relative overflow-hidden">
+    <section class="py-24 bg-white dark:bg-black relative overflow-hidden">
         <div
             class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.01] pointer-events-none">
         </div>
