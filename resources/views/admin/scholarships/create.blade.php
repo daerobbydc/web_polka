@@ -115,11 +115,11 @@
                         <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
                             <div>
                                 <label for="published_at" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Mulai Publikasi</label>
-                                <input type="datetime-local" name="published_at" id="published_at" value="{{ old('published_at', now()->format('Y-m-d\TH:i')) }}" class="input-premium py-2.5 text-xs font-semibold text-slate-600">
+                                <input type="text" name="published_at" id="published_at" value="{{ old('published_at', now()->format('Y-m-d H:i')) }}" class="datetimepicker input-premium py-2.5 text-xs font-semibold text-slate-600">
                             </div>
                             <div>
                                 <label for="expires_at" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Berakhir Pada</label>
-                                <input type="datetime-local" name="expires_at" id="expires_at" value="{{ old('expires_at') }}" class="input-premium py-2.5 text-xs font-semibold text-rose-500">
+                                <input type="text" name="expires_at" id="expires_at" value="{{ old('expires_at') }}" class="datetimepicker input-premium py-2.5 text-xs font-semibold text-rose-500" placeholder="Pilih tanggal berakhir...">
                             </div>
                         </div>
                     </div>

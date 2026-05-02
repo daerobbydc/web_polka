@@ -101,9 +101,9 @@
                                 <label for="birth_date"
                                     class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Tanggal
                                     Lahir</label>
-                                <input type="date" name="birth_date" id="birth_date"
+                                <input type="text" name="birth_date" id="birth_date"
                                     value="{{ old('birth_date', $lecturer->birth_date ? $lecturer->birth_date->format('Y-m-d') : '') }}"
-                                    class="input-premium">
+                                    class="datepicker input-premium" placeholder="Pilih tanggal lahir...">
                             </div>
                         </div>
                     </div>

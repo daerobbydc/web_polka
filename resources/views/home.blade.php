@@ -81,7 +81,7 @@
     </style>
 
     {{-- Hero Section --}}
-    <section class="relative min-h-[70vh] lg:min-h-[85vh] bg-[#0f172a] pt-20 md:pt-28 overflow-hidden">
+    <section class="relative min-h-[70vh] lg:min-h-[85vh] bg-[#0f172a] dark:bg-slate-950 pt-20 md:pt-28 overflow-hidden">
         {{-- Advanced Background Effects --}}
         <div class="absolute inset-0 overflow-hidden pointer-events-none">
             {{-- Interactive Mouse Glow --}}
@@ -96,7 +96,7 @@
                 data-speed="-0.03"></div>
 
             {{-- Precision Tech Grid --}}
-            <div class="absolute inset-0 opacity-[0.15]"
+            <div class="absolute inset-0 opacity-[0.15] dark:opacity-[0.05]"
                 style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0); background-size: 32px 32px;">
             </div>
 
@@ -181,7 +181,7 @@
                                     @foreach($partners->take(3) as $partner)
                                         <div class="h-6 md:h-8 flex items-center">
                                             <img src="{{ asset('storage/' . $partner->logo) }}"
-                                                class="h-full w-auto object-contain hover:scale-110 transition-transform"
+                                                class="h-full w-auto object-contain hover:scale-110 transition-transform brightness-100 dark:brightness-125"
                                                 alt="{{ $partner->name }}" title="{{ $partner->name }}"
                                                 onerror="this.onerror=null; this.src='https://placehold.co/100x40?text={{ urlencode($partner->name) }}'">
                                         </div>
@@ -242,7 +242,7 @@
                                             d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                                     </svg>
                                 </div>
-                                <div>
+                                <div class="hidden sm:block">
                                     <div class="text-[8px] text-white/40 uppercase font-black tracking-widest">Metode</div>
                                     <div class="text-[10px] font-bold text-white uppercase tracking-wider">70% Praktikum
                                     </div>
@@ -286,8 +286,8 @@
     </section>
 
     {{-- Services Section - Premium Cool White --}}
-    <section class="py-16 md:py-24 relative overflow-hidden bg-white">
-        <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+    <section class="py-16 md:py-24 relative overflow-hidden bg-white dark:bg-slate-950">
+        <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 32px 32px;">
         </div>
         <div
@@ -370,9 +370,9 @@
     </section>
 
     {{-- News Section - Premium Cool White --}}
-    <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-t border-slate-100">
+    <section id="news-section" class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-t border-slate-100 dark:border-slate-900">
         {{-- Subtle Light Grid --}}
-        <div class="absolute inset-0 opacity-[0.05] pointer-events-none"
+        <div class="absolute inset-0 opacity-[0.05] dark:opacity-[0.02] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
         </div>
 
@@ -388,20 +388,20 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
                 <div class="max-w-2xl">
                     <span
-                        class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-4">📰
+                        class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-[10px] font-black uppercase tracking-widest mb-4">📰
                         Informasi Terkini</span>
-                    <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
+                    <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
                         Berita & <span
                             class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Pengumuman</span>
                     </h2>
-                    <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-xl font-medium">
+                    <p class="text-slate-500 dark:text-slate-400 text-sm md:text-base leading-relaxed max-w-xl font-medium">
                         Tetap ikuti perkembangan terbaru mengenai kegiatan akademik, prestasi mahasiswa, dan inovasi kampus
                         kami.
                     </p>
                 </div>
                 <div class="mt-8 md:mt-0">
                     <a href="{{ url('/news') }}"
-                        class="group inline-flex items-center gap-3 px-6 py-3 bg-white border border-slate-200 rounded-full text-slate-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all text-[10px] font-black uppercase tracking-widest shadow-sm">
+                        class="group inline-flex items-center gap-3 px-6 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full text-slate-600 dark:text-slate-400 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-600 transition-all text-[10px] font-black uppercase tracking-widest shadow-sm">
                         Lihat Semua
                         <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
@@ -426,7 +426,7 @@
                                                 class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                                                 alt="{{ $newsItem->title }}">
                                         @else
-                                            <div class="w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center text-4xl">📰</div>
+                                            <div class="w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-4xl">📰</div>
                                         @endif
                                         
                                         {{-- Overlay Gradient --}}
@@ -434,9 +434,9 @@
                                         
                                         {{-- Floating Date Tag --}}
                                         <div class="absolute top-6 left-6">
-                                            <div class="px-4 py-2 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl flex flex-col items-center">
-                                                <span class="text-[14px] font-black text-blue-600 leading-none">{{ $newsItem->published_at->translatedFormat('d') }}</span>
-                                                <span class="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{{ $newsItem->published_at->translatedFormat('M') }}</span>
+                                            <div class="px-4 py-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl shadow-xl flex flex-col items-center border border-white/10">
+                                                <span class="text-[14px] font-black text-blue-600 dark:text-blue-400 leading-none">{{ $newsItem->published_at->translatedFormat('d') }}</span>
+                                                <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-tighter">{{ $newsItem->published_at->translatedFormat('M') }}</span>
                                             </div>
                                         </div>
 
@@ -448,7 +448,7 @@
 
                                     {{-- Content --}}
                                     <div class="p-8 flex flex-col flex-grow">
-                                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-4 line-clamp-2 group-hover:text-blue-600 transition-colors leading-snug tracking-tight">
+                                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-white mb-4 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug tracking-tight">
                                             {{ $newsItem->title }}
                                         </h3>
                                         <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-8 opacity-90">
@@ -457,9 +457,9 @@
                                         
                                         <div class="mt-auto pt-6 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
                                             <a href="{{ url('/news/' . $newsItem->slug) }}"
-                                                class="group/btn inline-flex items-center gap-3 text-blue-600 font-black text-[10px] uppercase tracking-widest">
+                                                class="group/btn inline-flex items-center gap-3 text-blue-600 dark:text-blue-400 font-black text-[10px] uppercase tracking-widest">
                                                 Baca Selengkapnya
-                                                <div class="w-8 h-8 rounded-full bg-blue-50 group-hover/btn:bg-blue-600 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
+                                                <div class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-900/50 group-hover/btn:bg-blue-600 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                                     </svg>
@@ -500,24 +500,24 @@
     </section>
 
     {{-- Facilities Section - Premium Cool White --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-y border-slate-100">
+    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-y border-slate-100 dark:border-slate-900">
         {{-- Subtle Light Background Texture --}}
-        <div class="absolute inset-0 opacity-[0.4] pointer-events-none"
+        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0.05] pointer-events-none"
             style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
         </div>
-        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-slate-950 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
                 <span
-                    class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-100 border border-blue-200 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">🏢
+                    class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-[10px] font-black uppercase tracking-widest mb-6">🏢
                     Fasilitas Modern</span>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
+                <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
                     Fasilitas <span
                         class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">Kampus</span>
                 </h2>
-                <p class="text-slate-500 max-w-2xl mx-auto mb-16 font-medium">
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-16 font-medium">
                     Mendukung proses belajar mengajar dengan fasilitas berstandar industri dan teknologi terkini.
                 </p>
 
@@ -526,14 +526,14 @@
                         @foreach($facilities->take(6) as $facility)
                             <div class="reveal" style="transition-delay: {{ $loop->index * 50 }}ms;">
                                 <div
-                                    class="p-8 bg-white border border-slate-200/60 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 transition-all duration-500 text-left relative overflow-hidden">
+                                    class="p-8 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] flex items-start gap-6 group hover:shadow-[0_20px_50px_rgba(6,182,212,0.1)] hover:border-blue-200 dark:hover:border-blue-900 transition-all duration-500 text-left relative overflow-hidden">
                                     {{-- Accent decoration --}}
                                     <div
-                                        class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150">
+                                        class="absolute top-0 right-0 w-24 h-24 bg-blue-50 dark:bg-blue-900/20 rounded-full -mr-12 -mt-12 transition-transform duration-700 group-hover:scale-150">
                                     </div>
 
                                     <div
-                                        class="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-3xl overflow-hidden group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                                        class="relative z-10 shrink-0 w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400 text-3xl overflow-hidden group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
                                         @if($facility->image)
                                             <img src="{{ asset('storage/' . $facility->image) }}" class="w-full h-full object-cover">
                                         @else
@@ -542,10 +542,10 @@
                                     </div>
                                     <div class="relative z-10">
                                         <h3
-                                            class="font-bold text-slate-800 mb-2 text-lg group-hover:text-blue-600 transition-colors">
+                                            class="font-bold text-slate-800 dark:text-white mb-2 text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                             {{ $facility->title }}
                                         </h3>
-                                        <p class="text-sm text-slate-500 leading-relaxed line-clamp-2 opacity-80">
+                                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 opacity-80">
                                             {{ $facility->description }}
                                         </p>
                                     </div>
@@ -555,7 +555,7 @@
                     </div>
                     <div class="text-center mt-20 reveal">
                         <a href="{{ route('map.index') }}"
-                            class="inline-flex items-center gap-3 px-10 py-4 bg-white border border-slate-200 text-slate-600 rounded-full font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all group shadow-sm hover:shadow-blue-500/20">
+                            class="inline-flex items-center gap-3 px-10 py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 rounded-full font-black text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white hover:border-blue-600 dark:hover:bg-blue-600 dark:hover:text-white dark:hover:border-blue-600 transition-all group shadow-sm hover:shadow-blue-500/20">
                             Lihat Semua Fasilitas
                             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
                                 stroke="currentColor" viewBox="0 0 24 24">
@@ -570,28 +570,28 @@
     </section>
 
     {{-- Lecturers Section - Premium Tabbed View --}}
-    <section class="py-16 md:py-24 bg-slate-50/50 relative overflow-hidden border-b border-slate-100"
+    <section class="py-16 md:py-24 bg-slate-50/50 dark:bg-slate-950 relative overflow-hidden border-b border-slate-100 dark:border-slate-900"
         x-data="{ activeProdi: 'all' }">
         {{-- Modern Background Accents --}}
         <div
-            class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4">
+            class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/30 dark:bg-blue-900/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4">
         </div>
         <div
-            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/30 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4">
+            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/30 dark:bg-cyan-900/10 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/4">
         </div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
                 <span
-                    class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[10px] font-black uppercase tracking-widest mb-6">
+                    class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-[10px] font-black uppercase tracking-widest mb-6">
                     <span class="w-2 h-2 rounded-full bg-blue-500 mr-2 animate-pulse"></span>
                     Dosen Kami
                 </span>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
+                <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
                     Dosen <span
                         class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Profesional</span>
                 </h2>
-                <p class="text-slate-500 max-w-2xl mx-auto font-medium text-base md:text-lg">
+                <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium text-base md:text-lg">
                     Dibimbing oleh para ahli dan praktisi industri yang berdedikasi tinggi di setiap program studi.
                 </p>
             </div>
@@ -599,13 +599,13 @@
             {{-- Prodi Navigation Tabs --}}
             <div class="flex flex-wrap justify-center gap-3 mb-16 reveal">
                 <button @click="activeProdi = 'all'"
-                    :class="activeProdi === 'all' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 hover:bg-slate-50 border border-slate-200'"
+                    :class="activeProdi === 'all' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
                     class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
                     Semua Dosen
                 </button>
                 @foreach($lecturerPrograms as $program)
                     <button @click="activeProdi = '{{ $program->id }}'"
-                        :class="activeProdi === '{{ $program->id }}' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 hover:bg-slate-50 border border-slate-200'"
+                        :class="activeProdi === '{{ $program->id }}' ? 'bg-blue-600 text-white shadow-xl shadow-blue-500/20' : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'"
                         class="px-8 py-3 rounded-full font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300">
                         {{ $program->name }}
                     </button>
@@ -625,13 +625,13 @@
                         {{-- Navigation --}}
                         <div class="flex justify-center gap-4 mt-12">
                             <button
-                                class="lecturer-all-prev w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                class="lecturer-all-prev w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-600 transition-all shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
                                 </svg>
                             </button>
                             <button
-                                class="lecturer-all-next w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                class="lecturer-all-next w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-600 transition-all shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
                                 </svg>
@@ -654,13 +654,13 @@
                         {{-- Navigation --}}
                         <div class="flex justify-center gap-4 mt-12">
                             <button
-                                class="lecturer-{{ $program->id }}-prev w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                class="lecturer-{{ $program->id }}-prev w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-600 transition-all shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7" />
                                 </svg>
                             </button>
                             <button
-                                class="lecturer-{{ $program->id }}-next w-12 h-12 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm">
+                                class="lecturer-{{ $program->id }}-next w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-400 dark:text-slate-500 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-600 transition-all shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
                                 </svg>
@@ -700,7 +700,7 @@
     </section>
 
     {{-- Testimonials Section --}}
-    <section class="py-16 md:py-28 bg-slate-50 relative overflow-hidden">
+    <section class="py-16 md:py-28 bg-slate-50 dark:bg-slate-950 relative overflow-hidden">
         {{-- Swiper CSS --}}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
@@ -715,10 +715,10 @@
                     </span>
                     Kisah Sukses
                 </div>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-6 tracking-tighter">
+                <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tighter">
                     Apa Kata <span class="text-blue-600">Alumni</span> Kami?
                 </h2>
-                <p class="text-slate-500 mx-auto max-w-xl text-lg opacity-80 leading-relaxed font-medium">
+                <p class="text-slate-500 dark:text-slate-400 mx-auto max-w-xl text-lg opacity-80 leading-relaxed font-medium">
                     Testimoni asli dari lulusan yang telah meraih kesuksesan di dunia kerja.
                 </p>
             </div>
@@ -729,10 +729,10 @@
                         @foreach($testimonials as $testimonial)
                             <div class="swiper-slide h-full">
                                 <div
-                                    class="bg-white border border-slate-200/60 rounded-[2rem] p-10 md:p-12 h-full flex flex-col relative group transition-all duration-500 hover:border-blue-500/20 hover:shadow-[0_20px_50px_rgba(59,130,246,0.08)]">
+                                    class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2rem] p-10 md:p-12 h-full flex flex-col relative group transition-all duration-500 hover:border-blue-500/20 hover:shadow-[0_20px_50px_rgba(59,130,246,0.08)]">
                                     {{-- Accent Quote --}}
                                     <div
-                                        class="absolute top-10 right-10 text-slate-100 group-hover:text-blue-50 transition-colors duration-500">
+                                        class="absolute top-10 right-10 text-slate-100 dark:text-slate-800 group-hover:text-blue-50 dark:group-hover:text-blue-900/30 transition-colors duration-500">
                                         <svg width="60" height="60" fill="currentColor" viewBox="0 0 24 24">
                                             <path
                                                 d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
@@ -743,31 +743,31 @@
                                         {{-- Quote Text --}}
                                         <div class="flex-grow">
                                             <p
-                                                class="text-slate-600 italic leading-relaxed text-lg md:text-xl font-medium mb-12 border-l-4 border-blue-500/20 pl-6">
+                                                class="text-slate-600 dark:text-slate-400 italic leading-relaxed text-lg md:text-xl font-medium mb-12 border-l-4 border-blue-500/20 pl-6">
                                                 "{{ $testimonial->message }}"
                                             </p>
                                         </div>
 
                                         {{-- Alumni Info --}}
-                                        <div class="flex items-center gap-6 pt-10 border-t border-slate-100">
+                                        <div class="flex items-center gap-6 pt-10 border-t border-slate-100 dark:border-slate-800">
                                             <div class="relative shrink-0">
                                                 <div
                                                     class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-blue-500/20">
                                                     {{ strtoupper(substr($testimonial->name, 0, 1)) }}
                                                 </div>
                                                 <div
-                                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-md">
+                                                    class="absolute -bottom-1 -right-1 w-6 h-6 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center shadow-md">
                                                     <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></div>
                                                 </div>
                                             </div>
                                             <div class="min-w-0">
-                                                <h4 class="font-black text-slate-900 text-lg md:text-xl leading-tight truncate">
+                                                <h4 class="font-black text-slate-900 dark:text-white text-lg md:text-xl leading-tight truncate">
                                                     {{ $testimonial->name }}
                                                 </h4>
                                                 <p
-                                                    class="text-[11px] md:text-xs text-blue-600 font-extrabold uppercase tracking-widest mt-1.5 flex items-center gap-2">
+                                                    class="text-[11px] md:text-xs text-blue-600 dark:text-blue-400 font-extrabold uppercase tracking-widest mt-1.5 flex items-center gap-2">
                                                     {{ $testimonial->program }}
-                                                    <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                                                    <span class="w-1 h-1 bg-slate-300 dark:bg-slate-700 rounded-full"></span>
                                                     <span class="text-slate-400">Class of {{ $testimonial->graduation_year }}</span>
                                                 </p>
                                             </div>
@@ -831,9 +831,9 @@
         </div>
     </section>
     {{-- Statistics Section --}}
-    <section class="py-24 bg-white relative overflow-hidden">
+    <section class="py-24 bg-white dark:bg-slate-950 relative overflow-hidden">
         <div
-            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none">
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.01] pointer-events-none">
         </div>
         <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <livewire:statistics-counter :statistics="$statistics" />
@@ -841,24 +841,24 @@
     </section>
 
     {{-- Partners Section --}}
-    <section class="py-16 bg-white border-t border-slate-100 overflow-hidden">
+    <section class="py-16 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 overflow-hidden">
         <div class="w-full max-w-[1400px] mx-auto px-6">
             <div class="text-center mb-12 reveal">
-                <span class="text-[10px] font-black text-blue-400 uppercase tracking-[0.4em] mb-4 block">Trusted by
+                <span class="text-[10px] font-black text-blue-400 dark:text-blue-500 uppercase tracking-[0.4em] mb-4 block">Trusted by
                     Industry</span>
             </div>
             @if($partners->count() > 0)
                 <div class="reveal overflow-hidden relative">
                     <div class="flex animate-scroll gap-20 py-8 transition-opacity">
                         @foreach($partners as $partner)
-                            <div class="shrink-0 transition-all duration-500">
+                            <div class="shrink-0 transition-all duration-500 brightness-100 dark:brightness-200 dark:grayscale">
                                 <img src="{{ asset('storage/' . $partner->logo) }}" class="h-8 md:h-12 w-auto object-contain"
                                     alt="{{ $partner->name }}">
                             </div>
                         @endforeach
                         {{-- Seamless Loop Duplicate --}}
                         @foreach($partners as $partner)
-                            <div class="shrink-0 transition-all duration-500">
+                            <div class="shrink-0 transition-all duration-500 brightness-100 dark:brightness-200 dark:grayscale">
                                 <img src="{{ asset('storage/' . $partner->logo) }}" class="h-8 md:h-12 w-auto object-contain"
                                     alt="{{ $partner->name }}">
                             </div>

@@ -59,14 +59,14 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="start_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2 text-blue-500">Tanggal Mulai</label>
-                                <input type="date" name="start_date" id="start_date" value="{{ old('start_date') }}" 
-                                       class="input-premium" required>
+                                <input type="text" name="start_date" id="start_date" value="{{ old('start_date') }}" 
+                                       class="datepicker input-premium" placeholder="Pilih tanggal..." required>
                                 @error('start_date') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                             </div>
                             <div>
                                 <label for="end_date" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2 text-rose-500">Tanggal Selesai</label>
-                                <input type="date" name="end_date" id="end_date" value="{{ old('end_date') }}" 
-                                       class="input-premium" required>
+                                <input type="text" name="end_date" id="end_date" value="{{ old('end_date') }}" 
+                                       class="datepicker input-premium" placeholder="Pilih tanggal..." required>
                                 @error('end_date') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                             </div>
                         </div>

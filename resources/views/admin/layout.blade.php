@@ -321,6 +321,29 @@
             @endif
         });
     </script>
+    <script>
+        // ... kode dark mode dll ...
+        
+        // Global Flatpickr Initializer
+        document.addEventListener('DOMContentLoaded', () => {
+            // Untuk Tanggal & Jam
+            flatpickr(".datetimepicker", {
+                enableTime: true,
+                dateFormat: "Y-m-d H:i",
+                time_24hr: true,
+                locale: "id",
+                allowInput: true
+            });
+
+            // Untuk Tanggal Saja
+            flatpickr(".datepicker", {
+                enableTime: false,
+                dateFormat: "Y-m-d",
+                locale: "id",
+                allowInput: true
+            });
+        });
+    </script>
     @stack('scripts')
     @livewireScripts
 </body>
