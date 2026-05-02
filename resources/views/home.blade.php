@@ -502,11 +502,11 @@
     {{-- Facilities Section - Premium Deep Night --}}
     <section class="py-16 md:py-24 bg-white dark:bg-black relative overflow-hidden border-y border-slate-100 dark:border-white/5">
         {{-- Subtle Light Background Texture --}}
-        <div class="absolute inset-0 opacity-[0.4] dark:opacity-[0] pointer-events-none"
-            style="background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0); background-size: 40px 40px;">
+        <div class="absolute inset-0 opacity-[0.05] dark:opacity-[0.02] pointer-events-none"
+            style="background-image: radial-gradient(circle at 1px 1px, #000 1px, transparent 0); background-size: 40px 40px;">
         </div>
-        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-black to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent dark:from-black"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent dark:from-black"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
@@ -573,8 +573,8 @@
     <section class="py-16 md:py-24 bg-white dark:bg-black relative overflow-hidden border-b border-slate-100 dark:border-white/5"
         x-data="{ activeProdi: 'all' }">
         {{-- Pure Black Transition --}}
-        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white dark:from-black to-transparent"></div>
-        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white dark:from-black to-transparent"></div>
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-white to-transparent dark:from-black"></div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent dark:from-black"></div>
 
         <div class="w-full max-w-[1400px] mx-auto px-6 relative z-10">
             <div class="text-center mb-12 reveal">
