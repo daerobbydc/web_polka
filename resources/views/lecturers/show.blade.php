@@ -37,9 +37,14 @@
                 <span class="inline-block px-4 py-1 rounded-full {{ $isPractitioner ? 'bg-amber-500/20 border-amber-400/30 text-amber-300' : 'bg-blue-500/20 border-blue-400/30 text-blue-300' }} border text-[10px] font-black uppercase tracking-widest mb-4">
                     {{ $isPractitioner ? 'Industry Expert / ' : '' }}{{ $lecturer->position ?? 'Dosen Pengajar' }}
                 </span>
-                <h1 class="text-4xl md:text-6xl font-black text-white mb-4 tracking-tighter leading-tight">
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-2 tracking-tighter leading-tight">
                     {{ $lecturer->name }}
                 </h1>
+                @if($lecturer->nip)
+                    <p class="text-blue-300/80 text-sm md:text-base font-bold mb-4 tracking-widest uppercase">
+                        NIP/NIDN: {{ $lecturer->nip }}
+                    </p>
+                @endif
                 <p class="text-blue-100/60 text-lg md:text-xl font-medium max-w-2xl">
                     {{ $isPractitioner 
                         ? 'Membawa pengalaman industri nyata ke dalam ruang kelas untuk mempersiapkan mahasiswa menghadapi dunia kerja.' 
@@ -150,6 +155,17 @@
                 <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[2.5rem] p-10 text-white shadow-2xl shadow-blue-500/20 reveal" style="transition-delay: 200ms;">
                     <h3 class="text-xl font-black mb-8 border-b border-white/10 pb-4">Informasi Kontak</h3>
                     <div class="space-y-6">
+                        @if($lecturer->nip)
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-4 0H5m11 3h.01M16 12h.01M16 16h.01M8 12H3m5 4H3"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] uppercase font-black tracking-widest opacity-60">NIP/NIDN</p>
+                                <p class="text-sm font-bold truncate">{{ $lecturer->nip }}</p>
+                            </div>
+                        </div>
+                        @endif
                         <div class="flex items-center gap-4">
                             <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
