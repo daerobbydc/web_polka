@@ -57,56 +57,11 @@
         @endif
 
         {{-- Content Wrapper --}}
-        <article class="bg-white rounded-[3rem] shadow-2xl p-6 md:p-16 overflow-hidden border border-slate-100">
+        <article class="bg-white dark:bg-slate-900 rounded-[3rem] shadow-2xl p-6 md:p-16 overflow-hidden border border-slate-100 dark:border-slate-800">
             <div class="jodit-content">
                 {!! $page->content !!}
             </div>
         </article>
-
-        {{-- Tailwind Runtime for CMS Content (Ensures 100% Sync with Editor) --}}
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Plus Jakarta Sans', 'sans-serif'],
-                            outfit: ['Outfit', 'sans-serif'],
-                        }
-                    }
-                }
-            }
-        </script>
-
-        <style type="text/tailwindcss">
-            @layer base {
-                .jodit-content {
-                    @apply text-slate-600 leading-relaxed font-medium;
-                    font-size: 1.125rem;
-                }
-                .jodit-content h1, .jodit-content h2, .jodit-content h3 {
-                    @apply font-black tracking-tighter text-slate-900 mb-6 mt-12;
-                    font-family: 'Outfit', sans-serif !important;
-                }
-                .jodit-content p {
-                    @apply mb-6;
-                }
-                .jodit-content ul {
-                    @apply list-disc pl-6 mb-6 space-y-2;
-                }
-                .jodit-content ol {
-                    @apply list-decimal pl-6 mb-6 space-y-2;
-                }
-                .jodit-content img {
-                    @apply rounded-[2rem] shadow-xl my-8 max-w-full h-auto;
-                }
-                /* Force Grid to behave like Jodit */
-                .jodit-content .grid {
-                    @apply gap-6 md:gap-8 !important;
-                }
-            }
-
-        </style>
 
         {{-- Last Updated --}}
         <div class="mt-12 text-center text-sm text-slate-400 font-bold uppercase tracking-widest">

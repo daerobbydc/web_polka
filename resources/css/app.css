@@ -34,36 +34,55 @@
         @apply font-normal text-slate-400;
     }
 
-    /* ===== JODIT CONTENT CODE PRESERVATION ===== */
+    /* ===== JODIT CONTENT CORE STYLES (Synchronized with Editor) ===== */
     .jodit-content {
-        @apply break-words;
+        @apply text-slate-600 dark:text-slate-400 leading-relaxed font-medium break-words;
+        font-size: 1.125rem;
     }
 
-    /* Pastikan animasi Tailwind tetap bekerja meskipun diinput via Jodit */
-    .jodit-content .animate-bounce { animation: bounce 2s ease-in-out infinite; }
-    .jodit-content .animate-pulse { animation: pulse 2s ease-in-out infinite; }
-    .jodit-content .animate-float { animation: float 6s ease-in-out infinite; }
-    
-    /* Support untuk layout grid/flex kustom di dalam konten (Fixing Purge Issue) */
-    .jodit-content .grid { display: grid !important; }
-    .jodit-content .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
-    .jodit-content .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .jodit-content .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    .jodit-content .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-    
-    @media (min-width: 768px) {
-        .md\:grid-cols-3, .jodit-content .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-    }
-    @media (min-width: 1024px) {
-        .lg\:grid-cols-5, .jodit-content .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-        .lg\:grid-cols-4, .jodit-content .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .jodit-content h1, 
+    .jodit-content h2, 
+    .jodit-content h3 {
+        @apply font-black tracking-tighter text-slate-900 dark:text-white mb-6 mt-12;
+        font-family: 'Outfit', sans-serif !important;
     }
 
-    .jodit-content .gap-4 { gap: 1rem !important; }
-    .jodit-content .gap-6 { gap: 1.5rem !important; }
-    .jodit-content .mb-8 { margin-bottom: 2rem !important; }
-    .jodit-content .mb-12 { margin-bottom: 3rem !important; }
-    .jodit-content .mb-16 { margin-bottom: 4rem !important; }
+    .jodit-content h1 { @apply text-4xl md:text-5xl lg:text-6xl; }
+    .jodit-content h2 { @apply text-3xl md:text-4xl lg:text-5xl; }
+    .jodit-content h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
+
+    .jodit-content p {
+        @apply mb-6;
+    }
+
+    .jodit-content ul {
+        @apply list-disc pl-6 mb-6 space-y-2;
+    }
+
+    .jodit-content ol {
+        @apply list-decimal pl-6 mb-6 space-y-2;
+    }
+
+    .jodit-content img {
+        @apply rounded-[2rem] shadow-xl my-8 max-w-full h-auto border border-white/10;
+    }
+
+    .jodit-content blockquote {
+        @apply border-l-4 border-blue-500 pl-6 py-2 italic text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/50 rounded-r-2xl mb-6;
+    }
+
+    .jodit-content table {
+        @apply w-full mb-8 border-collapse rounded-2xl overflow-hidden shadow-sm;
+    }
+
+    .jodit-content th, 
+    .jodit-content td {
+        @apply p-4 border border-slate-100 dark:border-slate-800 text-sm;
+    }
+
+    .jodit-content th {
+        @apply bg-slate-50 dark:bg-slate-900 font-bold text-slate-900 dark:text-white;
+    }
 
     /* Jodit Visual Refinement (Non-Iframe) */
     .jodit-wysiwyg-krakatau {

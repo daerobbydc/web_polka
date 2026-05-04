@@ -95,8 +95,8 @@
             @endif
 
             {{-- Content --}}
-            <article class="card-modern p-6 md:p-12 reveal">
-                <div class="prose prose-lg max-w-none text-slate-700">
+            <article class="card-modern p-6 md:p-12 reveal dark:bg-slate-900 dark:border-slate-800">
+                <div class="jodit-content">
                     {!! $newsItem->content !!}
                 </div>
 
