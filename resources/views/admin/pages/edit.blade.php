@@ -246,9 +246,14 @@
                 language: 'id',
                 theme: document.body.classList.contains('dark') ? 'dark' : 'default',
                 buttons: ['bold', 'italic', 'underline', 'strikethrough', '|', 'font', 'fontsize', 'brush', 'paragraph', '|', 'ul', 'ol', '|', 'align', '|', 'link', 'image', 'table', '|', 'krakatau_layouts', '|', 'undo', 'redo', '|', 'source', 'preview', 'custom_fullsize'],
-                uploader: { insertImageAsBase64URI: true },
+                uploader: { insertImageAsBase64URI: false },
                 placeholder: 'Mulai menulis konten...',
                 iframe: false,
+                spellcheck: false,
+                showCharsCounter: false,
+                showWordsCounter: false,
+                showXPathInStatusbar: false,
+                sourceEditor: 'area',
                 className: 'jodit-wysiwyg-krakatau',
                 
                 // Custom Layouts & Fullsize
