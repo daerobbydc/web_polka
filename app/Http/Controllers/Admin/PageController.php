@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class PageController extends Controller
 {
@@ -61,6 +62,8 @@ class PageController extends Controller
         }
 
         Page::create($data);
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.pages.index')->with('success', 'Halaman berhasil dibuat');
     }
@@ -118,6 +121,8 @@ class PageController extends Controller
 
         $page->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.pages.index')->with('success', 'Halaman berhasil diperbarui');
     }
 
@@ -128,6 +133,8 @@ class PageController extends Controller
     {
         $page = Page::where('slug', $slug)->firstOrFail();
         $page->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.pages.index')->with('success', 'Halaman berhasil dihapus');
     }

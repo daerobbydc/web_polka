@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class ScholarshipController extends Controller
 {
@@ -54,6 +55,8 @@ class ScholarshipController extends Controller
 
         Announcement::create($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.scholarships.index')
             ->with('success', 'Program beasiswa berhasil dibuat');
     }
@@ -95,6 +98,8 @@ class ScholarshipController extends Controller
 
         $scholarship->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.scholarships.index')
             ->with('success', 'Program beasiswa berhasil diperbarui');
     }
@@ -105,6 +110,8 @@ class ScholarshipController extends Controller
     public function destroy(Announcement $scholarship)
     {
         $scholarship->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.scholarships.index')
             ->with('success', 'Program beasiswa berhasil dihapus');

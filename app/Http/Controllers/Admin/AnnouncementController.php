@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class AnnouncementController extends Controller
 {
@@ -47,6 +48,8 @@ class AnnouncementController extends Controller
 
         Announcement::create($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.announcements.index')->with('success', 'Pengumuman berhasil dibuat');
     }
 
@@ -85,6 +88,8 @@ class AnnouncementController extends Controller
 
         $announcement->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.announcements.index')->with('success', 'Pengumuman berhasil diperbarui');
     }
 
@@ -95,6 +100,8 @@ class AnnouncementController extends Controller
     {
         $announcement = Announcement::findOrFail($id);
         $announcement->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.announcements.index')->with('success', 'Pengumuman berhasil dihapus');
     }
