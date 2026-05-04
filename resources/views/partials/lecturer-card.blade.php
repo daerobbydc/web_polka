@@ -23,25 +23,25 @@
 
             @if($lecturer->scholar_url)
                 <a href="{{ $lecturer->scholar_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1.5 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
+                   class="w-9 h-9 rounded-full bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 p-2 flex items-center justify-center hover:scale-110 hover:bg-blue-600 hover:text-white text-blue-600 dark:text-blue-400 transition-all shadow-sm"
                    title="Google Scholar">
-                    <img src="https://www.gstatic.com/images/branding/product/2x/scholar_96dp.png" class="w-full h-auto" alt="Scholar">
+                    <svg role="img" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.858 3.703c.027.301.115.73.332 1.29.187.483.437.89.75 1.22l.71 2.235h10.6l.76-2.4c.31-.33.56-.737.75-1.22.217-.56.305-.99.332-1.29L24 9.5 12 0z"/></svg>
                 </a>
             @endif
             
             @if($lecturer->sinta_url)
                 <a href="{{ $lecturer->sinta_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
+                   class="w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-2 flex items-center justify-center hover:scale-110 hover:bg-emerald-600 hover:text-white text-emerald-600 dark:text-emerald-400 transition-all shadow-sm"
                    title="SINTA">
-                    <img src="https://sinta.kemdikbud.go.id/assets/img/logo-sinta.png" class="w-full h-auto" alt="Sinta">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 10v2h2v-2h-2zm0 4v4h2v-4h-2z"/></svg>
                 </a>
             @endif
 
             @if($lecturer->scopus_url)
                 <a href="{{ $lecturer->scopus_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1.5 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
+                   class="w-9 h-9 rounded-full bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800 p-2 flex items-center justify-center hover:scale-110 hover:bg-orange-600 hover:text-white text-orange-600 dark:text-orange-400 transition-all shadow-sm"
                    title="Scopus">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Scopus_logo.svg/512px-Scopus_logo.svg.png" class="w-full h-auto" alt="Scopus">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
                 </a>
             @endif
 
