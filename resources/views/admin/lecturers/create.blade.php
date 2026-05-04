@@ -185,6 +185,19 @@
                                    class="input-premium" placeholder="https://www.scopus.com/authid/detail.uri?authorId=...">
                             @error('scopus_url') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
                         </div>
+
+                        <div class="md:col-span-2">
+                            <label for="linkedin_url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">LinkedIn Profile URL</label>
+                            <input type="url" name="linkedin_url" id="linkedin_url" value="{{ old('linkedin_url') }}" 
+                                   class="input-premium" placeholder="https://www.linkedin.com/in/...">
+                            @error('linkedin_url') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label for="industry_exp" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Pengalaman Industri (Gunakan baris baru untuk setiap poin)</label>
+                            <textarea name="industry_exp" id="industry_exp" rows="4" class="input-premium" placeholder="Contoh: &#10;Senior Engineer at PT. Krakatau Steel (2015-2020)&#10;Consultant at Ministry of Industry">{{ old('industry_exp') }}</textarea>
+                            @error('industry_exp') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
+                        </div>
                     </div>
                 </div>
             </div>

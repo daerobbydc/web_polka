@@ -70,6 +70,8 @@ class LecturerController extends Controller
             'sinta_url' => 'nullable|url|max:255',
             'scholar_url' => 'nullable|url|max:255',
             'scopus_url' => 'nullable|url|max:255',
+            'linkedin_url' => 'nullable|url|max:255',
+            'industry_exp' => 'nullable|string',
             'is_active' => 'boolean',
         ]);
 
@@ -132,6 +134,8 @@ class LecturerController extends Controller
             'sinta_url' => 'nullable|url|max:255',
             'scholar_url' => 'nullable|url|max:255',
             'scopus_url' => 'nullable|url|max:255',
+            'linkedin_url' => 'nullable|url|max:255',
+            'industry_exp' => 'nullable|string',
             'is_active' => 'boolean',
         ]);
 
