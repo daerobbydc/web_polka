@@ -5,14 +5,14 @@
 
 @section('content')
 {{-- Profile Header --}}
-<section class="relative pt-12 pb-24 md:pt-20 md:pb-32 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+<section class="relative pt-12 pb-24 md:pt-20 md:pb-32 bg-[#0a0f1c] overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.05] pointer-events-none">
+        <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.2) 1px, transparent 0); background-size: 40px 40px;"></div>
     </div>
     
-    {{-- Animated Orbs --}}
-    <div class="absolute top-1/4 -left-20 w-96 h-96 bg-blue-500/20 rounded-full blur-[120px] animate-pulse"></div>
-    <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px]"></div>
+    {{-- Subtle Glows --}}
+    <div class="absolute top-1/4 -left-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[150px]"></div>
+    <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-[150px]"></div>
 
     <div class="max-w-6xl mx-auto px-6 relative z-10">
         <div class="flex flex-col md:flex-row items-center md:items-end gap-10">
