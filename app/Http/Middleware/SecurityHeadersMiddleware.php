@@ -45,11 +45,12 @@ class SecurityHeadersMiddleware
         // Content Security Policy
         $csp = "default-src 'self'; ";
         
-        $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
-        $styleSrc = "'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
-        $connectSrc = "'self' https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://placehold.co";
+        $allowedDomains = "https://polka.ac.id https://www.polka.ac.id";
+        $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' $allowedDomains https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
+        $styleSrc = "'self' 'unsafe-inline' $allowedDomains https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
+        $connectSrc = "'self' $allowedDomains https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://placehold.co";
         
-        $imgSrc = "'self' data: https: blob: https://placehold.co";
+        $imgSrc = "'self' data: https: blob: $allowedDomains https://placehold.co";
         
         // Allow Vite dev server in local environment
         if (app()->environment('local')) {
@@ -64,6 +65,9 @@ class SecurityHeadersMiddleware
         $csp .= "font-src 'self' data: https://fonts.gstatic.com; ";
         $csp .= "img-src $imgSrc; ";
         $csp .= "connect-src $connectSrc; ";
+        $csp .= "manifest-src 'self' $allowedDomains; ";
+        $csp .= "worker-src 'self' blob:; ";
+        $csp .= "frame-src 'self' https://www.youtube.com https://www.google.com; ";
         $csp .= "frame-ancestors 'self'; ";
         $csp .= "form-action 'self';";
         
