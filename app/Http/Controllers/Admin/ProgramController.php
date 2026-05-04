@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class ProgramController extends Controller
 {
@@ -55,6 +56,8 @@ class ProgramController extends Controller
 
         Program::create($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.programs.index')->with('success', 'Program studi berhasil dibuat');
     }
 
@@ -101,6 +104,8 @@ class ProgramController extends Controller
 
         $program->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.programs.index')->with('success', 'Program studi berhasil diperbarui');
     }
 
@@ -111,6 +116,8 @@ class ProgramController extends Controller
     {
         $program = Program::findOrFail($id);
         $program->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.programs.index')->with('success', 'Program studi berhasil dihapus');
     }
