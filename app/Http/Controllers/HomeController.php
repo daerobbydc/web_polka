@@ -145,6 +145,23 @@ class HomeController extends Controller
     }
 
     /**
+     * Display lecturer detail
+     */
+    public function lecturerShow($id)
+    {
+        $lecturer = Lecturer::where('is_active', true)->findOrFail($id);
+        $settings = $this->getPublicSettings();
+
+        // Get other lecturers from same program (optional recommendation)
+        $relatedLecturers = Lecturer::where('is_active', true)
+            ->where('id', '!=', $id)
+            ->take(4)
+            ->get();
+
+        return view('lecturers.show', compact('lecturer', 'settings', 'relatedLecturers'));
+    }
+
+    /**
      * Display contact page
      */
     public function contact()

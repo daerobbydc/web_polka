@@ -54,8 +54,7 @@
         </div>
 
         {{-- Action Button --}}
-        <a href="{{ $lecturer->sinta_url ?? url('/dosen/' . $lecturer->id) }}"
-            @if($lecturer->sinta_url) target="_blank" @endif
+        <a href="{{ route('lecturer.show', $lecturer->id) }}"
             class="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 transition-all duration-300">
             Lihat Profil
         </a>

@@ -133,6 +133,9 @@ Route::get('/login/2fa', [App\Http\Controllers\Auth\TwoFactorController::class, 
 Route::post('/login/2fa', [App\Http\Controllers\Auth\TwoFactorController::class, 'verify'])->name('login.2fa.verify');
 Route::post('/login/2fa/resend', [App\Http\Controllers\Auth\TwoFactorController::class, 'resend'])->name('login.2fa.resend');
 
+// Lecturer Detail Route
+Route::get('/dosen/{id}', [App\Http\Controllers\HomeController::class, 'lecturerShow'])->name('lecturer.show');
+
 // Google SSO Routes
 Route::get('/auth/google', [App\Http\Controllers\Auth\SocialiteController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [App\Http\Controllers\Auth\SocialiteController::class, 'handleGoogleCallback']);
