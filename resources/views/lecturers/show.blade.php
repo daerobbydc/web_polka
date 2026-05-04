@@ -3,6 +3,10 @@
 @section('title', $lecturer->name . ' - ' . ($settings['site_name'] ?? 'Politeknik Krakatau'))
 @section('description', Str::limit(strip_tags($lecturer->bio), 160))
 
+@push('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+@endpush
+
 @section('content')
 {{-- Profile Header --}}
 <section class="relative pt-12 pb-24 md:pt-20 md:pb-32 bg-[#0a0f1c] overflow-hidden">
@@ -243,29 +247,32 @@
 </section>
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        new Swiper(".lecturerSwiper", {
-            slidesPerView: 1,
-            spaceBetween: 24,
-            loop: true,
-            autoplay: {
-                delay: 4000,
-                disableOnInteraction: false,
-            },
-            navigation: {
-                nextEl: ".lecturer-next",
-                prevEl: ".lecturer-prev",
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 2,
+        if (typeof Swiper !== 'undefined') {
+            new Swiper(".lecturerSwiper", {
+                slidesPerView: 1,
+                spaceBetween: 24,
+                loop: true,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
                 },
-                1024: {
-                    slidesPerView: 4,
+                navigation: {
+                    nextEl: ".lecturer-next",
+                    prevEl: ".lecturer-prev",
                 },
-            },
-        });
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                    },
+                },
+            });
+        }
     });
 </script>
 @endpush
