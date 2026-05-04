@@ -208,9 +208,14 @@
             </div>
         </div>
         
+        {{-- Divider --}}
+        @if(isset($relatedLecturers) && $relatedLecturers->count() > 0)
+            <div class="mt-40 pt-20 border-t border-slate-200/60 dark:border-slate-800/60 reveal"></div>
+        @endif
+        
         {{-- Other Lecturers Swiper --}}
         @if(isset($relatedLecturers) && $relatedLecturers->count() > 0)
-            <div class="mt-44 reveal">
+            <div class="mt-12 reveal">
                 <div class="flex items-center justify-between mb-12">
                     <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">Dosen Lainnya</h2>
                     <a href="{{ url('/') }}#lecturers" class="text-sm font-black text-blue-600 uppercase tracking-widest hover:underline">Lihat Semua</a>
