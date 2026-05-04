@@ -108,7 +108,9 @@
                         class="otp-input w-full px-4 py-5 bg-slate-50 border border-slate-200 rounded-2xl text-center text-4xl font-black tracking-[0.4em] focus:outline-none focus:border-blue-500 transition-all placeholder:text-slate-200"
                         placeholder="000000" autofocus autocomplete="off">
                     @error('two_factor_code')
-                        <p class="mt-4 text-xs text-rose-500 font-bold text-center">{{ $message }}</p>
+                        <p class="mt-4 text-sm text-rose-600 font-bold text-center bg-rose-50 py-2 rounded-xl border border-rose-100 italic">
+                            <span class="not-italic">⚠️</span> {{ $message }}
+                        </p>
                     @enderror
                 </div>
 

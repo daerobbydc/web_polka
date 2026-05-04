@@ -23,25 +23,25 @@
 
             @if($lecturer->scholar_url)
                 <a href="{{ $lecturer->scholar_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white dark:hover:bg-slate-700 hover:border-blue-200 dark:hover:border-blue-800 transition-all shadow-sm hover:shadow-md"
+                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1.5 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
                    title="Google Scholar">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Google_Scholar_logo.svg/1024px-Google_Scholar_logo.svg.png" class="w-full h-auto" alt="Scholar">
+                    <img src="https://www.gstatic.com/images/branding/product/2x/scholar_96dp.png" class="w-full h-auto" alt="Scholar">
                 </a>
             @endif
             
             @if($lecturer->sinta_url)
                 <a href="{{ $lecturer->sinta_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white dark:hover:bg-slate-700 hover:border-blue-200 dark:hover:border-blue-800 transition-all shadow-sm hover:shadow-md"
+                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
                    title="SINTA">
-                    <img src="https://idp-id.com/wp-content/uploads/2021/04/Sinta-Logo.png" class="w-full h-auto" alt="Sinta">
+                    <img src="https://sinta.kemdikbud.go.id/assets/img/logo-sinta.png" class="w-full h-auto" alt="Sinta">
                 </a>
             @endif
 
             @if($lecturer->scopus_url)
                 <a href="{{ $lecturer->scopus_url }}" target="_blank" 
-                   class="w-9 h-9 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 p-2 flex items-center justify-center grayscale hover:grayscale-0 hover:bg-white dark:hover:bg-slate-700 hover:border-blue-200 dark:hover:border-blue-800 transition-all shadow-sm hover:shadow-md"
+                   class="w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-1.5 flex items-center justify-center hover:scale-110 hover:border-blue-400 transition-all shadow-sm"
                    title="Scopus">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Scopus_logo.svg/2560px-Scopus_logo.svg.png" class="w-full h-auto" alt="Scopus">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Scopus_logo.svg/512px-Scopus_logo.svg.png" class="w-full h-auto" alt="Scopus">
                 </a>
             @endif
 

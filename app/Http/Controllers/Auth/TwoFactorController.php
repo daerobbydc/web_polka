@@ -44,7 +44,9 @@ class TwoFactorController extends Controller
             return redirect('/')->with('success', 'Verifikasi berhasil! Selamat datang kembali.');
         }
 
-        return back()->withErrors(['two_factor_code' => 'Kode yang Anda masukkan tidak valid.']);
+        return back()
+            ->with('error', 'Kode verifikasi tidak valid. Silakan periksa kembali aplikasi authenticator Anda.')
+            ->withErrors(['two_factor_code' => 'Kode yang Anda masukkan tidak valid.']);
     }
 
     public function resend()
