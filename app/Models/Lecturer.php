@@ -24,6 +24,8 @@ class Lecturer extends Model
         'sinta_url',
         'scholar_url',
         'scopus_url',
+        'linkedin_url',
+        'industry_exp',
         'is_active',
     ];
 
