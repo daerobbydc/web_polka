@@ -218,15 +218,55 @@
             <div class="mt-12 reveal">
                 <div class="flex items-center justify-between mb-12">
                     <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">Dosen Lainnya</h2>
-                    <a href="{{ url('/') }}#lecturers" class="text-sm font-black text-blue-600 uppercase tracking-widest hover:underline">Lihat Semua</a>
+                    <div class="flex gap-2">
+                        <button class="lecturer-prev w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button class="lecturer-next w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    @foreach($relatedLecturers as $relLecturer)
-                        @include('partials.lecturer-card', ['lecturer' => $relLecturer])
-                    @endforeach
+                
+                <div class="swiper lecturerSwiper overflow-visible">
+                    <div class="swiper-wrapper">
+                        @foreach($relatedLecturers as $relLecturer)
+                            <div class="swiper-slide h-auto">
+                                @include('partials.lecturer-card', ['lecturer' => $relLecturer])
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         @endif
     </div>
 </section>
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        new Swiper(".lecturerSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 24,
+            loop: true,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".lecturer-next",
+                prevEl: ".lecturer-prev",
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 4,
+                },
+            },
+        });
+    });
+</script>
+@endpush
 @endsection
