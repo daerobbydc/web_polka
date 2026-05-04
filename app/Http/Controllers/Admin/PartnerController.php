@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Partner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class PartnerController extends Controller
 {
@@ -53,6 +54,8 @@ class PartnerController extends Controller
         }
 
         Partner::create($data);
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.partners.index')->with('success', 'Partner berhasil dibuat');
     }
@@ -107,6 +110,8 @@ class PartnerController extends Controller
 
         $partner->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.partners.index')->with('success', 'Partner berhasil diperbarui');
     }
 
@@ -123,6 +128,8 @@ class PartnerController extends Controller
         }
         
         $partner->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.partners.index')->with('success', 'Partner berhasil dihapus');
     }

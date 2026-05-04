@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class ServiceController extends Controller
 {
@@ -51,6 +52,8 @@ class ServiceController extends Controller
         }
 
         Service::create($data);
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dibuat');
     }
@@ -100,6 +103,8 @@ class ServiceController extends Controller
 
         $service->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil diperbarui');
     }
 
@@ -110,6 +115,8 @@ class ServiceController extends Controller
     {
         $service = Service::findOrFail($id);
         $service->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dihapus');
     }

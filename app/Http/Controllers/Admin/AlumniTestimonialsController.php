@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AlumniTestimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class AlumniTestimonialsController extends Controller
 {
@@ -49,6 +50,8 @@ class AlumniTestimonialsController extends Controller
 
         AlumniTestimonial::create($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.alumni-testimonials.index')->with('success', 'Testimoni alumni berhasil dibuat');
     }
 
@@ -92,6 +95,8 @@ class AlumniTestimonialsController extends Controller
 
         $testimonial->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.alumni-testimonials.index')->with('success', 'Testimoni alumni berhasil diperbarui');
     }
 
@@ -102,6 +107,8 @@ class AlumniTestimonialsController extends Controller
     {
         $testimonial = AlumniTestimonial::findOrFail($id);
         $testimonial->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.alumni-testimonials.index')->with('success', 'Testimoni alumni berhasil dihapus');
     }

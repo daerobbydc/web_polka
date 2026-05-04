@@ -7,6 +7,7 @@ use App\Models\Facility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Helpers\ImageHelper;
+use Illuminate\Support\Facades\Cache;
 
 class FacilityController extends Controller
 {
@@ -66,6 +67,8 @@ class FacilityController extends Controller
         }
 
         Facility::create($data);
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dibuat');
     }
@@ -127,6 +130,8 @@ class FacilityController extends Controller
 
         $facility->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil diperbarui');
     }
 
@@ -137,6 +142,8 @@ class FacilityController extends Controller
     {
         $facility = Facility::findOrFail($id);
         $facility->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dihapus');
     }

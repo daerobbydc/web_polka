@@ -92,6 +92,7 @@ class SettingController extends Controller
         // Clear cache agar perubahan langsung terlihat di frontend
         Cache::forget('app_settings');
         Cache::forget('app_settings_public');
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.settings.index', ['group' => $data['group']])
             ->with('success', 'Pengaturan berhasil ditambahkan.');
@@ -167,6 +168,7 @@ class SettingController extends Controller
         // Clear cache agar perubahan langsung terlihat di frontend
         Cache::forget('app_settings');
         Cache::forget('app_settings_public');
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.settings.index', ['group' => $data['group']])
             ->with('success', 'Pengaturan berhasil diperbarui.');
@@ -191,6 +193,7 @@ class SettingController extends Controller
         // Clear cache agar perubahan langsung terlihat di frontend
         Cache::forget('app_settings');
         Cache::forget('app_settings_public');
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.settings.index', ['group' => $group])
             ->with('success', 'Pengaturan berhasil dihapus.');
@@ -250,6 +253,7 @@ class SettingController extends Controller
         // Clear cache agar perubahan langsung terlihat di frontend
         Cache::forget('app_settings');
         Cache::forget('app_settings_public');
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.settings.index', ['group' => $group])
             ->with('success', 'Semua pengaturan berhasil diperbarui.');
