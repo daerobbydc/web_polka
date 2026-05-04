@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class MenuController extends Controller
 {
@@ -44,6 +45,8 @@ class MenuController extends Controller
 
         Menu::create($request->only(['name', 'url', 'page_id', 'parent_id', 'order']));
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.menus.index')->with('success', 'Menu berhasil dibuat');
     }
 
@@ -81,6 +84,8 @@ class MenuController extends Controller
         $menu = Menu::findOrFail($id);
         $menu->update($request->only(['name', 'url', 'page_id', 'parent_id', 'order']));
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.menus.index')->with('success', 'Menu berhasil diperbarui');
     }
 
@@ -91,6 +96,8 @@ class MenuController extends Controller
     {
         $menu = Menu::findOrFail($id);
         $menu->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.menus.index')->with('success', 'Menu berhasil dihapus');
     }
@@ -105,6 +112,8 @@ class MenuController extends Controller
                 'parent_id' => $item['parent_id'] ?? null,
             ]);
         }
+
+        Cache::forget('homepage_data');
 
         return response()->json(['success' => true]);
     }

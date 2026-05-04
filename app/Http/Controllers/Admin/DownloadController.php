@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Download;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 class DownloadController extends Controller
 {
@@ -47,6 +48,8 @@ class DownloadController extends Controller
             'is_active' => $request->has('is_active'),
         ]);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.downloads.index')->with('success', 'File berhasil ditambahkan');
     }
 
@@ -87,6 +90,8 @@ class DownloadController extends Controller
 
         $download->update($data);
 
+        Cache::forget('homepage_data');
+
         return redirect()->route('admin.downloads.index')->with('success', 'File berhasil diperbarui');
     }
 
@@ -97,6 +102,8 @@ class DownloadController extends Controller
         }
         
         $download->delete();
+
+        Cache::forget('homepage_data');
 
         return redirect()->route('admin.downloads.index')->with('success', 'File berhasil dihapus');
     }
