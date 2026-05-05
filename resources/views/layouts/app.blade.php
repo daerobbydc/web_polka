@@ -235,6 +235,14 @@
                     }
                 }, 500);
             @endif
+
+            @if($errors->any())
+                setTimeout(() => {
+                    if (window.Poltek && window.Poltek.Toast) {
+                        window.Poltek.Toast.error("{{ $errors->first() }}");
+                    }
+                }, 500);
+            @endif
         });
     </script>
     {{-- AI Chatbot Widget --}}
