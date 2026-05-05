@@ -140,9 +140,8 @@
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-sm border border-slate-200 dark:border-slate-700">
                     <div class="space-y-6">
                         <div>
-                            <label for="education" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Riwayat Pendidikan</label>
-                            <input type="text" name="education" id="education" value="{{ old('education') }}" 
-                                   class="input-premium" placeholder="Contoh: S3 - Massachusetts Institute of Technology">
+                            <label for="education" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Riwayat Pendidikan (Gunakan baris baru untuk S1, S2, S3)</label>
+                            <textarea name="education" id="education" rows="3" class="input-premium" placeholder="Contoh: &#10;S3 - Universitas Indonesia&#10;S2 - ITB&#10;S1 - UGM">{{ old('education') }}</textarea>
                         </div>
                         <div>
                             <label for="bio" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Bio Singkat</label>
