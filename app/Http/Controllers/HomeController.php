@@ -17,6 +17,7 @@ use App\Models\Announcement;
 use App\Models\Download;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Inertia\Inertia;
 
 class HomeController extends Controller
 {
@@ -25,9 +26,10 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return Cache::remember('homepage_data', 3600, function() {
+        $data = Cache::remember('homepage_inertia_data', 1800, function() {
             $news = News::where('is_published', true)
                 ->orderBy('published_at', 'desc')
+                ->take(6)
                 ->get();
 
             $partners = Partner::where('is_active', true)
@@ -60,7 +62,7 @@ class HomeController extends Controller
             $settings = $this->getPublicSettings();
             $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->take(6)->get();
 
-            return view('home', compact(
+            return compact(
                 'news',
                 'partners',
                 'services',
@@ -70,8 +72,10 @@ class HomeController extends Controller
                 'statistics',
                 'settings',
                 'testimonials'
-            ))->render();
+            );
         });
+
+        return Inertia::render('Home', $data);
     }
 
     /**
@@ -79,9 +83,19 @@ class HomeController extends Controller
      */
     public function news(Request $request)
     {
-        $settings = $this->getPublicSettings();
+        $search = $request->query('search');
+        $news = News::where('is_published', true)
+            ->when($search, fn($q) => $q->where('title', 'like', "%{$search}%"))
+            ->orderBy('published_at', 'desc')
+            ->paginate(9)
+            ->withQueryString();
 
-        return view('news.index', compact('settings'));
+        return Inertia::render('News/Index', [
+            'news' => $news,
+            'filters' => [
+                'search' => $search,
+            ],
+        ]);
     }
 
     /**
@@ -99,12 +113,13 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $settings = $this->getPublicSettings();
-        
         // Increment view count
         $newsItem->increment('views');
 
-        return view('news.show', compact('newsItem', 'relatedNews', 'settings'));
+        return Inertia::render('News/Show', [
+            'newsItem' => $newsItem,
+            'relatedNews' => $relatedNews,
+        ]);
     }
 
     /**
@@ -122,9 +137,9 @@ class HomeController extends Controller
             ->orderBy('name')
             ->get();
 
-        $settings = $this->getPublicSettings();
-
-        return view('programs.index', compact('programs', 'settings'));
+        return Inertia::render('Programs/Index', [
+            'programs' => $programs,
+        ]);
     }
 
     /**
@@ -139,9 +154,9 @@ class HomeController extends Controller
             ->where('is_active', true)
             ->firstOrFail();
 
-        $settings = $this->getPublicSettings();
-
-        return view('programs.show', compact('program', 'settings'));
+        return Inertia::render('Programs/Show', [
+            'program' => $program,
+        ]);
     }
 
     /**
@@ -150,15 +165,13 @@ class HomeController extends Controller
     public function lecturerShow($id)
     {
         $lecturer = Lecturer::where('is_active', true)->findOrFail($id);
-        $settings = $this->getPublicSettings();
 
-        // Get other lecturers from same program (optional recommendation)
         $relatedLecturers = Lecturer::where('is_active', true)
             ->where('id', '!=', $id)
             ->take(4)
             ->get();
 
-        return view('lecturers.show', compact('lecturer', 'settings', 'relatedLecturers'));
+        return view('lecturers.show', compact('lecturer', 'relatedLecturers'));
     }
 
     /**
@@ -167,9 +180,10 @@ class HomeController extends Controller
     public function contact()
     {
         $contactInfos = ContactInfo::orderBy('type')->get();
-        $settings = $this->getPublicSettings();
 
-        return view('contact', compact('contactInfos', 'settings'));
+        return Inertia::render('Contact', [
+            'contactInfos' => $contactInfos,
+        ]);
     }
 
     /**
@@ -183,13 +197,16 @@ class HomeController extends Controller
 
         $announcements = Announcement::where('is_published', true)
             ->orderBy('published_at', 'desc')
-            ->take(5)
+            ->take(6)
             ->get();
 
         $services = Service::where('is_active', true)->orderBy('sort_order')->get();
-        $settings = $this->getPublicSettings();
 
-        return view('academic', compact('academicCalendars', 'announcements', 'settings', 'services'));
+        return Inertia::render('Academic', [
+            'academicCalendars' => $academicCalendars,
+            'announcements' => $announcements,
+            'services' => $services,
+        ]);
     }
 
     /**
@@ -197,12 +214,11 @@ class HomeController extends Controller
      */
     public function testimonials()
     {
-        $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')
-            ->get();
+        $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->get();
 
-        $settings = $this->getPublicSettings();
-
-        return view('testimonials', compact('testimonials', 'settings'));
+        return Inertia::render('Testimonials', [
+            'testimonials' => $testimonials,
+        ]);
     }
 
     /**
@@ -216,9 +232,9 @@ class HomeController extends Controller
             ->get()
             ->groupBy('category');
 
-        $settings = $this->getPublicSettings();
-
-        return view('downloads.index', compact('downloads', 'settings'));
+        return Inertia::render('Downloads', [
+            'downloads' => $downloads,
+        ]);
     }
 
     /**
@@ -228,18 +244,14 @@ class HomeController extends Controller
     {
         $page = Page::where('slug', $slug)
             ->where('status', 'published')
-            ->first();
-
-        if (!$page) {
-            abort(404);
-        }
-
-        $settings = $this->getPublicSettings();
+            ->firstOrFail();
 
         // Increment view count
         $page->increment('views');
 
-        return view('pages.show', compact('page', 'settings'));
+        return Inertia::render('Page', [
+            'page' => $page,
+        ]);
     }
 
     /**
