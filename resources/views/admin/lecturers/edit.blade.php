@@ -31,15 +31,15 @@
                     Batalkan
                 </a>
                 
-                <button type="submit" form="lecturerForm"
-                    class="relative px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl transition-all shadow-xl shadow-blue-500/20 active:scale-95 group overflow-hidden">
+                <button type="submit" form="lecturerForm" id="submitBtn"
+                    class="relative px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 disabled:cursor-not-allowed text-white font-black rounded-xl transition-all shadow-xl shadow-blue-500/20 active:scale-95 group overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
-                    <span class="relative flex items-center gap-2 text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span class="relative flex items-center gap-2 text-sm" id="btnContent">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="btnIcon">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
-                        Simpan Perubahan
+                        <span id="btnText">Simpan Perubahan</span>
                     </span>
                 </button>
             </div>
@@ -463,7 +463,24 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('beforeunload', (e) => {
             if (formChanged) { e.preventDefault(); e.returnValue = ''; }
         });
-        form.addEventListener('submit', () => formChanged = false);
+        form.addEventListener('submit', () => {
+            formChanged = false;
+            
+            // Disable button to prevent double submission
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                if (btnText) btnText.innerText = 'Memproses...';
+                if (btnIcon) {
+                    btnIcon.innerHTML = '<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>';
+                    btnIcon.classList.add('animate-spin');
+                    btnIcon.setAttribute('viewBox', '0 0 24 24');
+                }
+            }
+        });
     }
 });
 </script>

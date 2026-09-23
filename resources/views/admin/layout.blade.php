@@ -342,6 +342,46 @@
                 locale: "id",
                 allowInput: true
             });
+
+            // Global Form Double-Submission Protection
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function() {
+                    const formId = this.getAttribute('id');
+                    let submitBtn = this.querySelector('button[type="submit"]');
+                    
+                    // Jika button ada di luar form (menggunakan atribut form="id")
+                    if (!submitBtn && formId) {
+                        submitBtn = document.querySelector(`button[type="submit"][form="${formId}"]`);
+                    }
+
+                    if (submitBtn && !submitBtn.hasAttribute('data-no-disable')) {
+                        // Cari elemen untuk state loading yang lebih cantik
+                        const btnText = submitBtn.querySelector('#btnText');
+                        const btnIcon = submitBtn.querySelector('#btnIcon');
+
+                        // Disable button
+                        submitBtn.disabled = true;
+                        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+                        // Jika memiliki struktur ID khusus kita, gunakan animasi yang pas
+                        if (btnText && btnIcon) {
+                            btnText.innerText = 'Memproses...';
+                            btnIcon.innerHTML = '<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>';
+                            btnIcon.classList.add('animate-spin');
+                            btnIcon.setAttribute('viewBox', '0 0 24 24');
+                        } else {
+                            // Fallback untuk button biasa tanpa struktur khusus
+                            submitBtn.innerHTML = `
+                                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                Memproses...
+                            `;
+                        }
+                    }
+                });
+            });
         });
     </script>
     @stack('scripts')
