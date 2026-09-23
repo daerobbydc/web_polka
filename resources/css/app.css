@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../**/*.vue';
 
 /* ===== PREMIUM ADMIN UI ===== */
 @layer components {

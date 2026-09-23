@@ -168,10 +168,13 @@ class HomeController extends Controller
 
         $relatedLecturers = Lecturer::where('is_active', true)
             ->where('id', '!=', $id)
-            ->take(4)
+            ->take(6)
             ->get();
 
-        return view('lecturers.show', compact('lecturer', 'relatedLecturers'));
+        return Inertia::render('Lecturers/Show', [
+            'lecturer' => $lecturer,
+            'relatedLecturers' => $relatedLecturers,
+        ]);
     }
 
     /**
