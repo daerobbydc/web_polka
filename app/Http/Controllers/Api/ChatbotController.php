@@ -78,13 +78,16 @@ class ChatbotController extends Controller
                         'model' => config('services.groq.model', 'llama-3.3-70b-versatile'),
                         'messages' => $messages,
                         'temperature' => 0.7,
-                        'max_tokens' => 1024,
+                        'max_tokens' => 2048,
                     ]);
 
                 if ($response->successful()) {
                     $data = $response->json();
+                    $reply = $data['choices'][0]['message']['content'] ?? 'Maaf, saya tidak mengerti itu.';
+                    $reply = trim(preg_replace('/<think>.*?<\/think>\s*/is', '', $reply));
+
                     return response()->json([
-                        'message' => $data['choices'][0]['message']['content'] ?? 'Maaf, saya tidak mengerti itu.'
+                        'message' => $reply ?: 'Maaf, saya tidak mengerti itu.'
                     ]);
                 }
             }
@@ -101,7 +104,7 @@ class ChatbotController extends Controller
                 $contents[] = ['role' => 'user', 'parts' => [['text' => $userMessage]]];
 
                 $response = Http::withoutVerifying()
-                    ->post("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={$geminiKey}", [
+                    ->post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$geminiKey}", [
                         'contents' => $contents,
                         'system_instruction' => ['parts' => [['text' => $systemInstruction]]],
                         'generationConfig' => ['temperature' => 0.7, 'maxOutputTokens' => 800]

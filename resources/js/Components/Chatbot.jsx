@@ -60,7 +60,7 @@ export default function Chatbot() {
         setIsLoading(true);
 
         try {
-            const historyPayload = updatedMessages.slice(-6).map((m) => ({
+            const historyPayload = messages.slice(-6).map((m) => ({
                 role: m.role === 'user' ? 'user' : 'assistant',
                 content: m.content,
             }));
