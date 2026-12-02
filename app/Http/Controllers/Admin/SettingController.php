@@ -27,19 +27,22 @@ class SettingController extends Controller
             'general' => 'Umum',
             'contact' => 'Kontak',
             'social' => 'Media Sosial',
-            'footer' => 'Footer',
-            'seo' => 'SEO & Meta',
             'appearance' => 'Tampilan',
+            'seo' => 'SEO & Meta',
+            'statistics' => 'Statistik',
             'ai' => 'Chatbot AI',
+            'footer' => 'Footer',
         ];
 
         // Ambil semua grup yang ada di database
         $dbGroups = Setting::select('group')->distinct()->pluck('group')->toArray();
-        
-        // Gabungkan dengan label (jika tidak ada label, gunakan nama grup dikapitalisasi)
+        $orderedKeys = array_unique(array_merge(array_keys($groupLabels), $dbGroups));
+
         $groups = [];
-        foreach ($dbGroups as $g) {
-            $groups[$g] = $groupLabels[$g] ?? ucfirst($g);
+        foreach ($orderedKeys as $g) {
+            if (in_array($g, $dbGroups, true)) {
+                $groups[$g] = $groupLabels[$g] ?? ucfirst($g);
+            }
         }
 
         $settings = Setting::byGroup($currentGroup);
