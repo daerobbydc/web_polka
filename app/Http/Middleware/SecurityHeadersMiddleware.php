@@ -65,7 +65,7 @@ class SecurityHeadersMiddleware
         $csp .= "connect-src $connectSrc; ";
         $csp .= "manifest-src 'self' $allowedDomains; ";
         $csp .= "worker-src 'self' blob:; ";
-        $csp .= "frame-src 'self' https://www.youtube.com https://www.google.com; ";
+        $csp .= "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com; ";
         $csp .= "frame-ancestors 'self'; ";
         $csp .= "form-action 'self';";
         
