@@ -359,65 +359,66 @@ export default function Home({
                 </ScrollReveal>
             </div>
 
-            {/* 2. Quick Access / Layanan Digital (4 Cards) */}
+            {/* 2. Quick Access / Layanan Digital */}
             {services && services.length > 0 && (
                 <section className="py-12 bg-slate-50 dark:bg-slate-950 border-b border-slate-200/70 dark:border-slate-800/80">
                     <div className="w-full max-w-[1400px] mx-auto px-6">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                            {services.slice(0, 4).map((service, idx) => (
-                                <ScrollReveal key={service.id} delay={idx * 90} className="h-full">
-                                    <div className="group h-full p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs portal-card-interactive hover:border-blue-500/40 flex flex-col justify-between relative">
-                                        <div>
-                                            <div className="w-11 h-11 rounded-xl bg-[#0a192f]/5 dark:bg-blue-950/60 border border-slate-200/60 dark:border-blue-900 flex items-center justify-center mb-4 overflow-hidden p-2 group-hover:scale-110 group-hover:bg-[#0a192f] group-hover:text-amber-400 transition-all duration-300">
-                                                {service.image ? (
-                                                    <img
-                                                        src={resolveStorageUrl(service.image)}
-                                                        alt={service.title}
-                                                        className="w-full h-full object-contain"
-                                                        loading="lazy"
-                                                    />
-                                                ) : service.icon ? (
-                                                    <div dangerouslySetInnerHTML={{ __html: service.icon }} className="text-xl" />
-                                                ) : (
-                                                    <svg className="w-5 h-5 text-[#0a192f] dark:text-blue-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                                    </svg>
-                                                )}
-                                            </div>
-                                            <h3 className="font-bold text-base text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
-                                                {service.title}
-                                            </h3>
-                                            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
-                                                {service.description}
-                                            </p>
+                        <CardCarousel
+                            items={services}
+                            itemClassName="w-[82%] sm:w-[48%] lg:w-[calc(25%-15px)]"
+                            autoPlayMs={services.length > 4 ? 4500 : 0}
+                            renderItem={(service) => (
+                                <div className="group h-full p-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs portal-card-interactive hover:border-blue-500/40 flex flex-col justify-between relative">
+                                    <div>
+                                        <div className="w-11 h-11 rounded-xl bg-[#0a192f]/5 dark:bg-blue-950/60 border border-slate-200/60 dark:border-blue-900 flex items-center justify-center mb-4 overflow-hidden p-2 group-hover:scale-110 group-hover:bg-[#0a192f] group-hover:text-amber-400 transition-all duration-300">
+                                            {service.image ? (
+                                                <img
+                                                    src={resolveStorageUrl(service.image)}
+                                                    alt={service.title}
+                                                    className="w-full h-full object-contain"
+                                                    loading="lazy"
+                                                />
+                                            ) : service.icon ? (
+                                                <div dangerouslySetInnerHTML={{ __html: service.icon }} className="text-xl" />
+                                            ) : (
+                                                <svg className="w-5 h-5 text-[#0a192f] dark:text-blue-400 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                                </svg>
+                                            )}
                                         </div>
+                                        <h3 className="font-bold text-base text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
+                                            {service.description}
+                                        </p>
+                                    </div>
 
-                                        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#0a192f] dark:text-blue-400">
-                                            <span>Akses Layanan</span>
-                                            <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
-                                        </div>
+                                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#0a192f] dark:text-blue-400">
+                                        <span>Akses Layanan</span>
+                                        <span className="group-hover:translate-x-1.5 transition-transform duration-300">→</span>
+                                    </div>
 
-                                        {service.href && isExternalUrl(service.href) ? (
-                                            <a
+                                    {service.href && isExternalUrl(service.href) ? (
+                                        <a
+                                            href={service.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="absolute inset-0 z-10"
+                                            aria-label={service.title}
+                                        />
+                                    ) : (
+                                        service.href && (
+                                            <Link
                                                 href={service.href}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
                                                 className="absolute inset-0 z-10"
                                                 aria-label={service.title}
                                             />
-                                        ) : (
-                                            service.href && (
-                                                <Link
-                                                    href={service.href}
-                                                    className="absolute inset-0 z-10"
-                                                    aria-label={service.title}
-                                                />
-                                            )
-                                        )}
-                                    </div>
-                                </ScrollReveal>
-                            ))}
-                        </div>
+                                        )
+                                    )}
+                                </div>
+                            )}
+                        />
                     </div>
                 </section>
             )}
