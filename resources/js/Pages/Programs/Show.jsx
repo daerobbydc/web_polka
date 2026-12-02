@@ -247,7 +247,10 @@ export default function ProgramsShow({ program, otherPrograms = [], settings = {
                                         {program.galleries && program.galleries.length > 0 ? (
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                 {program.galleries.map((gal) => {
-                                                    const imgSrc = gal.image?.startsWith('http') ? gal.image : `/storage/${gal.image}`;
+                                                    const rawPath = gal.file || gal.image || '';
+                                                    const imgSrc = rawPath.startsWith('http') || rawPath.startsWith('/')
+                                                        ? rawPath
+                                                        : `/storage/${rawPath}`;
                                                     return (
                                                         <button
                                                             key={gal.id}
