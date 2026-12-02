@@ -44,7 +44,6 @@ yarn-error.log*
 # Production builds
 /build/
 /dist/
-/public/build/
 /bootstrap/ssr/
 
 # Database
