@@ -60,12 +60,14 @@ class Setting extends Model
     }
 
     /**
-     * Get all settings as key-value array
+     * Get all settings as key-value array (excluding sensitive API keys)
      */
     public static function allAsArray(): array
     {
         return cache()->remember('app_settings_array', 3600, function () {
-            return static::all()->pluck('value', 'key')->toArray();
+            return static::whereNotIn('key', ['groq_api_key', 'gemini_api_key'])
+                ->pluck('value', 'key')
+                ->toArray();
         });
     }
 

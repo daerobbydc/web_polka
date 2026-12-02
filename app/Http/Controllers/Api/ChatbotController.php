@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 
 use App\Models\Program;
 use App\Models\ContactInfo;
+use App\Models\Setting;
 use Illuminate\Support\Facades\File;
 
 class ChatbotController extends Controller
@@ -29,9 +30,12 @@ class ChatbotController extends Controller
         $userMessage = $request->input('message');
         $history = $request->input('history', []);
         
-        // Prioritaskan Groq jika ada, fallback ke Gemini
-        $groqKey = config('services.groq.key') ?? env('GROQ_API_KEY');
-        $geminiKey = config('services.gemini.key') ?? env('GEMINI_API_KEY');
+        // Ambil konfigurasi AI dari Pengaturan Admin (fallback ke .env/config)
+        $provider = strtolower(trim((string) (Setting::getValue('ai_provider') ?: 'groq')));
+        $groqKey = trim((string) (Setting::getValue('groq_api_key') ?: config('services.groq.key')));
+        $groqModel = trim((string) (Setting::getValue('groq_model') ?: config('services.groq.model', 'qwen/qwen3.8-27b')));
+        $geminiKey = trim((string) (Setting::getValue('gemini_api_key') ?: config('services.gemini.key')));
+        $geminiModel = trim((string) (Setting::getValue('gemini_model') ?: 'gemini-2.5-flash'));
 
         // 1. Ambil data dinamis dari Database
         $programs = Program::where('is_active', true)->select('name', 'description')->get()->map(function($p) {
@@ -59,23 +63,24 @@ class ChatbotController extends Controller
             "Jangan memberikan informasi yang bertentangan dengan basis pengetahuan di atas.";
 
         try {
-            if ($groqKey) {
-                // Integrasi GROQ (Sangat Cepat)
+            $callGroq = function () use ($groqKey, $groqModel, $systemInstruction, $history, $userMessage) {
+                if (!$groqKey) {
+                    return null;
+                }
+
                 $messages = [['role' => 'system', 'content' => $systemInstruction]];
-                
                 foreach ($history as $chat) {
                     $messages[] = [
                         'role' => ($chat['role'] === 'user' ? 'user' : 'assistant'),
                         'content' => $chat['content']
                     ];
                 }
-                
                 $messages[] = ['role' => 'user', 'content' => $userMessage];
 
                 $response = Http::withoutVerifying()
                     ->withToken($groqKey)
                     ->post("https://api.groq.com/openai/v1/chat/completions", [
-                        'model' => config('services.groq.model', 'llama-3.3-70b-versatile'),
+                        'model' => $groqModel,
                         'messages' => $messages,
                         'temperature' => 0.7,
                         'max_tokens' => 2048,
@@ -95,10 +100,15 @@ class ChatbotController extends Controller
                     'status' => $response->status(),
                     'body' => $response->body(),
                 ]);
-            }
 
-            // Fallback ke Gemini jika Groq gagal atau key tidak ada
-            if ($geminiKey) {
+                return null;
+            };
+
+            $callGemini = function () use ($geminiKey, $geminiModel, $systemInstruction, $history, $userMessage) {
+                if (!$geminiKey) {
+                    return null;
+                }
+
                 $contents = [];
                 foreach ($history as $chat) {
                     $contents[] = [
@@ -109,7 +119,7 @@ class ChatbotController extends Controller
                 $contents[] = ['role' => 'user', 'parts' => [['text' => $userMessage]]];
 
                 $response = Http::withoutVerifying()
-                    ->post("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={$geminiKey}", [
+                    ->post("https://generativelanguage.googleapis.com/v1beta/models/{$geminiModel}:generateContent?key={$geminiKey}", [
                         'contents' => $contents,
                         'system_instruction' => ['parts' => [['text' => $systemInstruction]]],
                         'generationConfig' => ['temperature' => 0.7, 'maxOutputTokens' => 800]
@@ -126,6 +136,16 @@ class ChatbotController extends Controller
                     'status' => $response->status(),
                     'body' => $response->body(),
                 ]);
+
+                return null;
+            };
+
+            $result = $provider === 'gemini'
+                ? ($callGemini() ?? $callGroq())
+                : ($callGroq() ?? $callGemini());
+
+            if ($result) {
+                return $result;
             }
 
             return response()->json(['error' => 'API Key tidak dikonfigurasi.'], 500);

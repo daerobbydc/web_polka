@@ -17,6 +17,8 @@ class SettingController extends Controller
      */
     public function index(Request $request)
     {
+        $this->ensureAiSettingsExist();
+
         $currentGroup = $request->get('group', 'general');
         
         // Pemetaan label untuk grup agar tampilan lebih bersahabat
@@ -26,7 +28,8 @@ class SettingController extends Controller
             'social' => 'Media Sosial',
             'footer' => 'Footer',
             'seo' => 'SEO & Meta',
-            'appearance' => 'Tampilan'
+            'appearance' => 'Tampilan',
+            'ai' => 'Chatbot AI',
         ];
 
         // Ambil semua grup yang ada di database
@@ -269,5 +272,63 @@ class SettingController extends Controller
         Cache::forget('app_settings_public');
         Cache::forget('homepage_data');
         Cache::forget('site_statistics');
+    }
+
+    /**
+     * Ensure default AI chatbot settings exist in the database.
+     */
+    private function ensureAiSettingsExist(): void
+    {
+        $defaults = [
+            [
+                'key' => 'ai_provider',
+                'label' => 'Provider AI Utama',
+                'value' => 'groq',
+                'type' => 'text',
+                'group' => 'ai',
+                'description' => 'Pilih "groq" atau "gemini" sebagai provider utama Polka AI.',
+                'sort_order' => 1,
+            ],
+            [
+                'key' => 'groq_api_key',
+                'label' => 'Groq API Key',
+                'value' => '',
+                'type' => 'text',
+                'group' => 'ai',
+                'description' => 'API Key dari console.groq.com/keys (kosongkan jika ingin memakai GROQ_API_KEY di .env).',
+                'sort_order' => 2,
+            ],
+            [
+                'key' => 'groq_model',
+                'label' => 'Model Groq',
+                'value' => 'qwen/qwen3.8-27b',
+                'type' => 'text',
+                'group' => 'ai',
+                'description' => 'Contoh: qwen/qwen3.8-27b, openai/gpt-oss-20b, openai/gpt-oss-120b, llama-3.3-70b-versatile.',
+                'sort_order' => 3,
+            ],
+            [
+                'key' => 'gemini_api_key',
+                'label' => 'Gemini API Key (Cadangan)',
+                'value' => '',
+                'type' => 'text',
+                'group' => 'ai',
+                'description' => 'Opsional: API Key dari Google AI Studio (kosongkan jika ingin memakai GEMINI_API_KEY di .env).',
+                'sort_order' => 4,
+            ],
+            [
+                'key' => 'gemini_model',
+                'label' => 'Model Gemini',
+                'value' => 'gemini-2.5-flash',
+                'type' => 'text',
+                'group' => 'ai',
+                'description' => 'Contoh: gemini-2.5-flash atau gemini-2.0-flash.',
+                'sort_order' => 5,
+            ],
+        ];
+
+        foreach ($defaults as $item) {
+            Setting::firstOrCreate(['key' => $item['key']], $item);
+        }
     }
 }
