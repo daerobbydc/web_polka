@@ -387,6 +387,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
 
     // Settings routes
     Route::put('settings/update-all', [AdminSettingController::class, 'updateAll'])->name('admin.settings.update-all');
+    Route::post('settings/clear-cache', [AdminSettingController::class, 'clearSystemCache'])->name('admin.settings.clear-cache');
     Route::resource('settings', AdminSettingController::class)->names([
         'index' => 'admin.settings.index',
         'create' => 'admin.settings.create',

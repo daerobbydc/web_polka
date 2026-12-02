@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -260,6 +261,17 @@ class SettingController extends Controller
 
         return redirect()->route('admin.settings.index', ['group' => $group])
             ->with('success', 'Semua pengaturan berhasil diperbarui.');
+    }
+
+    /**
+     * Clear system caches (config, route, view, application cache) from admin panel.
+     */
+    public function clearSystemCache()
+    {
+        Artisan::call('optimize:clear');
+        $this->clearSettingsCache();
+
+        return redirect()->back()->with('success', 'Cache sistem, config, route, dan view berhasil dibersihkan.');
     }
 
     /**

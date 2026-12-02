@@ -37,6 +37,7 @@ export default function Index({ settings = [], currentGroup, groups = {} }) {
     const [imageFiles, setImageFiles] = useState({});
     const [removeImages, setRemoveImages] = useState(init.initialRemoveImages);
     const [isSaving, setIsSaving] = useState(false);
+    const [isClearingCache, setIsClearingCache] = useState(false);
 
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [settingToDelete, setSettingToDelete] = useState(null);
@@ -97,6 +98,14 @@ export default function Index({ settings = [], currentGroup, groups = {} }) {
         });
     };
 
+    const clearSystemCache = () => {
+        setIsClearingCache(true);
+        router.post('/admin/settings/clear-cache', {}, {
+            preserveScroll: true,
+            onFinish: () => setIsClearingCache(false),
+        });
+    };
+
     const confirmDelete = (setting) => {
         setSettingToDelete(setting);
         setShowDeleteModal(true);
@@ -130,7 +139,17 @@ export default function Index({ settings = [], currentGroup, groups = {} }) {
                         </h2>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={clearSystemCache}
+                            disabled={isClearingCache}
+                            className="px-4 py-2.5 text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800/60 rounded-xl transition-all disabled:opacity-50 cursor-pointer"
+                            title="Bersihkan cache aplikasi, config, route, dan view"
+                        >
+                            {isClearingCache ? 'Membersihkan...' : 'Bersihkan Cache'}
+                        </button>
+
                         <Link
                             href="/admin/settings/create"
                             className="px-5 py-2.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all"
