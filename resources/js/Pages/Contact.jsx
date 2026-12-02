@@ -20,8 +20,15 @@ export default function Contact({ contactInfos = [] }) {
     const { props } = usePage();
     const settings = props.settings || {};
     const siteName = settings.site_name || settings.app_name || 'Politeknik Krakatau';
-    const campusLat = parseFloat(settings.campus_latitude || '-5.9935');
-    const campusLng = parseFloat(settings.campus_longitude || '106.0244');
+    const campusLat = parseFloat(settings.campus_latitude || '-6.01156');
+    const campusLng = parseFloat(settings.campus_longitude || '106.0474509');
+    const rawEmbed = settings.campus_maps_embed || settings.contact_maps_embed || '';
+    const extractedEmbedSrc = rawEmbed.includes('<iframe')
+        ? (rawEmbed.match(/src=["']([^"']+)["']/i)?.[1] || '')
+        : rawEmbed;
+    const mapsEmbedUrl =
+        extractedEmbedSrc ||
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.8774534566305!2d106.04745087498861!3d-6.011559993973878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e4191cd43c915cb%3A0x647db44d8553c603!2sPolytechnic%20Krakatau%20%26%20LP3K!5e0!3m2!1sen!2sid!4v1796196686413!5m2!1sen!2sid';
     const googleMapsUrl =
         settings.campus_google_maps_url ||
         `https://www.google.com/maps/search/?api=1&query=${campusLat},${campusLng}`;
@@ -480,7 +487,7 @@ export default function Contact({ contactInfos = [] }) {
                             <div className="w-full h-[320px] sm:h-[380px] bg-slate-100 dark:bg-slate-800">
                                 <iframe
                                     title={`Google Maps ${siteName}`}
-                                    src={`https://maps.google.com/maps?q=${campusLat},${campusLng}&z=16&output=embed`}
+                                    src={mapsEmbedUrl}
                                     className="w-full h-full border-0"
                                     loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"

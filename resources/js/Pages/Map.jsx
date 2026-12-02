@@ -16,8 +16,8 @@ const getFacilityEmoji = (title = '') => {
 };
 
 export default function Map({ facilities = [], settings = {} }) {
-    const campusLat = parseFloat(settings.campus_latitude || '-5.9935');
-    const campusLng = parseFloat(settings.campus_longitude || '106.0244');
+    const campusLat = parseFloat(settings.campus_latitude || '-6.01156');
+    const campusLng = parseFloat(settings.campus_longitude || '106.0474509');
     const siteName = settings.site_name || settings.app_name || 'Politeknik Krakatau';
     const googleMapsUrl =
         settings.campus_google_maps_url ||
