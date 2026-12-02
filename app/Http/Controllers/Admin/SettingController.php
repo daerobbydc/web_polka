@@ -97,11 +97,7 @@ class SettingController extends Controller
 
         Setting::create($data);
 
-        // Clear cache agar perubahan langsung terlihat di frontend
-        Cache::forget('app_settings');
-        Cache::forget('app_settings_public');
-        Cache::forget('homepage_data');
-        Cache::forget('site_statistics');
+        $this->clearSettingsCache();
 
         return redirect()->route('admin.settings.index', ['group' => $data['group']])
             ->with('success', 'Pengaturan berhasil ditambahkan.');
@@ -178,11 +174,7 @@ class SettingController extends Controller
         
         \Log::info('Update Setting - Saved Value: ' . var_export($setting->fresh()->value, true));
 
-        // Clear cache agar perubahan langsung terlihat di frontend
-        Cache::forget('app_settings');
-        Cache::forget('app_settings_public');
-        Cache::forget('homepage_data');
-        Cache::forget('site_statistics');
+        $this->clearSettingsCache();
 
         return redirect()->route('admin.settings.index', ['group' => $data['group']])
             ->with('success', 'Pengaturan berhasil diperbarui.');
@@ -204,11 +196,7 @@ class SettingController extends Controller
 
         $setting->delete();
 
-        // Clear cache agar perubahan langsung terlihat di frontend
-        Cache::forget('app_settings');
-        Cache::forget('app_settings_public');
-        Cache::forget('homepage_data');
-        Cache::forget('site_statistics');
+        $this->clearSettingsCache();
 
         return redirect()->route('admin.settings.index', ['group' => $group])
             ->with('success', 'Pengaturan berhasil dihapus.');
@@ -265,13 +253,21 @@ class SettingController extends Controller
             $setting->update(['value' => $value]);
         }
 
-        // Clear cache agar perubahan langsung terlihat di frontend
-        Cache::forget('app_settings');
-        Cache::forget('app_settings_public');
-        Cache::forget('homepage_data');
-        Cache::forget('site_statistics');
+        $this->clearSettingsCache();
 
         return redirect()->route('admin.settings.index', ['group' => $group])
             ->with('success', 'Semua pengaturan berhasil diperbarui.');
+    }
+
+    /**
+     * Clear all cached application settings so updates appear immediately.
+     */
+    private function clearSettingsCache(): void
+    {
+        Cache::forget('app_settings');
+        Cache::forget('app_settings_array');
+        Cache::forget('app_settings_public');
+        Cache::forget('homepage_data');
+        Cache::forget('site_statistics');
     }
 }
