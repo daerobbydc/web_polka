@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use PragmaRX\Google2FAQRCode\Google2FA;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
 class TwoFactorSettingsController extends Controller
 {
@@ -33,7 +34,7 @@ class TwoFactorSettingsController extends Controller
             $secretKey = $user->two_factor_secret;
         }
 
-        return view('admin.settings.two-factor', compact('user', 'qrCodeUrl', 'secretKey', 'settings'));
+        return Inertia::render('Admin/Settings/TwoFactor', compact('user', 'qrCodeUrl', 'secretKey', 'settings'));
     }
 
     public function enable(Request $request)

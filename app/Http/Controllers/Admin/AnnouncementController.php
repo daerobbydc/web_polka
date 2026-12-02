@@ -13,13 +13,35 @@ class AnnouncementController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $announcements = Announcement::with('user:id,name')
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = Announcement::with('user:id,name');
 
-        return view('admin.announcements.index', compact('announcements'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                  ->orWhere('content', 'like', "%{$s}%");
+            });
+        }
+
+        if ($request->input('status') === 'published') {
+            $query->where('is_published', true);
+        } elseif ($request->input('status') === 'draft') {
+            $query->where('is_published', false);
+        }
+
+        $announcements = $query->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return \Inertia\Inertia::render('Admin/Announcements/Index', [
+            'announcements' => $announcements,
+            'filters' => [
+                'search' => $request->search ?? '',
+                'status' => $request->status ?? '',
+            ],
+        ]);
     }
 
     /**
@@ -27,7 +49,7 @@ class AnnouncementController extends Controller
      */
     public function create()
     {
-        return view('admin.announcements.create');
+        return \Inertia\Inertia::render('Admin/Announcements/Create');
     }
 
     /**
@@ -67,7 +89,9 @@ class AnnouncementController extends Controller
     public function edit(string $id)
     {
         $announcement = Announcement::findOrFail($id);
-        return view('admin.announcements.edit', compact('announcement'));
+        return \Inertia\Inertia::render('Admin/Announcements/Edit', [
+            'announcement' => $announcement
+        ]);
     }
 
     /**
@@ -104,5 +128,48 @@ class AnnouncementController extends Controller
         Cache::forget('homepage_data');
 
         return redirect()->route('admin.announcements.index')->with('success', 'Pengumuman berhasil dihapus');
+    }
+
+    /**
+     * Handle bulk actions for announcements.
+     */
+    public function bulkAction(Request $request)
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:announcements,id',
+            'action' => 'required|in:publish,draft,delete',
+        ]);
+
+        $ids = $request->input('ids');
+        $action = $request->input('action');
+
+        if ($action === 'publish') {
+            Announcement::whereIn('id', $ids)->update(['is_published' => true]);
+            $msg = count($ids) . ' pengumuman berhasil dipublikasikan.';
+        } elseif ($action === 'draft') {
+            Announcement::whereIn('id', $ids)->update(['is_published' => false]);
+            $msg = count($ids) . ' pengumuman diubah ke draft.';
+        } else {
+            Announcement::whereIn('id', $ids)->delete();
+            $msg = count($ids) . ' pengumuman berhasil dihapus.';
+        }
+
+        Cache::forget('homepage_data');
+
+        return back()->with('success', $msg);
+    }
+
+    /**
+     * Toggle publish status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $announcement = Announcement::findOrFail($id);
+        $announcement->update(['is_published' => !$announcement->is_published]);
+
+        Cache::forget('homepage_data');
+
+        return back()->with('success', $announcement->is_published ? 'Pengumuman dipublikasikan.' : 'Pengumuman diubah ke draft.');
     }
 }

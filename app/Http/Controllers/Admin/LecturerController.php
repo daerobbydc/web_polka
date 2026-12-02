@@ -36,7 +36,11 @@ class LecturerController extends Controller
         $lecturers = $query->with('program')->orderBy('name')->paginate(15);
         $programs = Program::where('is_active', true)->orderBy('name')->get();
 
-        return view('admin.lecturers.index', compact('lecturers', 'programs'));
+        return \Inertia\Inertia::render('Admin/Lecturers/Index', [
+            'lecturers' => $lecturers,
+            'programs' => $programs,
+            'filters' => $request->only(['search', 'program_id', 'status']),
+        ]);
     }
 
     /**
@@ -45,7 +49,9 @@ class LecturerController extends Controller
     public function create()
     {
         $programs = Program::where('is_active', true)->orderBy('name')->get();
-        return view('admin.lecturers.create', compact('programs'));
+        return \Inertia\Inertia::render('Admin/Lecturers/Create', [
+            'programs' => $programs
+        ]);
     }
 
     /**
@@ -96,8 +102,10 @@ class LecturerController extends Controller
      */
     public function show(string $id)
     {
-        $lecturer = Lecturer::findOrFail($id);
-        return view('admin.lecturers.show', compact('lecturer'));
+        $lecturer = Lecturer::with('program')->findOrFail($id);
+        return \Inertia\Inertia::render('Admin/Lecturers/Show', [
+            'lecturer' => $lecturer
+        ]);
     }
 
     /**
@@ -107,7 +115,10 @@ class LecturerController extends Controller
     {
         $lecturer = Lecturer::findOrFail($id);
         $programs = Program::where('is_active', true)->orderBy('name')->get();
-        return view('admin.lecturers.edit', compact('lecturer', 'programs'));
+        return \Inertia\Inertia::render('Admin/Lecturers/Edit', [
+            'lecturer' => $lecturer,
+            'programs' => $programs
+        ]);
     }
 
     /**

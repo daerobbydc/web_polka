@@ -9,14 +9,15 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class TicketController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $query = Ticket::with(['user', 'assignedAdmin']);
 
@@ -44,20 +45,29 @@ class TicketController extends Controller
             });
         }
 
-        $tickets = $query->latest()->paginate(15);
+        $tickets = $query->latest()->paginate(15)->withQueryString();
 
-        return view('admin.tickets.index', compact('tickets'));
+        $assignedAgents = User::where('role', 'admin')->get(['id', 'name']);
+
+        return Inertia::render('Admin/Tickets/Index', [
+            'tickets' => $tickets,
+            'filters' => $request->only(['status', 'priority', 'category', 'search']),
+            'assignedAgents' => $assignedAgents,
+        ]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Ticket $ticket): View
+    public function show(Ticket $ticket): Response
     {
         $ticket->load(['user', 'assignedAdmin']);
-        $admins = User::where('role', 'admin')->get();
+        $admins = User::where('role', 'admin')->get(['id', 'name']);
 
-        return view('admin.tickets.show', compact('ticket', 'admins'));
+        return Inertia::render('Admin/Tickets/Show', [
+            'ticket' => $ticket,
+            'admins' => $admins,
+        ]);
     }
 
     /**
@@ -96,5 +106,33 @@ class TicketController extends Controller
         $ticket->delete();
 
         return redirect()->route('admin.tickets.index')->with('success', 'Tiket berhasil dihapus.');
+    }
+
+    /**
+     * Handle bulk actions for tickets.
+     */
+    public function bulkAction(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:tickets,id',
+            'action' => 'required|in:resolve,close,delete',
+        ]);
+
+        $ids = $request->input('ids');
+        $action = $request->input('action');
+
+        if ($action === 'resolve') {
+            Ticket::whereIn('id', $ids)->update(['status' => Ticket::STATUS_RESOLVED]);
+            $msg = count($ids) . ' tiket ditandai selesai.';
+        } elseif ($action === 'close') {
+            Ticket::whereIn('id', $ids)->update(['status' => Ticket::STATUS_CLOSED]);
+            $msg = count($ids) . ' tiket ditutup.';
+        } else {
+            Ticket::whereIn('id', $ids)->delete();
+            $msg = count($ids) . ' tiket berhasil dihapus.';
+        }
+
+        return back()->with('success', $msg);
     }
 }

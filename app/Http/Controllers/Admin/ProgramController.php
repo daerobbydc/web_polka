@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Program;
+use App\Helpers\ImageHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
@@ -13,13 +14,27 @@ class ProgramController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $programs = Program::with('user:id,name')
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = Program::with('user:id,name');
 
-        return view('admin.programs.index', compact('programs'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('name', 'like', "%{$s}%")
+                  ->orWhere('degree', 'like', "%{$s}%")
+                  ->orWhere('description', 'like', "%{$s}%");
+            });
+        }
+
+        $programs = $query->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return \Inertia\Inertia::render('Admin/Programs/Index', [
+            'programs' => $programs,
+            'filters' => ['search' => $request->search ?? ''],
+        ]);
     }
 
     /**
@@ -27,7 +42,7 @@ class ProgramController extends Controller
      */
     public function create()
     {
-        return view('admin.programs.create');
+        return \Inertia\Inertia::render('Admin/Programs/Create');
     }
 
     /**
@@ -41,8 +56,13 @@ class ProgramController extends Controller
             'curriculum' => 'nullable|string',
             'career_prospects' => 'nullable|string',
             'degree' => 'required|string|max:255',
+            'accreditation_grade' => 'nullable|string|max:100',
+            'accreditation_sk' => 'nullable|string|max:255',
+            'brochure_url' => 'nullable|string|max:500',
+            'kaprodi_name' => 'nullable|string|max:255',
+            'kaprodi_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'duration_years' => 'required|integer|min:1',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'is_active' => 'boolean',
         ]);
 
@@ -51,7 +71,11 @@ class ProgramController extends Controller
         $data['user_id'] = auth()->id();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('programs', 'public');
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'programs', 1200);
+        }
+
+        if ($request->hasFile('kaprodi_photo')) {
+            $data['kaprodi_photo'] = ImageHelper::uploadAndOptimize($request->file('kaprodi_photo'), 'programs/kaprodi', 600);
         }
 
         Program::create($data);
@@ -75,7 +99,9 @@ class ProgramController extends Controller
     public function edit(string $id)
     {
         $program = Program::findOrFail($id);
-        return view('admin.programs.edit', compact('program'));
+        return \Inertia\Inertia::render('Admin/Programs/Edit', [
+            'program' => $program
+        ]);
     }
 
     /**
@@ -89,8 +115,13 @@ class ProgramController extends Controller
             'curriculum' => 'nullable|string',
             'career_prospects' => 'nullable|string',
             'degree' => 'required|string|max:255',
+            'accreditation_grade' => 'nullable|string|max:100',
+            'accreditation_sk' => 'nullable|string|max:255',
+            'brochure_url' => 'nullable|string|max:500',
+            'kaprodi_name' => 'nullable|string|max:255',
+            'kaprodi_photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'duration_years' => 'required|integer|min:1',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'is_active' => 'boolean',
         ]);
 
@@ -99,7 +130,13 @@ class ProgramController extends Controller
         $data['slug'] = Str::slug($request->name);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('programs', 'public');
+            ImageHelper::delete($program->image);
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'programs', 1200);
+        }
+
+        if ($request->hasFile('kaprodi_photo')) {
+            ImageHelper::delete($program->kaprodi_photo);
+            $data['kaprodi_photo'] = ImageHelper::uploadAndOptimize($request->file('kaprodi_photo'), 'programs/kaprodi', 600);
         }
 
         $program->update($data);
@@ -115,10 +152,25 @@ class ProgramController extends Controller
     public function destroy(string $id)
     {
         $program = Program::findOrFail($id);
+        ImageHelper::delete($program->image);
+        ImageHelper::delete($program->kaprodi_photo);
         $program->delete();
 
         Cache::forget('homepage_data');
 
         return redirect()->route('admin.programs.index')->with('success', 'Program studi berhasil dihapus');
+    }
+
+    /**
+     * Toggle active status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $program = Program::findOrFail($id);
+        $program->update(['is_active' => !$program->is_active]);
+
+        Cache::forget('homepage_data');
+
+        return back()->with('success', $program->is_active ? 'Program studi diaktifkan.' : 'Program studi dinonaktifkan.');
     }
 }

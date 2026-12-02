@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
 
+use Inertia\Inertia;
+
 class ScholarshipController extends Controller
 {
     /**
@@ -24,7 +26,9 @@ class ScholarshipController extends Controller
         ->orderBy('published_at', 'desc')
         ->paginate(15);
 
-        return view('admin.scholarships.index', compact('scholarships'));
+        return Inertia::render('Admin/Scholarships/Index', [
+            'scholarships' => $scholarships
+        ]);
     }
 
     /**
@@ -32,7 +36,7 @@ class ScholarshipController extends Controller
      */
     public function create()
     {
-        return view('admin.scholarships.create');
+        return Inertia::render('Admin/Scholarships/Create');
     }
 
     /**
@@ -67,7 +71,9 @@ class ScholarshipController extends Controller
     public function show(Announcement $scholarship)
     {
         $scholarship->load('user');
-        return view('admin.scholarships.show', compact('scholarship'));
+        return Inertia::render('Admin/Scholarships/Show', [
+            'scholarship' => $scholarship
+        ]);
     }
 
     /**
@@ -76,7 +82,9 @@ class ScholarshipController extends Controller
     public function edit(Announcement $scholarship)
     {
         $scholarship->load('user');
-        return view('admin.scholarships.edit', compact('scholarship'));
+        return Inertia::render('Admin/Scholarships/Edit', [
+            'scholarship' => $scholarship
+        ]);
     }
 
     /**

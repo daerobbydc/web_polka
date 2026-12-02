@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
 
+use Inertia\Inertia;
+
 class DownloadController extends Controller
 {
     public function index()
@@ -16,12 +18,14 @@ class DownloadController extends Controller
             ->orderBy('title')
             ->paginate(15);
             
-        return view('admin.downloads.index', compact('downloads'));
+        return Inertia::render('Admin/Downloads/Index', [
+            'downloads' => $downloads
+        ]);
     }
 
     public function create()
     {
-        return view('admin.downloads.create');
+        return Inertia::render('Admin/Downloads/Create');
     }
 
     public function store(Request $request)
@@ -55,7 +59,9 @@ class DownloadController extends Controller
 
     public function edit(Download $download)
     {
-        return view('admin.downloads.edit', compact('download'));
+        return Inertia::render('Admin/Downloads/Edit', [
+            'download' => $download
+        ]);
     }
 
     public function update(Request $request, Download $download)

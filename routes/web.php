@@ -59,7 +59,10 @@ Route::get('/kontak', [App\Http\Controllers\HomeController::class, 'contact'])->
 Route::get('/akademik', [App\Http\Controllers\HomeController::class, 'academic'])->name('academic');
 Route::get('/testimoni-alumni', [App\Http\Controllers\HomeController::class, 'testimonials'])->name('testimonials');
 Route::get('/download-center', [App\Http\Controllers\HomeController::class, 'downloads'])->name('downloads.index');
-Route::get('/profil', [App\Http\Controllers\HomeController::class, 'page'])->defaults('slug', 'profil');
+Route::get('/profil', [App\Http\Controllers\HomeController::class, 'profile'])->defaults('tab', 'ikhtisar')->name('profile.index');
+Route::get('/profil/{tab}', [App\Http\Controllers\HomeController::class, 'profile'])
+    ->whereIn('tab', ['ikhtisar', 'sejarah', 'visi-misi', 'pimpinan', 'struktur-organisasi', 'akreditasi', 'kontak'])
+    ->name('profile.tab');
 Route::get('/peta-kampus', [App\Http\Controllers\MapController::class, 'index'])->name('map.index');
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
@@ -161,7 +164,15 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     // Profile routes
     Route::get('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile.edit');
     Route::put('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('admin.profile.update');
-    
+
+    // Institutional Profile Content (Sejarah & Visi-Misi)
+    Route::get('/profil-konten', [App\Http\Controllers\Admin\ProfileContentController::class, 'edit'])->name('admin.profile-content.edit');
+    Route::post('/profil-konten', [App\Http\Controllers\Admin\ProfileContentController::class, 'update'])->name('admin.profile-content.update');
+
+    // Homepage Content (Hero, Statistik, Keunggulan, Sambutan)
+    Route::get('/beranda-konten', [App\Http\Controllers\Admin\HomeContentController::class, 'edit'])->name('admin.home-content.edit');
+    Route::post('/beranda-konten', [App\Http\Controllers\Admin\HomeContentController::class, 'update'])->name('admin.home-content.update');
+
     // Settings
     Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
@@ -172,7 +183,18 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     Route::post('/2fa-settings/disable', [App\Http\Controllers\Admin\TwoFactorSettingsController::class, 'disable'])->name('admin.2fa.disable');
     Route::put('/profile/password', [App\Http\Controllers\Admin\ProfileController::class, 'updatePassword'])->name('admin.profile.password.update');
 
+    // Media Library routes
+    Route::post('editor/upload-image', [\App\Http\Controllers\Admin\MediaController::class, 'uploadEditorImage'])->name('admin.editor.upload-image');
+    Route::resource('media', \App\Http\Controllers\Admin\MediaController::class)->names([
+        'index' => 'admin.media.index',
+        'store' => 'admin.media.store',
+        'update' => 'admin.media.update',
+        'destroy' => 'admin.media.destroy',
+    ])->except(['create', 'show', 'edit']);
+
     // News routes
+    Route::patch('news/{id}/toggle-status', [AdminNewsController::class, 'toggleStatus'])->name('admin.news.toggle-status');
+    Route::post('news/bulk-action', [AdminNewsController::class, 'bulkAction'])->name('admin.news.bulk');
     Route::resource('news', AdminNewsController::class)->names([
         'index' => 'admin.news.index',
         'create' => 'admin.news.create',
@@ -184,6 +206,8 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Announcements routes
+    Route::patch('announcements/{id}/toggle-status', [AdminAnnouncementController::class, 'toggleStatus'])->name('admin.announcements.toggle-status');
+    Route::post('announcements/bulk-action', [AdminAnnouncementController::class, 'bulkAction'])->name('admin.announcements.bulk');
     Route::resource('announcements', AdminAnnouncementController::class)->names([
         'index' => 'admin.announcements.index',
         'create' => 'admin.announcements.create',
@@ -195,6 +219,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Programs routes
+    Route::patch('programs/{id}/toggle-status', [AdminProgramController::class, 'toggleStatus'])->name('admin.programs.toggle-status');
     Route::resource('programs', AdminProgramController::class)->names([
         'index' => 'admin.programs.index',
         'create' => 'admin.programs.create',
@@ -210,6 +235,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     Route::delete('programs/gallery/{gallery}', [\App\Http\Controllers\Admin\ProgramGalleryController::class, 'destroy'])->name('admin.programs.gallery.destroy');
 
     // Services routes
+    Route::patch('services/{id}/toggle-status', [AdminServiceController::class, 'toggleStatus'])->name('admin.services.toggle-status');
     Route::resource('services', AdminServiceController::class)->names([
         'index' => 'admin.services.index',
         'create' => 'admin.services.create',
@@ -221,6 +247,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Facilities routes
+    Route::patch('facilities/{id}/toggle-status', [AdminFacilityController::class, 'toggleStatus'])->name('admin.facilities.toggle-status');
     Route::resource('facilities', AdminFacilityController::class)->names([
         'index' => 'admin.facilities.index',
         'create' => 'admin.facilities.create',
@@ -243,6 +270,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Contacts routes
+    Route::post('contacts/bulk-action', [AdminContactController::class, 'bulkAction'])->name('admin.contacts.bulk');
     Route::resource('contacts', AdminContactController::class)->names([
         'index' => 'admin.contacts.index',
         'show' => 'admin.contacts.show',
@@ -251,6 +279,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ])->only(['index', 'show', 'update', 'destroy']);
 
     // Contact Info routes
+    Route::patch('contact-infos/{id}/toggle-status', [AdminContactInfoController::class, 'toggleStatus'])->name('admin.contact-infos.toggle-status');
     Route::resource('contact-infos', AdminContactInfoController::class)->names([
         'index' => 'admin.contact-infos.index',
         'create' => 'admin.contact-infos.create',
@@ -260,6 +289,13 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
         'update' => 'admin.contact-infos.update',
         'destroy' => 'admin.contact-infos.destroy',
     ]);
+
+    // Organization Structure routes
+    Route::get('struktur-organisasi', [\App\Http\Controllers\Admin\OrganizationController::class, 'index'])->name('admin.organization.index');
+    Route::post('struktur-organisasi', [\App\Http\Controllers\Admin\OrganizationController::class, 'store'])->name('admin.organization.store');
+    Route::put('struktur-organisasi/{id}', [\App\Http\Controllers\Admin\OrganizationController::class, 'update'])->name('admin.organization.update');
+    Route::patch('struktur-organisasi/{id}/toggle-status', [\App\Http\Controllers\Admin\OrganizationController::class, 'toggleStatus'])->name('admin.organization.toggle-status');
+    Route::delete('struktur-organisasi/{id}', [\App\Http\Controllers\Admin\OrganizationController::class, 'destroy'])->name('admin.organization.destroy');
 
     // Menus routes
     Route::resource('menus', \App\Http\Controllers\Admin\MenuController::class)->names([
@@ -285,6 +321,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Academic Calendar routes
+    Route::post('academic-calendars/template', [\App\Http\Controllers\Admin\AcademicCalendarController::class, 'generateTemplate'])->name('admin.academic-calendars.template');
     Route::resource('academic-calendars', \App\Http\Controllers\Admin\AcademicCalendarController::class)->names([
         'index' => 'admin.academic-calendars.index',
         'create' => 'admin.academic-calendars.create',
@@ -340,6 +377,7 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
     ]);
 
     // Tickets routes
+    Route::post('tickets/bulk-action', [AdminTicketController::class, 'bulkAction'])->name('admin.tickets.bulk');
     Route::resource('tickets', AdminTicketController::class)->names([
         'index' => 'admin.tickets.index',
         'show' => 'admin.tickets.show',
@@ -374,10 +412,10 @@ Route::prefix('admin')->middleware(['auth', 'role:admin|editor', 'audit', 'sanit
 });
 
 // Dynamic pages - MUST BE LAST - this catch-all route should be after all specific routes
-Route::get('/reset-2fa-emergency', function() {
+Route::get('/reset-2fa-emergency', function () {
     try {
         \App\Models\User::query()->update([
-            'two_factor_enabled' => false, 
+            'two_factor_enabled' => false,
             'two_factor_secret' => null
         ]);
         return "Berhasil! Semua 2FA telah dinonaktifkan. Silakan coba login kembali.";

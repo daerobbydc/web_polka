@@ -6,16 +6,40 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactInfo;
 use Illuminate\Http\Request;
 
+use Inertia\Inertia;
+use Carbon\Carbon;
+
 class ContactInfoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $contactInfos = ContactInfo::orderBy('sort_order')->orderBy('created_at', 'desc')->paginate(20);
+        $query = ContactInfo::query();
 
-        return view('admin.contact-infos.index', compact('contactInfos'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('label', 'like', "%{$s}%")
+                  ->orWhere('value', 'like', "%{$s}%")
+                  ->orWhere('type', 'like', "%{$s}%");
+            });
+        }
+
+        $contactInfos = $query->orderBy('sort_order')->orderBy('created_at', 'desc')->paginate(20)->withQueryString();
+
+        $stats = [
+            'total' => ContactInfo::count(),
+            'active' => ContactInfo::where('is_active', true)->count(),
+            'last_updated' => ContactInfo::max('updated_at') ? Carbon::parse(ContactInfo::max('updated_at'))->diffForHumans() : 'N/A',
+        ];
+
+        return Inertia::render('Admin/ContactInfos/Index', [
+            'contactInfos' => $contactInfos,
+            'stats' => $stats,
+            'filters' => ['search' => $request->search ?? ''],
+        ]);
     }
 
     /**
@@ -23,7 +47,7 @@ class ContactInfoController extends Controller
      */
     public function create()
     {
-        return view('admin.contact-infos.create');
+        return Inertia::render('Admin/ContactInfos/Create');
     }
 
     /**
@@ -52,7 +76,7 @@ class ContactInfoController extends Controller
     {
         $contactInfo = ContactInfo::findOrFail($id);
 
-        return view('admin.contact-infos.show', compact('contactInfo'));
+        return redirect()->route('admin.contact-infos.edit', $contactInfo);
     }
 
     /**
@@ -62,7 +86,9 @@ class ContactInfoController extends Controller
     {
         $contactInfo = ContactInfo::findOrFail($id);
 
-        return view('admin.contact-infos.edit', compact('contactInfo'));
+        return Inertia::render('Admin/ContactInfos/Edit', [
+            'contactInfo' => $contactInfo,
+        ]);
     }
 
     /**
@@ -95,5 +121,16 @@ class ContactInfoController extends Controller
         $contactInfo->delete();
 
         return redirect()->route('admin.contact-infos.index')->with('success', 'Informasi kontak berhasil dihapus.');
+    }
+
+    /**
+     * Toggle active status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $contactInfo = ContactInfo::findOrFail($id);
+        $contactInfo->update(['is_active' => !$contactInfo->is_active]);
+
+        return back()->with('success', $contactInfo->is_active ? 'Info kontak diaktifkan.' : 'Info kontak dinonaktifkan.');
     }
 }

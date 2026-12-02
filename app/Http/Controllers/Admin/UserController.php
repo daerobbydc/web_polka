@@ -9,15 +9,38 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Spatie\Permission\Models\Role;
 
+use Inertia\Inertia;
+
 class UserController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::with('roles')->paginate(15);
-        return view('admin.users.index', compact('users'));
+        $query = User::with('roles');
+
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('name', 'like', "%{$s}%")
+                  ->orWhere('email', 'like', "%{$s}%");
+            });
+        }
+
+        $users = $query->paginate(15)->withQueryString();
+
+        $stats = [
+            'total' => User::count(),
+            'adminCount' => User::role('admin')->count(),
+            'editorCount' => User::role('editor')->count(),
+        ];
+
+        return Inertia::render('Admin/Users/Index', [
+            'users' => $users,
+            'stats' => $stats,
+            'filters' => ['search' => $request->search ?? ''],
+        ]);
     }
 
     /**
@@ -26,7 +49,9 @@ class UserController extends Controller
     public function create()
     {
         $roles = Role::all();
-        return view('admin.users.create', compact('roles'));
+        return Inertia::render('Admin/Users/Create', [
+            'roles' => $roles,
+        ]);
     }
 
     /**
@@ -61,7 +86,11 @@ class UserController extends Controller
     {
         $roles = Role::all();
         $userRole = $user->roles->first()?->name;
-        return view('admin.users.edit', compact('user', 'roles', 'userRole'));
+        return Inertia::render('Admin/Users/Edit', [
+            'user' => $user,
+            'roles' => $roles,
+            'userRole' => $userRole,
+        ]);
     }
 
     /**

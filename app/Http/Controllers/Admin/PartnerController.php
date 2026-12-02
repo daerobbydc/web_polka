@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
 
+use Inertia\Inertia;
+
 class PartnerController extends Controller
 {
     /**
@@ -19,7 +21,9 @@ class PartnerController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('admin.partners.index', compact('partners'));
+        return Inertia::render('Admin/Partners/Index', [
+            'partners' => $partners
+        ]);
     }
 
     /**
@@ -27,7 +31,7 @@ class PartnerController extends Controller
      */
     public function create()
     {
-        return view('admin.partners.create');
+        return Inertia::render('Admin/Partners/Create');
     }
 
     /**
@@ -74,7 +78,9 @@ class PartnerController extends Controller
     public function edit(string $id)
     {
         $partner = Partner::findOrFail($id);
-        return view('admin.partners.edit', compact('partner'));
+        return Inertia::render('Admin/Partners/Edit', [
+            'partner' => $partner
+        ]);
     }
 
     /**

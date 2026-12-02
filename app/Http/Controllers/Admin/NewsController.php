@@ -14,13 +14,35 @@ class NewsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $news = News::with('user:id,name')
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = News::with('user:id,name');
 
-        return view('admin.news.index', compact('news'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                  ->orWhere('excerpt', 'like', "%{$s}%");
+            });
+        }
+
+        if ($request->input('status') === 'published') {
+            $query->where('is_published', true);
+        } elseif ($request->input('status') === 'draft') {
+            $query->where('is_published', false);
+        }
+
+        $news = $query->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return \Inertia\Inertia::render('Admin/News/Index', [
+            'news' => $news,
+            'filters' => [
+                'search' => $request->search ?? '',
+                'status' => $request->status ?? '',
+            ],
+        ]);
     }
 
     /**
@@ -28,7 +50,7 @@ class NewsController extends Controller
      */
     public function create()
     {
-        return view('admin.news.create');
+        return \Inertia\Inertia::render('Admin/News/Create');
     }
 
     /**
@@ -76,7 +98,9 @@ class NewsController extends Controller
     public function edit(string $id)
     {
         $news = News::findOrFail($id);
-        return view('admin.news.edit', compact('news'));
+        return \Inertia\Inertia::render('Admin/News/Edit', [
+            'news' => $news
+        ]);
     }
 
     /**
@@ -126,5 +150,48 @@ class NewsController extends Controller
         return redirect()->route('admin.news.index')->with('success', 'Berita berhasil dihapus');
     }
 
+    /**
+     * Handle bulk actions for news items.
+     */
+    public function bulkAction(Request $request)
+    {
+        $request->validate([
+            'ids' => 'required|array|min:1',
+            'ids.*' => 'integer|exists:news,id',
+            'action' => 'required|in:publish,draft,delete',
+        ]);
 
+        $ids = $request->input('ids');
+        $action = $request->input('action');
+
+        if ($action === 'publish') {
+            News::whereIn('id', $ids)->update(['is_published' => true]);
+            $msg = count($ids) . ' berita berhasil dipublikasikan.';
+        } elseif ($action === 'draft') {
+            News::whereIn('id', $ids)->update(['is_published' => false]);
+            $msg = count($ids) . ' berita diubah ke draft.';
+        } else {
+            News::whereIn('id', $ids)->delete();
+            $msg = count($ids) . ' berita berhasil dihapus.';
+        }
+
+        Cache::forget('homepage_data');
+        Cache::forget('admin_dashboard_stats');
+
+        return back()->with('success', $msg);
+    }
+
+    /**
+     * Toggle publish status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $news = News::findOrFail($id);
+        $news->update(['is_published' => !$news->is_published]);
+
+        Cache::forget('homepage_data');
+        Cache::forget('admin_dashboard_stats');
+
+        return back()->with('success', $news->is_published ? 'Berita dipublikasikan.' : 'Berita diubah ke draft.');
+    }
 }

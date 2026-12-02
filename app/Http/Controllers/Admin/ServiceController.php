@@ -4,22 +4,40 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Helpers\ImageHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
+
+use Inertia\Inertia;
 
 class ServiceController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $services = Service::orderBy('sort_order')
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = Service::query();
 
-        return view('admin.services.index', compact('services'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                  ->orWhere('description', 'like', "%{$s}%")
+                  ->orWhere('href', 'like', "%{$s}%");
+            });
+        }
+
+        $services = $query->orderBy('sort_order')
+            ->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return Inertia::render('Admin/Services/Index', [
+            'services' => $services,
+            'filters' => ['search' => $request->search ?? ''],
+        ]);
     }
 
     /**
@@ -27,7 +45,7 @@ class ServiceController extends Controller
      */
     public function create()
     {
-        return view('admin.services.create');
+        return Inertia::render('Admin/Services/Create');
     }
 
     /**
@@ -48,7 +66,7 @@ class ServiceController extends Controller
         $data['slug'] = Str::slug($request->title);
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('services', 'public');
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'services', 800);
         }
 
         Service::create($data);
@@ -72,7 +90,9 @@ class ServiceController extends Controller
     public function edit(string $id)
     {
         $service = Service::findOrFail($id);
-        return view('admin.services.edit', compact('service'));
+        return Inertia::render('Admin/Services/Edit', [
+            'service' => $service
+        ]);
     }
 
     /**
@@ -94,11 +114,8 @@ class ServiceController extends Controller
         $data['slug'] = Str::slug($request->title);
 
         if ($request->hasFile('image')) {
-            // Delete old image if exists
-            if ($service->image && \Storage::disk('public')->exists($service->image)) {
-                \Storage::disk('public')->delete($service->image);
-            }
-            $data['image'] = $request->file('image')->store('services', 'public');
+            ImageHelper::delete($service->image);
+            $data['image'] = ImageHelper::uploadAndOptimize($request->file('image'), 'services', 800);
         }
 
         $service->update($data);
@@ -114,10 +131,24 @@ class ServiceController extends Controller
     public function destroy(string $id)
     {
         $service = Service::findOrFail($id);
+        ImageHelper::delete($service->image);
         $service->delete();
 
         Cache::forget('homepage_data');
 
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil dihapus');
+    }
+
+    /**
+     * Toggle active status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $service = Service::findOrFail($id);
+        $service->update(['is_active' => !$service->is_active]);
+
+        Cache::forget('homepage_data');
+
+        return back()->with('success', $service->is_active ? 'Layanan diaktifkan.' : 'Layanan dinonaktifkan.');
     }
 }

@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AlumniTestimonial;
+use App\Helpers\ImageHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+
+use Inertia\Inertia;
 
 class AlumniTestimonialsController extends Controller
 {
@@ -17,7 +20,9 @@ class AlumniTestimonialsController extends Controller
         $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('admin.alumni-testimonials.index', compact('testimonials'));
+        return Inertia::render('Admin/AlumniTestimonials/Index', [
+            'testimonials' => $testimonials
+        ]);
     }
 
     /**
@@ -25,7 +30,7 @@ class AlumniTestimonialsController extends Controller
      */
     public function create()
     {
-        return view('admin.alumni-testimonials.create');
+        return Inertia::render('Admin/AlumniTestimonials/Create');
     }
 
     /**
@@ -45,7 +50,7 @@ class AlumniTestimonialsController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('testimonials', 'public');
+            $data['photo'] = ImageHelper::uploadAndOptimize($request->file('photo'), 'testimonials', 400, 400);
         }
 
         AlumniTestimonial::create($data);
@@ -69,7 +74,9 @@ class AlumniTestimonialsController extends Controller
     public function edit(string $id)
     {
         $testimonial = AlumniTestimonial::findOrFail($id);
-        return view('admin.alumni-testimonials.edit', compact('testimonial'));
+        return Inertia::render('Admin/AlumniTestimonials/Edit', [
+            'testimonial' => $testimonial
+        ]);
     }
 
     /**
@@ -82,7 +89,7 @@ class AlumniTestimonialsController extends Controller
             'program' => 'required|string|max:255',
             'graduation_year' => 'required|integer|min:1900|max:' . (date('Y') + 10),
             'message' => 'required|string',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
             'is_active' => 'boolean',
         ]);
 
@@ -90,7 +97,8 @@ class AlumniTestimonialsController extends Controller
         $data = $request->all();
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('testimonials', 'public');
+            ImageHelper::delete($testimonial->photo);
+            $data['photo'] = ImageHelper::uploadAndOptimize($request->file('photo'), 'testimonials', 400, 400);
         }
 
         $testimonial->update($data);
@@ -106,6 +114,7 @@ class AlumniTestimonialsController extends Controller
     public function destroy(string $id)
     {
         $testimonial = AlumniTestimonial::findOrFail($id);
+        ImageHelper::delete($testimonial->photo);
         $testimonial->delete();
 
         Cache::forget('homepage_data');

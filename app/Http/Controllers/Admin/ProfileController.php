@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use App\Models\User;
+use Inertia\Inertia;
 
 class ProfileController extends Controller
 {
@@ -16,7 +17,7 @@ class ProfileController extends Controller
     public function edit()
     {
         $user = auth()->user();
-        return view('admin.profile.edit', compact('user'));
+        return Inertia::render('Admin/Profile/Edit', compact('user'));
     }
 
     /**

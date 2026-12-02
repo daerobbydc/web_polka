@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use ZipArchive;
 use Carbon\Carbon;
+use Inertia\Inertia;
 
 class BackupController extends Controller
 {
@@ -28,7 +29,9 @@ class BackupController extends Controller
             ];
         })->sortByDesc('raw_date');
 
-        return view('admin.backup.index', compact('backups'));
+        return Inertia::render('Admin/Backup/Index', [
+            'backups' => array_values($backups->toArray()),
+        ]);
     }
 
     public function createDatabaseBackup()

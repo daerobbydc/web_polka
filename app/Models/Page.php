@@ -20,6 +20,7 @@ class Page extends Model
         'status',
         'is_homepage',
         'custom_css',
+        'builder_data',
         'sort_order',
         'views',
     ];
@@ -27,6 +28,7 @@ class Page extends Model
     protected $casts = [
         'is_homepage' => 'boolean',
         'views' => 'integer',
+        'builder_data' => 'array',
     ];
 
     /**

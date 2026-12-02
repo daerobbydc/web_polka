@@ -45,16 +45,47 @@ class HandleInertiaRequests extends Middleware
                     'roles' => $request->user()->roles?->pluck('name'),
                 ] : null,
             ],
-            'settings' => fn () => \App\Models\Setting::allAsArray(),
-            'menus' => fn () => \App\Models\Menu::whereNull('parent_id')
-                ->with(['children' => fn ($q) => $q->orderBy('order')])
-                ->orderBy('order')
-                ->get(),
+            'settings' => \Inertia\Inertia::always(fn () => \App\Models\Setting::allAsArray()),
+            'menus' => \Inertia\Inertia::always(function () {
+                $menus = \App\Models\Menu::whereNull('parent_id')
+                    ->with(['children' => fn ($q) => $q->orderBy('order')])
+                    ->orderBy('order')
+                    ->get();
+
+                $programMenu = $menus->first(fn ($m) => trim((string) $m->url, '/') === 'program-studi');
+                if ($programMenu) {
+                    $activePrograms = \App\Models\Program::where('is_active', true)
+                        ->orderBy('name')
+                        ->get(['id', 'name', 'slug', 'degree']);
+
+                    if ($activePrograms->isNotEmpty()) {
+                        $existingChildren = $programMenu->children ?? collect();
+                        $dynamicChildren = $activePrograms->map(fn ($prog) => (object) [
+                            'id' => 'program-' . $prog->id,
+                            'name' => $prog->name,
+                            'url' => '/program-studi/' . $prog->slug,
+                        ]);
+
+                        $dynamicUrls = $dynamicChildren->pluck('url')->all();
+                        $merged = $dynamicChildren->merge(
+                            $existingChildren->reject(fn ($c) => in_array($c->url, $dynamicUrls, true))
+                        )->values();
+
+                        $programMenu->setRelation('children', $merged);
+                    }
+                }
+
+                return $menus;
+            }),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
                 'status' => fn () => $request->session()->get('status'),
             ],
+            'adminNotifications' => fn () => ($request->user() && $request->is('admin*')) ? [
+                'unreadContacts' => \App\Models\Contact::where('is_read', false)->count(),
+                'openTickets' => \App\Models\Ticket::where('status', \App\Models\Ticket::STATUS_OPEN)->count(),
+            ] : null,
         ];
     }
 }

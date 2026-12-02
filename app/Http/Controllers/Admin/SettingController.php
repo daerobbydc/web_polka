@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Inertia\Inertia;
 
 class SettingController extends Controller
 {
@@ -39,7 +40,11 @@ class SettingController extends Controller
 
         $settings = Setting::byGroup($currentGroup);
 
-        return view('admin.settings.index', compact('settings', 'currentGroup', 'groups'));
+        return Inertia::render('Admin/Settings/Index', [
+            'settings' => $settings,
+            'currentGroup' => $currentGroup,
+            'groups' => $groups,
+        ]);
     }
 
     /**
@@ -50,7 +55,10 @@ class SettingController extends Controller
         $groups = Setting::select('group')->distinct()->pluck('group');
         $types = ['text', 'textarea', 'image', 'boolean', 'number'];
         
-        return view('admin.settings.create', compact('groups', 'types'));
+        return Inertia::render('Admin/Settings/Create', [
+            'groups' => $groups,
+            'types' => $types,
+        ]);
     }
 
     /**
@@ -107,7 +115,11 @@ class SettingController extends Controller
         $groups = Setting::select('group')->distinct()->pluck('group');
         $types = ['text', 'textarea', 'image', 'boolean', 'number'];
         
-        return view('admin.settings.edit', compact('setting', 'groups', 'types'));
+        return Inertia::render('Admin/Settings/Edit', [
+            'setting' => $setting,
+            'groups' => $groups,
+            'types' => $types,
+        ]);
     }
 
     /**

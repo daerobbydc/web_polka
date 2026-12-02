@@ -7,6 +7,9 @@ use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
+use Inertia\Inertia;
+use App\Models\Page;
+
 class MenuController extends Controller
 {
     /**
@@ -18,7 +21,9 @@ class MenuController extends Controller
             ->orderBy('order')
             ->get();
 
-        return view('admin.menus.index', compact('menus'));
+        return Inertia::render('Admin/Menus/Index', [
+            'menus' => $menus
+        ]);
     }
 
     /**
@@ -27,7 +32,11 @@ class MenuController extends Controller
     public function create()
     {
         $menus = Menu::orderBy('name')->get();
-        return view('admin.menus.create', compact('menus'));
+        $pages = Page::published()->orderBy('title')->get(['id', 'title', 'slug']);
+        return Inertia::render('Admin/Menus/Create', [
+            'menus' => $menus,
+            'pages' => $pages
+        ]);
     }
 
     /**
@@ -65,7 +74,12 @@ class MenuController extends Controller
     {
         $menu = Menu::findOrFail($id);
         $menus = Menu::where('id', '!=', $id)->orderBy('name')->get();
-        return view('admin.menus.edit', compact('menu', 'menus'));
+        $pages = Page::published()->orderBy('title')->get(['id', 'title', 'slug']);
+        return Inertia::render('Admin/Menus/Edit', [
+            'menu' => $menu,
+            'menus' => $menus,
+            'pages' => $pages
+        ]);
     }
 
     /**
@@ -115,6 +129,10 @@ class MenuController extends Controller
 
         Cache::forget('homepage_data');
 
-        return response()->json(['success' => true]);
+        if ($request->wantsJson()) {
+            return response()->json(['success' => true]);
+        }
+
+        return redirect()->route('admin.menus.index')->with('success', 'Urutan menu berhasil disimpan');
     }
 }

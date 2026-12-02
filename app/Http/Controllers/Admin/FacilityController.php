@@ -14,13 +14,28 @@ class FacilityController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $facilities = Facility::orderBy('sort_order')
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = Facility::query();
 
-        return view('admin.facilities.index', compact('facilities'));
+        if ($request->filled('search')) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where('title', 'like', "%{$s}%")
+                  ->orWhere('location_name', 'like', "%{$s}%")
+                  ->orWhere('description', 'like', "%{$s}%");
+            });
+        }
+
+        $facilities = $query->orderBy('sort_order')
+            ->orderBy('created_at', 'desc')
+            ->paginate(15)
+            ->withQueryString();
+
+        return \Inertia\Inertia::render('Admin/Facilities/Index', [
+            'facilities' => $facilities,
+            'filters' => ['search' => $request->search ?? ''],
+        ]);
     }
 
     /**
@@ -28,7 +43,7 @@ class FacilityController extends Controller
      */
     public function create()
     {
-        return view('admin.facilities.create');
+        return \Inertia\Inertia::render('Admin/Facilities/Create');
     }
 
     /**
@@ -87,7 +102,9 @@ class FacilityController extends Controller
     public function edit(string $id)
     {
         $facility = Facility::findOrFail($id);
-        return view('admin.facilities.edit', compact('facility'));
+        return \Inertia\Inertia::render('Admin/Facilities/Edit', [
+            'facility' => $facility
+        ]);
     }
 
     /**
@@ -146,5 +163,18 @@ class FacilityController extends Controller
         Cache::forget('homepage_data');
 
         return redirect()->route('admin.facilities.index')->with('success', 'Fasilitas berhasil dihapus');
+    }
+
+    /**
+     * Toggle active status quickly from index table.
+     */
+    public function toggleStatus(string $id)
+    {
+        $facility = Facility::findOrFail($id);
+        $facility->update(['is_active' => !$facility->is_active]);
+
+        Cache::forget('homepage_data');
+
+        return back()->with('success', $facility->is_active ? 'Fasilitas diaktifkan.' : 'Fasilitas dinonaktifkan.');
     }
 }

@@ -9,6 +9,8 @@ use App\Models\Service;
 use App\Models\Facility;
 use App\Models\Lecturer;
 use App\Models\Setting;
+use App\Http\Controllers\Admin\ProfileContentController;
+use App\Http\Controllers\Admin\HomeContentController;
 use App\Models\AlumniTestimonial;
 use App\Models\Page;
 use App\Models\AcademicCalendar;
@@ -26,7 +28,24 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $data = Cache::remember('homepage_inertia_data', 1800, function() {
+        $data = Cache::remember('homepage_inertia_data_v2', 1800, function() {
+            $programs = Program::where('is_active', true)
+                ->withCount(['lecturers' => function($query) {
+                    $query->where('is_active', true);
+                }])
+                ->orderBy('name')
+                ->get();
+
+            $announcements = Announcement::where('is_published', true)
+                ->where(function ($query) {
+                    $query->whereNull('expires_at')
+                        ->orWhere('expires_at', '>=', now());
+                })
+                ->orderByRaw("CASE WHEN priority IN ('urgent', 'high') THEN 0 ELSE 1 END")
+                ->orderBy('published_at', 'desc')
+                ->take(4)
+                ->get();
+
             $news = News::where('is_published', true)
                 ->orderBy('published_at', 'desc')
                 ->take(6)
@@ -53,16 +72,24 @@ class HomeController extends Controller
                 ->where('is_active', true)
                 ->get();
 
-            $lecturers = Lecturer::where('is_active', true)
+            $lecturers = Lecturer::with('program:id,name')
+                ->where('is_active', true)
                 ->orderBy('name')
-                ->take(12)
+                ->take(8)
                 ->get();
 
             $statistics = $this->getStatistics();
             $settings = $this->getPublicSettings();
+            $homeContent = HomeContentController::getHomeContent();
             $testimonials = AlumniTestimonial::orderBy('created_at', 'desc')->take(6)->get();
+            $academicCalendars = AcademicCalendar::where('is_active', true)
+                ->orderBy('start_date')
+                ->take(3)
+                ->get();
 
             return compact(
+                'programs',
+                'announcements',
                 'news',
                 'partners',
                 'services',
@@ -71,7 +98,9 @@ class HomeController extends Controller
                 'lecturerPrograms',
                 'statistics',
                 'settings',
-                'testimonials'
+                'homeContent',
+                'testimonials',
+                'academicCalendars'
             );
         });
 
@@ -147,15 +176,24 @@ class HomeController extends Controller
      */
     public function programShow($slug)
     {
-        $program = Program::with(['lecturers' => function($query) {
-                $query->where('is_active', true)->orderBy('name');
-            }])
+        $program = Program::with([
+                'lecturers' => function ($query) {
+                    $query->where('is_active', true)->orderBy('name');
+                },
+                'galleries',
+            ])
             ->where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
 
+        $otherPrograms = Program::where('is_active', true)
+            ->where('id', '!=', $program->id)
+            ->orderBy('name')
+            ->get(['id', 'name', 'slug', 'degree', 'duration_years', 'accreditation_grade', 'kaprodi_photo']);
+
         return Inertia::render('Programs/Show', [
             'program' => $program,
+            'otherPrograms' => $otherPrograms,
         ]);
     }
 
@@ -241,6 +279,57 @@ class HomeController extends Controller
     }
 
     /**
+     * Display institutional profile tabs as dedicated pages
+     */
+    public function profile($tab = 'ikhtisar')
+    {
+        $page = Page::where('slug', 'profil')
+            ->where('status', 'published')
+            ->first();
+
+        if ($page) {
+            $page->increment('views');
+        }
+
+        return match ($tab) {
+            'sejarah' => Inertia::render('Profile/History', [
+                'page' => $page,
+                'milestones' => ProfileContentController::getHistoryMilestones(),
+            ]),
+            'visi-misi' => Inertia::render('Profile/VisionMission', [
+                'page' => $page,
+                'vision' => ProfileContentController::getVision(),
+                'missionPillars' => ProfileContentController::getMissionPillars(),
+                'coreValues' => ProfileContentController::getCoreValues(),
+            ]),
+            'pimpinan', 'struktur-organisasi' => Inertia::render('Profile/Leadership', [
+                'page' => $page,
+                'organizationMembers' => \App\Models\OrganizationMember::where('is_active', true)
+                    ->orderBy('level')
+                    ->orderBy('sort_order')
+                    ->orderBy('name')
+                    ->get(),
+                'lecturers' => Lecturer::with('program:id,name')->where('is_active', true)->orderBy('name')->get(),
+            ]),
+            'akreditasi' => Inertia::render('Profile/Accreditation', [
+                'page' => $page,
+                'programs' => Program::where('is_active', true)->orderBy('name')->get(),
+                'partners' => Partner::where('is_active', true)->orderBy('sort_order')->get(),
+            ]),
+            'kontak' => Inertia::render('Profile/LocationContact', [
+                'page' => $page,
+                'contactInfos' => ContactInfo::orderBy('type')->get(),
+            ]),
+            default => Inertia::render('Profile/Overview', [
+                'page' => $page,
+                'directorGreeting' => ProfileContentController::getDirectorGreeting(),
+                'statistics' => $this->getStatistics(),
+                'programs' => Program::where('is_active', true)->orderBy('name')->get(),
+            ]),
+        };
+    }
+
+    /**
      * Display dynamic page by slug
      */
     public function page($slug)
@@ -263,28 +352,7 @@ class HomeController extends Controller
     private function getStatistics()
     {
         return Cache::remember('site_statistics', 86400, function() {
-            return [
-                'mahasiswa' => [
-                    'value' => (int) Setting::getValue('stat_mahasiswa', '2500'),
-                    'suffix' => Setting::getValue('stat_mahasiswa_suffix', '+'),
-                    'label' => 'Mahasiswa Aktif'
-                ],
-                'dosen' => [
-                    'value' => (int) Setting::getValue('stat_dosen', '150'),
-                    'suffix' => Setting::getValue('stat_dosen_suffix', '+'),
-                    'label' => 'Dosen Berkualitas'
-                ],
-                'kepuasan' => [
-                    'value' => (int) Setting::getValue('stat_kepuasan', '95'),
-                    'suffix' => Setting::getValue('stat_kepuasan_suffix', '%'),
-                    'label' => 'Tingkat Kepuasan'
-                ],
-                'mitra' => [
-                    'value' => (int) Setting::getValue('stat_mitra', '50'),
-                    'suffix' => Setting::getValue('stat_mitra_suffix', '+'),
-                    'label' => 'Mitra Industri'
-                ],
-            ];
+            return HomeContentController::getEditableStatistics();
         });
     }
 

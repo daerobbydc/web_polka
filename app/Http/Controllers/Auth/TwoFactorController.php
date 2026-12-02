@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use PragmaRX\Google2FAQRCode\Google2FA;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Inertia\Inertia;
 
 class TwoFactorController extends Controller
 {
@@ -18,7 +19,9 @@ class TwoFactorController extends Controller
         }
 
         $settings = Setting::allAsArray();
-        return view('auth.two-factor', compact('settings'));
+        return Inertia::render('Auth/TwoFactor', [
+            'settings' => $settings,
+        ]);
     }
 
     public function verify(Request $request)

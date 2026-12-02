@@ -15,31 +15,29 @@ class SecurityHeadersMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Bypass strict security headers in local development for better DX (Vite HMR, Livewire, etc.)
-        if (app()->environment('local')) {
-            return $next($request);
-        }
-
         $response = $next($request);
 
         // Prevent clickjacking attacks
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
 
-        // XSS Protection
-        $response->headers->set('X-XSS-Protection', '1; mode=block');
+        // Modern OWASP recommendation: disable legacy X-XSS-Protection filter in favor of CSP
+        $response->headers->set('X-XSS-Protection', '0');
 
         // Prevent MIME type sniffing
         $response->headers->set('X-Content-Type-Options', 'nosniff');
 
-        // Referrer Policy
-        $response->headers->set('Referrer-Policy', 'no-referrer-when-downgrade');
+        // Modern Referrer Policy
+        $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-        // Permissions Policy (formerly Feature Policy)
-        $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        // Permissions Policy (allow self geolocation for campus map)
+        $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
+
+        // Cross-Origin Opener Policy for auth popups
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
 
         // Strict Transport Security (HSTS) - only in production
         if (app()->environment('production')) {
-            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
         }
 
         // Content Security Policy
@@ -47,10 +45,10 @@ class SecurityHeadersMiddleware
         
         $allowedDomains = "https://polka.ac.id https://www.polka.ac.id";
         $scriptSrc = "'self' 'unsafe-inline' 'unsafe-eval' $allowedDomains https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
-        $styleSrc = "'self' 'unsafe-inline' $allowedDomains https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
-        $connectSrc = "'self' $allowedDomains https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://placehold.co";
-        
-        $imgSrc = "'self' data: https: blob: $allowedDomains https://placehold.co";
+        $styleSrc = "'self' 'unsafe-inline' $allowedDomains https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com";
+        $connectSrc = "'self' $allowedDomains https://www.google-analytics.com https://cdn.jsdelivr.net https://unpkg.com https://server.arcgisonline.com https://tile.openstreetmap.org https://placehold.co";
+        $fontSrc = "'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com";
+        $imgSrc = "'self' data: https: blob: $allowedDomains https://placehold.co https://server.arcgisonline.com https://tile.openstreetmap.org";
         
         // Allow Vite dev server in local environment
         if (app()->environment('local')) {
@@ -62,7 +60,7 @@ class SecurityHeadersMiddleware
         
         $csp .= "script-src $scriptSrc; ";
         $csp .= "style-src $styleSrc; ";
-        $csp .= "font-src 'self' data: https://fonts.gstatic.com; ";
+        $csp .= "font-src $fontSrc; ";
         $csp .= "img-src $imgSrc; ";
         $csp .= "connect-src $connectSrc; ";
         $csp .= "manifest-src 'self' $allowedDomains; ";
@@ -73,7 +71,7 @@ class SecurityHeadersMiddleware
         
         $response->headers->set('Content-Security-Policy', $csp);
 
-        // Remove server information
+        // Remove server signature information
         $response->headers->remove('X-Powered-By');
         $response->headers->remove('Server');
 

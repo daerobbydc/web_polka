@@ -9,13 +9,16 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Carbon\Carbon;
 use App\Models\Setting;
+use Inertia\Inertia;
 
 class LoginController extends Controller
 {
     public function showLoginForm()
     {
         $settings = Setting::allAsArray();
-        return view('auth.login', compact('settings'));
+        return Inertia::render('Auth/Login', [
+            'settings' => $settings,
+        ]);
     }
 
     public function login(Request $request)

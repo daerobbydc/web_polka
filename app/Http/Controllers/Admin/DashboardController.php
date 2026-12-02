@@ -80,14 +80,14 @@ class DashboardController extends Controller
 
         $settings = Setting::allAsArray();
 
-        return view('admin.dashboard', compact(
-            'stats', 
-            'recent_news', 
-            'recent_announcements', 
-            'settings', 
-            'visitor_chart_data', 
-            'top_cities',
-            'top_news'
-        ));
+        return \Inertia\Inertia::render('Admin/Dashboard', [
+            'stats' => $stats, 
+            'recent_news' => $recent_news, 
+            'recent_announcements' => $recent_announcements, 
+            'settings' => $settings, 
+            'visitor_chart_data' => $visitor_chart_data, 
+            'top_cities' => $top_cities,
+            'top_news' => $top_news,
+        ]);
     }
 }

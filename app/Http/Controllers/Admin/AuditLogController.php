@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class AuditLogController extends Controller
 {
@@ -29,12 +30,17 @@ class AuditLogController extends Controller
 
         $logs = $query->paginate(20)->withQueryString();
 
-        return view('admin.audit-logs.index', compact('logs'));
+        return Inertia::render('Admin/AuditLogs/Index', [
+            'logs' => $logs,
+            'filters' => $request->only(['search', 'user_id']),
+        ]);
     }
 
     public function show(AuditLog $auditLog)
     {
-        return view('admin.audit-logs.show', compact('auditLog'));
+        return Inertia::render('Admin/AuditLogs/Show', [
+            'auditLog' => $auditLog->load('user:id,name'),
+        ]);
     }
 
     public function destroy(AuditLog $auditLog)

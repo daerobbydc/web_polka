@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cache;
 
+use Inertia\Inertia;
+
 class PageController extends Controller
 {
     /**
@@ -19,7 +21,9 @@ class PageController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return view('admin.pages.index', compact('pages'));
+        return Inertia::render('Admin/Pages/Index', [
+            'pages' => $pages
+        ]);
     }
 
     /**
@@ -27,7 +31,7 @@ class PageController extends Controller
      */
     public function create()
     {
-        return view('admin.pages.create');
+        return Inertia::render('Admin/Pages/Create');
     }
 
     /**
@@ -73,8 +77,7 @@ class PageController extends Controller
      */
     public function show(string $slug)
     {
-        $page = Page::where('slug', $slug)->firstOrFail();
-        return view('admin.pages.show', compact('page'));
+        return redirect()->route('admin.pages.edit', $slug);
     }
 
     /**
@@ -83,7 +86,9 @@ class PageController extends Controller
     public function edit(string $slug)
     {
         $page = Page::where('slug', $slug)->firstOrFail();
-        return view('admin.pages.edit', compact('page'));
+        return Inertia::render('Admin/Pages/Edit', [
+            'page' => $page
+        ]);
     }
 
     /**
