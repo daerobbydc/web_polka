@@ -75,7 +75,6 @@ class HomeController extends Controller
             $lecturers = Lecturer::with('program:id,name')
                 ->where('is_active', true)
                 ->orderBy('name')
-                ->take(8)
                 ->get();
 
             $statistics = $this->getStatistics();
