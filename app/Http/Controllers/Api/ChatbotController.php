@@ -90,6 +90,11 @@ class ChatbotController extends Controller
                         'message' => $reply ?: 'Maaf, saya tidak mengerti itu.'
                     ]);
                 }
+
+                Log::warning('Chatbot Groq API failed', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                ]);
             }
 
             // Fallback ke Gemini jika Groq gagal atau key tidak ada
@@ -116,6 +121,11 @@ class ChatbotController extends Controller
                         'message' => $data['candidates'][0]['content']['parts'][0]['text'] ?? 'Maaf, saya tidak mengerti itu.'
                     ]);
                 }
+
+                Log::warning('Chatbot Gemini API failed', [
+                    'status' => $response->status(),
+                    'body' => $response->body(),
+                ]);
             }
 
             return response()->json(['error' => 'API Key tidak dikonfigurasi.'], 500);
