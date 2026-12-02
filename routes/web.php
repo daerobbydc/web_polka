@@ -67,7 +67,7 @@ Route::get('/peta-kampus', [App\Http\Controllers\MapController::class, 'index'])
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 
 // API Routes
-Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function () {
+Route::prefix('api')->as('api.')->middleware(['throttle:api', 'sanitize'])->group(function () {
     Route::apiResource('news', NewsController::class)->only(['index', 'show']);
     Route::get('news/slug/{slug}', [NewsController::class, 'showBySlug']);
     Route::apiResource('announcements', AnnouncementController::class)->only(['index', 'show']);
@@ -121,7 +121,7 @@ Route::prefix('api')->middleware(['throttle:api', 'sanitize'])->group(function (
     Route::post('chatbot/chat', [\App\Http\Controllers\Api\ChatbotController::class, 'chat']);
 
     // Global Search route
-    Route::get('search', [\App\Http\Controllers\Api\SearchController::class, 'search'])->name('api.search');
+    Route::get('search', [\App\Http\Controllers\Api\SearchController::class, 'search'])->name('search');
 });
 
 // Authentication Routes - with rate limiting for login
