@@ -31,6 +31,8 @@ export default function Navbar({ onOpenSearch }) {
             : `/storage/${settings.app_logo}`
         : '/images/mascot.png';
 
+    const isExternalUrl = (url) => Boolean(url && /^(https?:\/\/|mailto:|tel:)/i.test(url));
+
     const toggleMobileDropdown = (menuId) => {
         setOpenMobileDropdowns((prev) => ({
             ...prev,
@@ -137,19 +139,42 @@ export default function Navbar({ onOpenSearch }) {
                                         <div className="absolute top-full left-0 pt-2.5 opacity-0 invisible translate-y-2 group-hover/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 transition-all duration-200 z-50 pointer-events-none group-hover/menu:pointer-events-auto">
                                             <div className="relative rounded-xl shadow-xl p-2 min-w-[240px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                                                 <div className="flex flex-col gap-0.5">
-                                                    {menu.children.map((child) => (
-                                                        <Link
-                                                            key={child.id}
-                                                            href={child.url}
-                                                            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50/60 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800"
-                                                        >
-                                                            <span>{child.name}</span>
-                                                        </Link>
-                                                    ))}
+                                                    {menu.children.map((child) =>
+                                                        isExternalUrl(child.url) ? (
+                                                            <a
+                                                                key={child.id}
+                                                                href={child.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50/60 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800"
+                                                            >
+                                                                <span>{child.name}</span>
+                                                                <span className="text-[10px] opacity-60">↗</span>
+                                                            </a>
+                                                        ) : (
+                                                            <Link
+                                                                key={child.id}
+                                                                href={child.url}
+                                                                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all text-xs font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50/60 dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800"
+                                                            >
+                                                                <span>{child.name}</span>
+                                                            </Link>
+                                                        )
+                                                    )}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                ) : isExternalUrl(menu.url) ? (
+                                    <a
+                                        key={menu.id}
+                                        href={menu.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="py-2 px-3 rounded-xl transition-all duration-200 text-xs font-semibold text-slate-600 hover:text-blue-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10"
+                                    >
+                                        {menu.name}
+                                    </a>
                                 ) : (
                                     <Link
                                         key={menu.id}
@@ -312,26 +337,50 @@ export default function Navbar({ onOpenSearch }) {
                                     <ul className={`mobile-dropdown ${!openMobileDropdowns[menu.id] ? 'hidden' : ''}`}>
                                         {menu.children.map((child) => (
                                             <li key={child.id}>
-                                                <Link
-                                                    className={`mobile-submenu-link ${currentUrl === child.url ? 'active' : ''}`}
-                                                    href={child.url}
-                                                    onClick={() => setMobileMenuOpen(false)}
-                                                >
-                                                    <span>{child.name}</span>
-                                                </Link>
+                                                {isExternalUrl(child.url) ? (
+                                                    <a
+                                                        className="mobile-submenu-link"
+                                                        href={child.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={() => setMobileMenuOpen(false)}
+                                                    >
+                                                        <span>{child.name} ↗</span>
+                                                    </a>
+                                                ) : (
+                                                    <Link
+                                                        className={`mobile-submenu-link ${currentUrl === child.url ? 'active' : ''}`}
+                                                        href={child.url}
+                                                        onClick={() => setMobileMenuOpen(false)}
+                                                    >
+                                                        <span>{child.name}</span>
+                                                    </Link>
+                                                )}
                                             </li>
                                         ))}
                                     </ul>
                                 </li>
                             ) : (
                                 <li key={menu.id} className="mobile-menu-item">
-                                    <Link
-                                        className={`mobile-menu-link ${isMenuActive(menu) ? 'active' : ''}`}
-                                        href={menu.url}
-                                        onClick={() => setMobileMenuOpen(false)}
-                                    >
-                                        {menu.name}
-                                    </Link>
+                                    {isExternalUrl(menu.url) ? (
+                                        <a
+                                            className="mobile-menu-link"
+                                            href={menu.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                        >
+                                            {menu.name} ↗
+                                        </a>
+                                    ) : (
+                                        <Link
+                                            className={`mobile-menu-link ${isMenuActive(menu) ? 'active' : ''}`}
+                                            href={menu.url}
+                                            onClick={() => setMobileMenuOpen(false)}
+                                        >
+                                            {menu.name}
+                                        </Link>
+                                    )}
                                 </li>
                             )
                         )}
