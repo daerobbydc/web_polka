@@ -81,9 +81,6 @@ class SanitizeInputMiddleware
         // Remove control characters except newlines and tabs
         $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $value);
 
-        // Encode special HTML characters (but preserve for rich text fields)
-        $value = htmlspecialchars($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
         return $value;
     }
 
