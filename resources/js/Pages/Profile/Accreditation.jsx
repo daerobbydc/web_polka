@@ -43,20 +43,40 @@ export default function Accreditation({ page = null, programs = [], partners = [
                                         Seluruh program studi dikelola sesuai Standar Nasional Pendidikan Tinggi (SN-Dikti).
                                     </p>
                                     <div className="space-y-2">
-                                        {(programs || []).map((p) => (
-                                            <Link
-                                                key={p.id}
-                                                href={`/program-studi/${p.slug}`}
-                                                className="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/40 flex items-center justify-between text-xs transition-colors"
-                                            >
-                                                <span className="font-semibold text-slate-700 dark:text-slate-200 truncate pr-2">
-                                                    {p.name}
-                                                </span>
-                                                <span className="shrink-0 font-bold text-blue-700 dark:text-amber-400">
-                                                    {p.degree || 'Vokasi'}
-                                                </span>
-                                            </Link>
-                                        ))}
+                                        {(programs || []).map((p) => {
+                                            const activeCert =
+                                                (p.accreditations || []).find((a) => a.is_active && a.certificate_file) ||
+                                                (p.accreditations || []).find((a) => a.certificate_file);
+                                            return (
+                                                <div
+                                                    key={p.id}
+                                                    className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 hover:border-blue-500/40 flex items-center justify-between gap-2 text-xs transition-colors"
+                                                >
+                                                    <Link
+                                                        href={`/program-studi/${p.slug}`}
+                                                        className="font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-amber-400 truncate"
+                                                    >
+                                                        {p.name}
+                                                    </Link>
+                                                    <div className="flex items-center gap-2 shrink-0">
+                                                        <span className="font-bold text-blue-700 dark:text-amber-400">
+                                                            {p.accreditation_grade || p.degree || 'Vokasi'}
+                                                        </span>
+                                                        {activeCert?.certificate_file && (
+                                                            <a
+                                                                href={`/storage/${activeCert.certificate_file}`}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="px-2 py-0.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold hover:underline"
+                                                                title="Unduh Sertifikat Akreditasi"
+                                                            >
+                                                                SK ↗
+                                                            </a>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                                 <p className="text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">

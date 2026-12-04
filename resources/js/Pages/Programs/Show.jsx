@@ -151,6 +151,7 @@ export default function ProgramsShow({ program, otherPrograms = [], settings = {
                                 {[
                                     { id: 'overview', label: 'Kurikulum' },
                                     ...(program.career_prospects ? [{ id: 'career', label: 'Prospek Karir' }] : []),
+                                    { id: 'accreditation', label: `Akreditasi (${(program.accreditations || []).length})` },
                                     { id: 'lecturers', label: `Dosen (${(program.lecturers || []).length})` },
                                     { id: 'gallery', label: `Galeri (${(program.galleries || []).length})` },
                                 ].map((tab) => (
@@ -190,6 +191,105 @@ export default function ProgramsShow({ program, otherPrograms = [], settings = {
                                             className="jodit-content text-slate-700 dark:text-slate-300 leading-relaxed font-medium"
                                             dangerouslySetInnerHTML={{ __html: program.career_prospects }}
                                         />
+                                    </div>
+                                )}
+
+                                {activeSection === 'accreditation' && (
+                                    <div className="space-y-6">
+                                        <div className="flex flex-wrap items-center justify-between gap-4">
+                                            <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                                                <span className="w-1.5 h-7 bg-emerald-500 rounded-full" />
+                                                Riwayat &amp; Sertifikat Akreditasi
+                                            </h2>
+                                            {program.accreditation_grade && (
+                                                <span className="px-3.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-black">
+                                                    Status Terkini: {program.accreditation_grade}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {program.accreditations && program.accreditations.length > 0 ? (
+                                            <div className="space-y-4">
+                                                {program.accreditations.map((acc) => (
+                                                    <div
+                                                        key={acc.id}
+                                                        className={`p-5 rounded-xl border transition-all ${
+                                                            acc.is_active
+                                                                ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/60'
+                                                                : 'bg-slate-50/60 dark:bg-slate-950/50 border-slate-200/80 dark:border-slate-800'
+                                                        }`}
+                                                    >
+                                                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                                            <div className="space-y-1">
+                                                                <div className="flex flex-wrap items-center gap-2">
+                                                                    <span className="text-base font-black text-[#061844] dark:text-white">
+                                                                        Peringkat: {acc.grade}
+                                                                    </span>
+                                                                    {acc.is_active && (
+                                                                        <span className="px-2.5 py-0.5 rounded-xl bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+                                                                            Aktif Saat Ini
+                                                                        </span>
+                                                                    )}
+                                                                    {acc.agency && (
+                                                                        <span className="px-2.5 py-0.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[10px] font-bold uppercase">
+                                                                            {acc.agency}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                {acc.sk_number && (
+                                                                    <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                                                        Nomor SK: {acc.sk_number}
+                                                                    </p>
+                                                                )}
+                                                                {(acc.valid_from || acc.valid_until) && (
+                                                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                                        Masa Berlaku: {acc.valid_from || '—'} s/d {acc.valid_until || '—'}
+                                                                    </p>
+                                                                )}
+                                                                {acc.notes && (
+                                                                    <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+                                                                        {acc.notes}
+                                                                    </p>
+                                                                )}
+                                                            </div>
+
+                                                            {acc.certificate_file && (
+                                                                <a
+                                                                    href={
+                                                                        acc.certificate_file.startsWith('http')
+                                                                            ? acc.certificate_file
+                                                                            : `/storage/${acc.certificate_file}`
+                                                                    }
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#061844] hover:bg-blue-600 text-white text-xs font-bold transition-colors"
+                                                                >
+                                                                    <svg className="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                                    </svg>
+                                                                    <span>Unduh Sertifikat</span>
+                                                                </a>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : (
+                                            <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 space-y-1">
+                                                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                                                    {program.accreditation_grade ? `Akreditasi ${program.accreditation_grade}` : 'Terakreditasi'}
+                                                </p>
+                                                {program.accreditation_sk ? (
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                        Nomor SK: {program.accreditation_sk}
+                                                    </p>
+                                                ) : (
+                                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                        Riwayat detail &amp; dokumen sertifikat akreditasi belum ditambahkan.
+                                                    </p>
+                                                )}
+                                            </div>
+                                        )}
                                     </div>
                                 )}
 

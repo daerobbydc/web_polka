@@ -3,6 +3,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import CurriculumTableEditor from '@/Components/Admin/CurriculumTableEditor';
 import RichEditor from '@/Components/Admin/RichEditor';
+import ProgramAccreditationEditor from '@/Components/Admin/ProgramAccreditationEditor';
 
 export default function Create() {
     const { data, setData, post, processing } = useForm({
@@ -18,6 +19,7 @@ export default function Create() {
         kaprodi_photo: null,
         duration_years: 3,
         is_active: true,
+        accreditations: [],
     });
 
     const [kaprodiPreview, setKaprodiPreview] = useState(null);
@@ -40,7 +42,9 @@ export default function Create() {
 
     const submit = (e) => {
         if (e) e.preventDefault();
-        post('/admin/programs');
+        post('/admin/programs', {
+            forceFormData: true,
+        });
     };
 
     return (
@@ -225,6 +229,11 @@ export default function Create() {
                             </div>
                         </div>
                     </div>
+
+                    <ProgramAccreditationEditor
+                        value={data.accreditations}
+                        onChange={(val) => setData('accreditations', val)}
+                    />
                 </form>
             </div>
         </AdminLayout>

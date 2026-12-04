@@ -3,6 +3,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import CurriculumTableEditor from '@/Components/Admin/CurriculumTableEditor';
 import RichEditor from '@/Components/Admin/RichEditor';
+import ProgramAccreditationEditor from '@/Components/Admin/ProgramAccreditationEditor';
 
 export default function Edit({ program }) {
     const { data, setData, post, processing } = useForm({
@@ -18,6 +19,19 @@ export default function Edit({ program }) {
         kaprodi_photo: null,
         duration_years: program.duration_years || 3,
         is_active: !!program.is_active,
+        accreditations: (program.accreditations || []).map((acc) => ({
+            id: acc.id,
+            grade: acc.grade || '',
+            sk_number: acc.sk_number || '',
+            agency: acc.agency || '',
+            valid_from: acc.valid_from || '',
+            valid_until: acc.valid_until || '',
+            is_active: !!acc.is_active,
+            notes: acc.notes || '',
+            certificate_file: null,
+            existing_certificate: acc.certificate_file || '',
+            remove_certificate: false,
+        })),
         _method: 'PUT',
     });
 
@@ -43,7 +57,9 @@ export default function Edit({ program }) {
 
     const submit = (e) => {
         if (e) e.preventDefault();
-        post(`/admin/programs/${program.id}`);
+        post(`/admin/programs/${program.id}`, {
+            forceFormData: true,
+        });
     };
 
     return (
@@ -226,6 +242,11 @@ export default function Edit({ program }) {
                             </div>
                         </div>
                     </div>
+
+                    <ProgramAccreditationEditor
+                        value={data.accreditations}
+                        onChange={(val) => setData('accreditations', val)}
+                    />
                 </form>
             </div>
         </AdminLayout>

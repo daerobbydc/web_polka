@@ -53,4 +53,15 @@ class Program extends Model
     {
         return $this->hasMany(ProgramGallery::class)->orderBy('sort_order');
     }
+
+    /**
+     * Get the accreditation history for the program.
+     */
+    public function accreditations()
+    {
+        return $this->hasMany(ProgramAccreditation::class)
+            ->orderByDesc('is_active')
+            ->orderByDesc('valid_until')
+            ->orderByDesc('id');
+    }
 }

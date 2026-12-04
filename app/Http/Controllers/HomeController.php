@@ -180,6 +180,7 @@ class HomeController extends Controller
                     $query->where('is_active', true)->orderBy('name');
                 },
                 'galleries',
+                'accreditations',
             ])
             ->where('slug', $slug)
             ->where('is_active', true)
@@ -312,7 +313,7 @@ class HomeController extends Controller
             ]),
             'akreditasi' => Inertia::render('Profile/Accreditation', [
                 'page' => $page,
-                'programs' => Program::where('is_active', true)->orderBy('name')->get(),
+                'programs' => Program::with('accreditations')->where('is_active', true)->orderBy('name')->get(),
                 'partners' => Partner::where('is_active', true)->orderBy('sort_order')->get(),
             ]),
             'kontak' => Inertia::render('Profile/LocationContact', [
