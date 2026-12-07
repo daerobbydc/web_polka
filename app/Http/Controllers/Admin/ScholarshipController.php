@@ -44,14 +44,7 @@ class ScholarshipController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'priority' => 'nullable|integer|min:1|max:10',
-            'is_published' => 'boolean',
-            'published_at' => 'nullable|date',
-            'expires_at' => 'nullable|date|after:published_at',
-        ]);
+        $this->validateScholarship($request);
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->title);
@@ -92,14 +85,7 @@ class ScholarshipController extends Controller
      */
     public function update(Request $request, Announcement $scholarship)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
-            'priority' => 'nullable|integer|min:1|max:10',
-            'is_published' => 'boolean',
-            'published_at' => 'nullable|date',
-            'expires_at' => 'nullable|date|after:published_at',
-        ]);
+        $this->validateScholarship($request);
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->title);
@@ -110,6 +96,25 @@ class ScholarshipController extends Controller
 
         return redirect()->route('admin.scholarships.index')
             ->with('success', 'Program beasiswa berhasil diperbarui');
+    }
+
+    /**
+     * Validate scholarship request payload consistently for create and update.
+     */
+    private function validateScholarship(Request $request): void
+    {
+        $expiresRule = $request->filled('published_at')
+            ? 'nullable|date|after:published_at'
+            : 'nullable|date';
+
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
+            'priority' => 'nullable|integer|min:1|max:100',
+            'is_published' => 'boolean',
+            'published_at' => 'nullable|date',
+            'expires_at' => $expiresRule,
+        ]);
     }
 
     /**

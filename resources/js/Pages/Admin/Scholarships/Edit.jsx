@@ -139,6 +139,7 @@ export default function Edit({ scholarship }) {
                                             min={1}
                                             max={100}
                                         />
+                                        {errors.priority && <p className="text-rose-500 text-xs mt-2 text-center">{errors.priority}</p>}
                                         <p className="text-[10px] text-slate-400 mt-2 text-center italic">Angka lebih tinggi = tampil di atas.</p>
                                     </div>
 
@@ -152,6 +153,7 @@ export default function Edit({ scholarship }) {
                                                 onChange={(e) => setData('published_at', e.target.value)}
                                                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                             />
+                                            {errors.published_at && <p className="text-rose-500 text-xs mt-1.5">{errors.published_at}</p>}
                                         </div>
                                         <div>
                                             <label htmlFor="expires_at" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Berakhir Pada</label>
@@ -162,6 +164,7 @@ export default function Edit({ scholarship }) {
                                                 onChange={(e) => setData('expires_at', e.target.value)}
                                                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-xs font-semibold text-rose-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                             />
+                                            {errors.expires_at && <p className="text-rose-500 text-xs mt-1.5">{errors.expires_at}</p>}
                                         </div>
                                     </div>
                                 </div>
