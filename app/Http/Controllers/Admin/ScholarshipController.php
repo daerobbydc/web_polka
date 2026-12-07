@@ -48,6 +48,8 @@ class ScholarshipController extends Controller
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->title);
+        $data['priority'] = $request->input('priority') ?: 'medium';
+        $data['is_published'] = $request->boolean('is_published');
         $data['user_id'] = auth()->id();
 
         Announcement::create($data);
@@ -89,6 +91,8 @@ class ScholarshipController extends Controller
 
         $data = $request->all();
         $data['slug'] = Str::slug($request->title);
+        $data['priority'] = $request->input('priority') ?: 'medium';
+        $data['is_published'] = $request->boolean('is_published');
 
         $scholarship->update($data);
 
@@ -110,7 +114,7 @@ class ScholarshipController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'priority' => 'nullable|integer|min:1|max:100',
+            'priority' => 'nullable|in:low,medium,high,urgent',
             'is_published' => 'boolean',
             'published_at' => 'nullable|date',
             'expires_at' => $expiresRule,

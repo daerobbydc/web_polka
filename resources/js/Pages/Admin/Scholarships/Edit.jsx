@@ -6,7 +6,7 @@ export default function Edit({ scholarship }) {
     const { data, setData, post, processing, errors } = useForm({
         title: scholarship.title || '',
         content: scholarship.content || '',
-        priority: scholarship.priority ?? 1,
+        priority: ['low', 'medium', 'high', 'urgent'].includes(scholarship.priority) ? scholarship.priority : 'medium',
         is_published: scholarship.is_published ? 1 : 0,
         published_at: scholarship.published_at ? scholarship.published_at.slice(0, 16) : '',
         expires_at: scholarship.expires_at ? scholarship.expires_at.slice(0, 16) : '',
@@ -131,17 +131,18 @@ export default function Edit({ scholarship }) {
 
                                     <div>
                                         <label htmlFor="priority" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 text-center">Prioritas Tampilan</label>
-                                        <input
-                                            type="number"
+                                        <select
                                             id="priority"
                                             value={data.priority}
                                             onChange={(e) => setData('priority', e.target.value)}
                                             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                                            min={1}
-                                            max={100}
-                                        />
+                                        >
+                                            <option value="low">Rendah (Low)</option>
+                                            <option value="medium">Sedang (Medium)</option>
+                                            <option value="high">Tinggi (High)</option>
+                                            <option value="urgent">Mendesak (Urgent)</option>
+                                        </select>
                                         {errors.priority && <p className="text-rose-500 text-xs mt-2 text-center">{errors.priority}</p>}
-                                        <p className="text-[10px] text-slate-400 mt-2 text-center italic">Angka lebih tinggi = tampil di atas.</p>
                                     </div>
 
                                     <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
