@@ -48,7 +48,7 @@ class TrackVisitors
                 elseif (preg_match('/opera/i', $userAgent)) $browser = 'Opera';
                 elseif (preg_match('/netscape/i', $userAgent)) $browser = 'Netscape';
 
-                \App\Jobs\ProcessVisitorLog::dispatch([
+                \App\Jobs\ProcessVisitorLog::dispatchAfterResponse([
                     'ip_address' => $ip,
                     'user_agent' => $userAgent,
                     'device_type' => $deviceType,

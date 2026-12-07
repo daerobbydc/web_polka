@@ -9,6 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 class ProcessVisitorLog implements ShouldQueue
 {
@@ -37,8 +38,8 @@ class ProcessVisitorLog implements ShouldQueue
             // Cache the geolocation per IP to avoid hitting API limit
             $geoData = Cache::remember('geo_ip_' . $ip, 86400, function() use ($ip) {
                 try {
-                    $response = file_get_contents("http://ip-api.com/json/{$ip}?fields=status,country,city,lat,lon");
-                    return json_decode($response, true);
+                    $response = Http::timeout(2)->get("http://ip-api.com/json/{$ip}?fields=status,country,city,lat,lon");
+                    return $response->successful() ? $response->json() : null;
                 } catch (\Exception $e) {
                     return null;
                 }
