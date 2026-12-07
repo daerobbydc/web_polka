@@ -3,18 +3,19 @@ import AdminLayout from '@/Layouts/AdminLayout';
 import RichEditor from '@/Components/Admin/RichEditor';
 
 export default function Edit({ scholarship }) {
-    const { data, setData, put, processing, errors } = useForm({
+    const { data, setData, post, processing, errors } = useForm({
         title: scholarship.title || '',
         content: scholarship.content || '',
         priority: scholarship.priority ?? 1,
         is_published: scholarship.is_published ? 1 : 0,
         published_at: scholarship.published_at ? scholarship.published_at.slice(0, 16) : '',
         expires_at: scholarship.expires_at ? scholarship.expires_at.slice(0, 16) : '',
+        _method: 'PUT',
     });
 
     const submit = (e) => {
         e.preventDefault();
-        put(`/admin/scholarships/${scholarship.id}`);
+        post(`/admin/scholarships/${scholarship.id}`);
     };
 
     return (
